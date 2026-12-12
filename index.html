@@ -100,11 +100,6 @@
       border-left: 1px solid #666;
     }
 
-    .menu-link.nested {
-      padding-left: 1.1rem;
-      font-size: 0.96rem;
-    }
-
     .menu-category {
       display: block;
       margin: 0.3rem 0 0.2rem 0.75rem;
@@ -120,6 +115,7 @@
       border-left: 1px solid #555;
     }
 
+    .menu-link.nested,
     .menu-link.deep {
       padding-left: 1.1rem;
       font-size: 0.94rem;
@@ -212,7 +208,8 @@
       align-items: start;
     }
 
-    .battle-column {
+    .battle-column,
+    .people-column {
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
@@ -337,6 +334,7 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="page1Links">
       Page 1 — Introduction page
     </button>
+
     <div class="menu-subitems" id="page1Links" hidden>
       <a class="menu-link" href="#page-1">Teleport to this page number</a>
       <a class="menu-link nested" href="#intro-1910">1910–1939</a>
@@ -350,6 +348,7 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="page2Links">
       Page 2 — 1910–1939
     </button>
+
     <div class="menu-subitems" id="page2Links" hidden>
       <a class="menu-link" href="#page-2">Teleport to this page number</a>
 
@@ -383,7 +382,7 @@
 
       <div class="intro-boxes">
         <article class="intro-card" id="intro-1910">
-          <h2>1910–1939</h2>
+          <h2>1910-1939</h2>
           <ul>
             <li>World War I</li>
             <li>Aftermath of WWI</li>
@@ -393,7 +392,7 @@
         </article>
 
         <article class="intro-card" id="intro-1940">
-          <h2>1940–1959</h2>
+          <h2>1940-1959</h2>
           <ul>
             <li>WWII</li>
             <li>Aftermath of WWII</li>
@@ -402,7 +401,7 @@
         </article>
 
         <article class="intro-card" id="intro-1960">
-          <h2>1960–1979</h2>
+          <h2>1960-1979</h2>
           <ul>
             <li>Congo Crisis</li>
             <li>Cold War</li>
@@ -412,7 +411,7 @@
         </article>
 
         <article class="intro-card" id="intro-1980">
-          <h2>1980–1989</h2>
+          <h2>1980-1989</h2>
           <ul>
             <li>Iran-Iraq War</li>
             <li>Lebanon War</li>
@@ -422,7 +421,7 @@
         </article>
 
         <article class="intro-card" id="intro-1990">
-          <h2>1990–1999</h2>
+          <h2>1990-1999</h2>
           <ul>
             <li>Gulf War</li>
             <li>Somalia Civil War</li>
@@ -432,7 +431,7 @@
         </article>
 
         <article class="intro-card" id="intro-2000">
-          <h2>2000–2010</h2>
+          <h2>2000-2010</h2>
           <ul>
             <li>September 11 attacks</li>
             <li>Afghanistan War</li>
@@ -445,7 +444,7 @@
     </section>
 
     <section class="page" id="page-2" aria-labelledby="decadeTitle">
-      <h1 id="decadeTitle">1910–1939</h1>
+      <h1 id="decadeTitle">1910-1939</h1>
       <p class="page-subtitle">WW1, Aftermath Causes, and Tensions before WW2</p>
 
       <h2 class="history-heading">World War I</h2>
@@ -455,213 +454,44 @@
         <div class="battle-column">
           <article class="battle-card" id="somme">
             <h3>Battle of the Somme</h3>
-            <p>
-              The Battle of the Somme was one of the largest and most consequential
-              battles of the First World War. It was fought between British and
-              French forces on one side and the German Empire on the other, along
-              the River Somme in northern France, from July 1 to November 18, 1916.
-              The first day of the Somme was one of the deadliest days in British
-              military history, with almost 20,000 men killed and nearly 37,000
-              more injured or captured.
-              <br><br>
-              Britain and France wanted to weaken the German Empire. The Somme
-              offensive was also intended to draw German forces away from Verdun,
-              where the French army was under enormous pressure. The land was
-              treacherous, and the British bombardment did not destroy as many
-              German defences as the Allies had hoped. Many German soldiers
-              survived in deep underground shelters. British soldiers then
-              advanced across open ground with little cover, where German
-              machine-gunners could fire on them.
-            </p>
+            <p>"The Battle of the Somme was one of the largest and more consequential battles of the First World War. The battle was fought between British and French forces on one side and the German Empire on the other, taking place along the River Somme in northern France from the 1st of July to the 18th of November, 1916. The first day of the Somme was the single-deadliest and one of the most tragic days in British history, causing the lives of almost 20,000 men with anther almost 37,000 being injured or captured. The Somme was chosen because Britain and France wanted to weaken the German Empire. They chose the Somme as the French army was under enormous pressure from the German attacks at Verdun and the Somme was used to try and deter some forces from Verdun and head to the Somme to support the French. However, so many British and French soldiers died during the Somme and the land was so treacherous because the British bombarded the Somme immensely, believing that it destroyed the German defences. Most German had however, survived the artillery bombardment due to deep unground shelters they had  constructed, resulting in British soldiers advancing through open grounds with little cover and allow German machine-gunners to take them by surprise and kill many of the Allied soldiers."</p>
           </article>
 
           <article class="battle-card" id="passchendaele">
             <h3>The Battle of Passchendaele</h3>
-            <p>
-              The Battle of Passchendaele, also known as the Third Battle of
-              Ypres, was fought between Allied forces—mainly British and
-              Commonwealth troops—and the German army from July 31 to November
-              10, 1917. It is remembered for its terrible mud, horrific
-              conditions, and enormous loss of life. The Allies eventually
-              captured the village of Passchendaele, but suffered heavy
-              casualties for a small gain of land.
-              <br><br>
-              Britain wanted to capture German-controlled territory in Belgium,
-              weaken the German army, and gain access to the Belgian coast, where
-              German submarines operated. Other aims included breaking the
-              deadlock on the Western Front and capturing high ground around
-              Passchendaele. The ground became so treacherous that soldiers
-              could become trapped in shell holes and mud. In the end, the
-              Allies captured about six miles of land at a great cost in
-              casualties.
-            </p>
+            <p>"The Battle of Passchendaele, also known as the Third Battle of Ypres, was fought during the First World War between the Allied forces, mainly the British and Commonwealth troops fighting the German army. Passchendaele began on the 31st of July to the 10th of November, 1917. Passchendaele was a 3-month-long battle and is famous for its terrible mud, horrific conditions, and enormous loss of life in such a short amount of time. The Allies managed to eventually capture the village of Passchendaele, but they suffered enormous casualties for a small gain of land. Passchendaele happened as Britain wanted to capture the German-controlled territory in Belgium, and try to weaken the German army and gain access towards the Belgian coast where the Germans were operating submarines and causing immense casualties to both neutral countries and countries who were at war. However, their were many reasons for Passchendaele such as capturing the submarine operating bases, weaken the German army, break the 3 year deadlock at the Western Front, and to capture the high ground around Passchendaele giving the allies a strategic advantage. Passchendaele had some of the most grueling fighting to ever take place in human history with ground so treacherous that you could be stuck in a hole for weeks without being able to move. In the end, the Allies captured the land of 6 miles but of the cost of more than 500,000 men on all sides of the fight."</p>
           </article>
 
           <article class="battle-card" id="hill-142">
             <h3>The Battle of Hill 142</h3>
-            <p>
-              Hill 142 took place on June 6, 1918, in northern France. American
-              forces, particularly the Marines—nicknamed the “Devil Dogs”—fought
-              German troops there. Hill 142 was part of the wider Battle of
-              Belleau Wood, which became one of the most famous battles in
-              American military history. It was one of the first major
-              engagements in which American Marines fought in a large-scale
-              operation against experienced German forces.
-              <br><br>
-              By 1918, Russia had withdrawn from the war following the Russian
-              Revolution, allowing Germany to transfer troops from the Eastern
-              Front to the Western Front. The hill's elevated position gave the
-              Germans a view of advancing American forces and made the assault
-              difficult. After capturing Hill 142, American forces continued
-              fighting to clear nearby German positions. The campaign helped
-              establish the reputation of the Marine Corps. The Battle of
-              Belleau Wood caused heavy casualties among the Marines.
-            </p>
+            <p>Hill 142 took place on the 6th of June, 1918 in northern France. The battle was fought between the American forces, particularly the 'Devil Dogs' or what we know as the Marines who were fighting against the German troops. Hill 142 was a strategic and important part of the wider Battle of Belleau Wood which would become one the most famous battles in American history. It was so significant as it was one of the first major engagements in which American Marines foguht as part of a large-scale operation against the experienced German forces and helpe establish the reputation of the US Marines as a major fighting force during WWI. By the year 1918, WWI had entered a critical stage with Russia withdrawing from the war following the Russian Revolution, allowing Germany to transfer troops from the Eastern Front to the Western Front. Hill 142 is widely famous as instead of heavily fortified defences, American Marines had to fight through the trees against the German positions in the forests. The Marines struggled to take the Hill due to its high-elevated position allowing the Germans to see far out at the Americans for machine-gunners to rain fire upon the advancing Americans. Hill 142 was part of a larger area called Belleau Woods. Despite America capturing the Hill alone on the first day, America would send 5 more attacks to clear our surrounding German positions by the Hill where they were all pushed back but the 6th time resulting in the German forces to collapse and the Battle of Belleau Wood to be won by the Marine Corps. Hill 142 was significant to the Marines alone as it demonstrated American forces could withstand sustained fighting against experienced enemies and contributed to the identity of the Marine Corps. At the end of the battle, approximately 560 Marines were killed on June 6th, and anther 1,087 killed during fiercer fighting later on in June 6th with the entire Belleau Wood campaign costing the lives of approximately 5,199 marines.</p>
           </article>
 
           <article class="battle-card" id="first-ypres">
             <h3>The First Battle of Ypres</h3>
-            <p>
-              The First Battle of Ypres took place from October 19 to November
-              22, 1914, around the Belgian city of Ypres. It was one of the most
-              important and bloodiest early battles of the First World War. The
-              battle helped decide whether Germany could push through Belgium
-              into northern France or whether the Allied defenders could hold
-              Ypres. It marked the beginning of the long and brutal trench
-              warfare for which the Western Front became famous.
-              <br><br>
-              Germany's Schlieffen Plan aimed to sweep through Belgium, defeat
-              France quickly, capture Paris or force France to surrender, and
-              then turn east to fight Russia. German attacks against Allied
-              positions around Ypres were defended by the British Expeditionary
-              Force (BEF), French, and Belgian forces. British soldiers were
-              particularly important; many were professional pre-war regulars
-              with military experience, though defenders were heavily
-              outnumbered in some sectors.
-              <br><br>
-              Soldiers faced autumn weather, primitive trenches, relentless
-              artillery bombardment, and repeated infantry attacks. Rain, mud,
-              and freezing November temperatures made conditions dangerous.
-              Poorly built trenches could collapse after rainfall. Soldiers also
-              faced severe psychological strain: watching friends die, hearing
-              artillery approach, getting little sleep, and fearing an attack or
-              being sent into one. The Allies stopped the German advance, but the
-              town of Ypres was left severely damaged by artillery bombardment.
-            </p>
+            <p>The First Battle of Ypres took place between the 19th of October to November 22nd, 1914. The First Battle of Ypres was one of the most important and bloodiest early battles of the First World War. The First Battle of Ypres took place around the Belgian city of Ypres. The First Battle of Ypres was the battle which would decide if Germany could effectively defeat France by pushing into northern France from Belgium or if Ypres could be held by its defenders. Ypres marked the beginning of the long and brutal trench warfare which the Western Front would be famous for. When World War I began, Germany created a plan which was called 'Schlieffen Plan' which idea was to sweep through Belgium, defeat France quickly, capture Paris or force France to surrender, and then to turn east to fight Russia. However, when the Germans launched repeated attacks against the Allied positions around Ypres, the (BEF) or British Expeditionary Force, French and Belgian forces defended the land bravely. The British soldiers were more particularly important during the First Battle of Ypres as many of their soldiers were professional pre-war regular with hunting training and experienced in military service and combat. However, the British defenders were heavily outnumbered in some sectors of Ypres. Ypres provided extremely treacherous conditions to soldiers on each side of the battlefield-soldiers faced autumn weather, primitive trenches, relentless artillery bombardment, and repeated infantry attacks from both sides. Soldiers often faced rain, mud, and the freezing November temperatures, resulting in soldiers developing hypothermia and eventually dying in the cold conditions. Reports say that some men were completely frozen and people couldn't even move their limbs even after passing away. The trench warfare in Ypres was not like the other trench warfare in 1916-17 and was less fortified and built up. However, the fighting was still brutal and soldiers still faced the same harsh conditions that they would years later. Since many of the trenches were poorly constructed, they were susceptible to collapse after rainfall and burry many soldiers multiple feet beneath mud. Psychological conditions on the battlefield was also anther enemy to both sides as many soldiers watched their friends getting killed, the sound of loud artillery drawing closer to your positions continuously, knowing that German infantry could attack at almost any moment, having very little sleep, and the constant fear of possibly being sent into an attacking force knowing you would most likely be shot and killed from the heavily defended German positions. In total, the casualties rained into the hundreds of thousands with Britain suffering 54,000-58,155, France suffering 50,000-86,000, Germany suffering 80,000-134,315, and Belgium suffering approximately 21,500. At the end of the fight, the Allies managed to push back the German offensive and stop the German advance, but the town of Ypres was completely destroyed after the fight. The town of Ypres sustained extreme damage from constant artillery bombardment, leaving most of the town in ruins.</p>
           </article>
         </div>
 
         <div class="battle-column">
           <article class="battle-card" id="yser">
             <h3>Battle of Yser</h3>
-            <p>
-              The Battle of the Yser River was fought between Belgian and German
-              forces from October 16 to October 31, 1914. Belgian forces stopped
-              the German army from advancing into the last remaining part of
-              unoccupied Belgium. In 1914, Belgian forces had been pushed toward
-              the northwestern coast, and the Yser River was one of the last
-              defensive points Belgium could hold.
-              <br><br>
-              The Belgians flooded fields and other low-lying areas, making it
-              difficult for German troops to advance. The Belgian army opened
-              sluices and gates near Nieuwpoort, allowing seawater to enter the
-              fields. Belgian forces established defences along the Yser and
-              used the flooded land to slow the German advance. King Albert I
-              remained with his forces, becoming a symbol of Belgian resistance
-              and national unity. The battle helped preserve the remaining
-              unoccupied territory of Belgium.
-            </p>
+            <p>"The Battle of the Yser River was fought between Belgian and German forces from the 16th of October to the 31st of October, 1914. The Battle of the Yser River was extremely important because Belgian forces managed to stop the German army from advancing further into the last remaining part of unoccupied Belgium. In 1914, Belgian forces had been pushed back towards the northwestern coast by German attacks, and the Yser River was one of the last defensive points that Belgium could defend. Belgium was now defending a relatively small area around the River which Germany wanted to capture the last remaining territory. The most important events of the battle was the Belgian decision to flood the surrounding land, inspiring the band Sabaton to create the song, "Sabaton - Race to the Sea" from Belgium's sons heroic stand against the Kaiser and refusing to let the last bit of the land be taken. The Belgian forces flooded fields and other large areas of land, making it extremely difficult for the German troops to advance. The Belgian army opened the sluices and gates near Nieuwpoort which allowed the seawater to enter the low-laying fields. The Belgians established heavily-fortified defences as Yser, allowing them to pick the slow moving German army one-by-one as they advanced through the water with little to no cover. What made the battle so significant during the war was that for the first time in hundreds of years from any country, Belgium's king, Albert I ignored surrender of his Commanders, and fought side-by-side with his men at the Yser River, leading them into battle and tremendously increasing morale of Belgium soldiers. King Albert I became a powerful symbol of the Belgian resistance and national unity, still commemorated till this day."</p>
           </article>
 
           <article class="battle-card" id="verdun">
             <h3>Fields of Verdun</h3>
-            <p>
-              The Battle of Verdun was one of the longest and bloodiest battles
-              of the First World War. Fought between France and Germany from
-              February 21 to December 1916, it lasted approximately 303 days.
-              Verdun was a strategically important fortress and became a symbol
-              of French determination, national survival, and the consequences
-              of industrial warfare. Estimates of casualties on both sides
-              vary, with totals often placed at more than 700,000.
-              <br><br>
-              Germany's Chief of the General Staff, Erich von Falkenhayn, aimed
-              to force France to commit large numbers of soldiers to defend
-              Verdun and suffer heavy losses. On February 21, 1916, Germany
-              launched an enormous artillery bombardment against French
-              positions. The French military rotated troops through the battle
-              in shifts because of its intense conditions. Heavy rainfall,
-              artillery damage, and mud made the battlefield especially
-              dangerous.
-              <br><br>
-              The main supply route from Bar-le-Duc became known as the Voie
-              Sacrée, or “Sacred Way.” It operated throughout the battle,
-              carrying supplies and reinforcements to the French forces. One
-              major incident occurred at Fort Douaumont, which German forces
-              had captured earlier in the battle. An explosion in an ammunition
-              depot caused a chain reaction that killed German soldiers inside
-              the fort.
-            </p>
+            <p>"The Battle of Verdun was the longest single-battle and bloodiest single battle in all of human history. Verdun was a extremely important battle due to its strategic positioning. The battle was fought between France and Germany from the 21st of February to December of 1916. The battle lasted approximately 303 days long. Verdun became a symbol of the French determination, national survival and the horrific consequences of industrial warfare. More than 700,000 confirmed casualties were suffered by both sides but was estimated to be as high as possibly 1.1 million. What makes Verdun particularly extraordinary is that approximately three-quarters of the entire French army passed through the battle during its course. Germany's Chief of the General Staff, Erich Von Falkenhayn wanted to decrease the French Resistance moral by capturing Verdun as it was a important fortress with enormous military and symbolic significance to both the French army and people. Falkenhayn's strategy was to force France to commit enormous numbers of soldiers to defend the stronghold, and inflict such heavy losses that the French army would eventually become fully exhausted and surrender. On February 21st 1916, Germany launched an enormous artillery bombardment on the French fortified positions around Verdun which resulted in devastating losses of infrastructure and life. Thousands of shells would hit French positions on this day alone but more than a million artillery shells would be fired and strike French positions during the battle. The entire French military ended up fighting in Verdun but separated by shifts and not fighting all at the same time. Since Verdun was so devastating to morale and life, the French high-command was forced to create a system sending troops into the battle for 10 tens days and then extracting the survivors to replenish and send anther group in for 10 days. The conditions were so horrific in Verdun that not a single man could stay on the frontline indefinitely like other battles. The sights were horrific in Verdun and first-hand eyewitness accounts stated that you could not walk one step in Verdun without stepping on a body part whether it was a foot, leg, brain, or whatnot. Verdun became very treacherous, especially during the spring and summer months where heavy rainfall flooded the trenches, causing many soldiers to drown and even be buried multiple feet below mud. The artillery hit everything causing so much damage, that some French positions at bunkers had caved in, trapping French army personnel in their for weeks until rescue could arrive safely. The main transport supply route, Bar-le-Duc becoming knwon as Voie Sacree or in English, Sacred Way, showed the determination and willingness of France's son's to hold the Verdun ground from German hands as the road operated continuously the entire battle with thousands of supply vehicles all at once for 303 days straight at the same time to keep the defences fortified at Verdun. One the most famous incidents from Verdun was the disaster at Fort Douaumont. The fort had been captured by German forces earlier in the battle and an explosion from a German ammunition depot inside the fort caused a chain reaction of explosions which buried many German soldiers inside the fort, causing 671 Germans to lose their lives."</p>
           </article>
 
           <article class="battle-card" id="hill-70">
             <h3>The Battle of Hill 70</h3>
-            <p>
-              The Battle of Hill 70 was fought from August 15 to 25, 1917, near
-              Lens in northern France. It was one of Canada's important military
-              engagements of the war and helped establish the reputation of the
-              Canadian Corps. Hill 70 was elevated ground overlooking German
-              positions in and around Lens. Holding it gave a force a useful
-              view of the surrounding area, while its capture threatened German
-              control and could force German troops to divert resources.
-              <br><br>
-              Canadian soldiers faced shelling, mud, gas, exhaustion, and the
-              constant risk of being killed or wounded. Heat, dehydration, dust,
-              smoke, poor sleep, and filthy conditions added to the strain.
-              Canadian forces suffered approximately 9,000–10,000 casualties
-              during the Hill 70 and Lens assaults. German forces used mustard
-              gas during the operation. Mustard gas could cause severe burns and
-              blistering, serious eye injuries, and damage to the lungs and
-              respiratory system. After ten days of combat, the Canadian Corps
-              captured the hill and surrounding areas.
-            </p>
+            <p>The Battle of Hill 70 was a major First World War battle fought from the 15th to 25th of August, 1917, near the city of Lens in northern France. The Battle of Hill 70 was one of the most important Canadian military engagements of the war and helped establish the reputation of the Canadian Corps as a formidable force in combat. Hill 70 was important because it was located in a piece of elevated ground overlooking Lens. Though it was not a relatively tall hill, the position it was located in made it militarily valuable because it provided observations over German positions in and around Lens, offered the Germans a defence advantage over the surrounding terrain, holding it threatened German control of the area, and its capture could possibly force German troops to divert resources to defend against the Canadian advance. Hill 70 was an extremely brutal experience for the Canadian soldiers battling it. The objective wasn't as simple as taking a hill-the Canadians had to endure constant shelling, mud, gas, exhaustion, fear and the possibility of being killed or seriously wounded at any given moment. The Canadian forces suffered approximately 9,000-10,000 casualties during the Hill 70 and Lens assaults. Hill 70 gave the Canadian soldiers a very hard time to advance through it because of the extreme heat, dehydration, dust & smoke, poor sleep, filthy surroundings, and exhaustion that the assault produced. Canadian soldiers faced 'Mustard Gas' during the operation which is a highly toxic chemical which can kill soldiers way more efficiently than the average fighting. On top of being shelled, in fear, exhausted with very little food water and other supplies, Canadian forces had to fight through poisonous gas that the Germans unleashed. This was problematic for the Canadians as their were very limited gas masks to shield them from the threat. Mustard gas could cause severe burns and blistering of the skin, serious eye injuries and temporary or permanent blindness, damage to the lungs and respiratory system, and painful injuries that could take a long time to recover home. In response to these conditions, Canadian soldiers had to use things like cloths and their own uniforms to try and shield themselves from the gas, many of whom ended up perishing from the lack of protection their make-shift gas masks provided. However, after 10 days of grueling combat and struggle, the Canadian Corps managed to capture the hill after a surprise attack along with the surrounding areas like Lens.</p>
           </article>
 
           <article class="battle-card" id="vimy">
             <h3>Vimy Ridge</h3>
-            <p>
-              The Battle of Vimy Ridge was one of the most famous battles in
-              Canadian military history. It was fought in northern France, where
-              the Canadian Corps attacked and captured a heavily fortified
-              German position. Vimy Ridge was elevated ground overlooking the
-              surrounding countryside, giving its holder an advantage for
-              observing enemy movements, directing artillery, and defending
-              against attacks from lower ground. Germany had occupied the ridge
-              since 1914 and built a strong defensive network of trenches,
-              underground shelters, and machine-gun positions. French forces had
-              previously tried to capture it, suffering heavy losses without a
-              breakthrough.
-              <br><br>
-              In 1917, the Canadian Corps spent months preparing for the
-              assault. Soldiers received detailed information about their
-              objectives and the battlefield, including the locations of German
-              defences. More than one million artillery shells were fired during
-              the preparatory bombardment. At about 5:30 a.m. on April 9, 1917,
-              the Canadian Corps launched its attack. For the first time, all
-              four Canadian divisions fought side by side. The infantry advanced
-              behind a “creeping barrage”—artillery fire that moved forward
-              gradually, with soldiers following closely behind it. The tactic
-              was dangerous because the Canadians had to stay close to their own
-              artillery fire, but they captured much of the ridge on the first
-              day.
-              <br><br>
-              Hill 145 was captured the following day, and the remaining German
-              positions were taken by April 12. Snow and sleet made visibility
-              difficult. Shellfire had torn up the ground, leaving trenches and
-              craters filled with mud and water, and soldiers had to carry heavy
-              equipment across the damaged landscape. The Canadian victory came
-              at a cost of more than 10,000 casualties. Vimy Ridge became an
-              important symbol of Canada's role in the war.
-            </p>
+            <p>The Battle of Vimy Ridge was one of the most famous battles in Canadian military history. Vimy Ridge was fought in northern France when the Canadian Corps were in major participation on the Western Front. Canadian Corps attacked and captured a heavily fortified German defensive position. Vimy Ridge was a long stretch of elevated ground overlooking the surrounding countryside where whoever controlled the Ridge had a significant advantage through observing enemy movements across surrounding landscapes, direct artillery fire more effectively, and defend against attacks from lower ground. The Germans had occupied the Ridge since 1914 and turned it into a formidable defensive position consisting of multi-layered trenches, deep underground shelters to protect against artillery, and machine-gun positions and extensive defensive networks throughout the Ridge. The German army basically turned Vimy Ridge into a fortress of rock, stone, firepower and additional defences. The French had previously attempted to capture the Ridge but resulted in a major defeat and enormous losses without even achieving a small breakthrough in the defences. In 1917, the task to capture Vimy Ridge was given to the Canadian Corps who spent months preparing for the assault. Unlike many earlier attacks, ordinary soldiers were given detailed information about their objectives and conditions of the battlefield along with relatively correct positions of German defences. More than one million artillery shells were fired during the preparatory bombardment to weaken the German defences for when the Canadians attacked. On Easter Monday at around 5:30 a.m. on April 9th of 1917, the Canadians launched their assault, where the first time in history all four divisions of the Canadian Corps fought side-by-side at the same time. The infantry advanced behind an enormous artillery barrage which became known as a 'creeping barrage' which meant artillery fire gradually moved forward, with Canadian soldiers advancing behind it where its idea was to prevent German defenders from emerging from their shelters and setting up weapons before Canadian troopers reaching their positions. It was relatively dangerous as the Canadians had to advance extremely closely to their own artillery fire. Nevertheless, the Canadian Corps made remarkable progress and captured a majority of the Ridge in just the first day. Hill 145 was captured the following day, and the remaining German positions were taken by April 12th with minimal losses on the Canadian side. Snow and sleet made visibility difficult, with churned grounds from artillery bombardments, trenches and shell craters filled with mud and water, landscape being an almost completely destroyed wasteland from shellfire, and soldiers had to carry heavy equipment while advancing across the broken ground. In the end, Canadian soldiers managed to achieve a major victory against the Germans and only suffering a little more than 10,000 casualties. This battle proved how fierce Canadian soldiers would fight and how willing they are to achieve victory and how determined they become even in the face of death itself.</p>
           </article>
         </div>
       </div>
@@ -672,168 +502,33 @@
       <div class="people-grid">
         <article class="person-card" id="pegahmagabow">
           <h3>Francis Pegahmagabow</h3>
-          <p>
-            Francis Pegahmagabow (1891–1952) was an Ojibwe (Anishinaabe) soldier
-            from Wasauksing First Nation in Ontario, a highly decorated First
-            World War veteran, and a prominent First Nations political leader
-            after the war. He served with the 1st Canadian Infantry Battalion,
-            rising to the rank of sergeant. He worked as a sniper, scout, and
-            messenger, and is remembered as one of Canada's most successful
-            Indigenous soldiers.
-            <br><br>
-            Pegahmagabow volunteered in 1914, despite the discrimination and
-            restrictions First Nations people faced in Canada. Before enlisting,
-            he worked as a marine fireman on the Great Lakes. His skill as a
-            sniper and scout, along with his ability to carry messages through
-            dangerous areas, made him valuable to his unit. Telephone wires
-            could be destroyed by artillery, so runners often had to carry
-            messages between positions. Pegahmagabow repeatedly did this while
-            under fire. He was wounded during the Somme in 1916 and returned to
-            service.
-            <br><br>
-            He received the Military Medal and two bars for bravery. Accounts
-            describe his carrying messages, supporting neighbouring units and
-            reinforcements at Passchendaele, and retrieving ammunition under
-            fire. He is often credited with 378 confirmed kills, although
-            historical claims about wartime sniper totals can be difficult to
-            verify. His story has also been remembered in music and in Canadian
-            military and Indigenous history.
-          </p>
+          <p>Francis Pegahmagabow was an Indigenous Canadian soldier, highly decorated First World War veteran, and the deadliest sniper from World War I. Francis Pegahmagabow was born on March 9th, 1981 and died on August 5th, 1952. He later became a prominent First Nations political leader after World War I. Francis was an Ojibwe (Anishinaabe) man from the Wasauksing First Nation in Canada, Ontario. Francis is now remembered as one of Canada's most successful Indigenous soldiers and an extremely important figure in Canadian military and Indigenous history. Francis was assigned to the 1st Canadian Infantry Battalion and would become a Corporal and later on in his career, would become a Sergeant-Major. Francis was mainly a sniper, scout, and a messenger. Francis grew up in a time where First Nations people in Canada experienced discrimination, restrictions on their rights, pressure from the government, and racist-though this did not stop him from eagerly enlisting for the Canadian military in 1914 and going overseas to fight in WWI. Francis joined WWI as Canada joined the war as part of the British Empire at the time, volunteering on August 13th of 1914 which was just ten days after Britain had declared war on Germany. He was one of the very few Indigenous Canadians to enlist early on. Before he joined the Canadian army, Francis served as a marine fireman on boats around the Great Lakes for the Department of Marine and Fisheries. Francis became famous for three main military skills which were revolved around him being an exceptionally skilled sniper, excellent scout, and a courageous messenger. He developed a reputation for exceptional accuracy and marksmanship, patience and concentration, remaining calm under dangerous conditions, identifying enemy positions, and operating effectively even in difficult battlefield conditions, including Passchendaele. Being a scout was a very important yet very dangerous job and scouts usually had to move through exposed or enemy-controlled territory. However, Francis was extremely effective at observing the enemy activity and communicating important details to the Canadian commanders. During trench warfare, communication was extremely difficult and telephone wires could be destroyed by artillery with radio communication not being widely available to the ordinary infantry units. Some soldiers recalled having to physically carry messages between different positions which could be miles apart. Pegahmagabow repeatedly carried important messages through dangerous battlefield conditions, risking his own life to keep his unit connected with other units and high-command (HC). His first ever medal he received was partly for his messenger work. During the War, Pegahmagabow received a gunshot to his left during the Somme in September of 1916, but returned quickly to combat action which showed how determined he was to serve Canada despite being wounded. He also served during the Second Battle of Ypres in 1915 when Germany was starting to unveil toxic chemicals like Chlorine and Mustard gas to the frontlines. According to information recorded by Veterans Affairs Canada (VAC), a family descendant of Francis claimed that Pegahmagabow developed serious breathing difficulties after the war. Anther claim stated that it grew so bad that he had to sit upright while he slept. Pegahmagabow didn't have any medical-related problems like this before the war, leading to speculations that he was possibly exposed to Chlorine Gas during the Second Battle of Ypres despite it not being publicly released if he was or wasn't. Like many First World War veterans, Francis returned to civilian life after experiencing traumatic conditions. However, their is no documented accounts stating that he suffered from PTSD. The most probable reason why he is so famous was because he received the Military Medal (MM) with two bars for his bravery during WWI. His First MM was in 1916 for repeatedly carrying important messages through dangerous conditions; his First Bar was in 1917 for his outstanding work during Passchendaele, including keeping in contact with neighbouring units and helping guide reinforcements safely through the mud; he received his Second Bar in 1918 for risking his life to retrieve ammunition for his fellow soldiers when his company was almost out of ammunition; his third away was remarkable though while during the Battle of the Scarpe, his unit was in danger of being surrounded and running out of ammunition but he charged straight through heavy enemy fire to retrieve ammunition, saving his comrades and allowing them to continue defending their positions. According to official accounts, Pegahmagabow was one of only 39 members of the Canadian Expeditionary Force to receive the Military Medal With Two Bars in history. By the end of the war, Francis has been often credited with 378 confirmed kills, making him the deadliest sniper of the war, one of the deadliest snipers in all of human history, and Canada's most famous sniper in history. He is so famous that his story inspired the Sabaton song called "Sabaton - A Ghost in the Trenches" specifically about him and his service.</p>
         </article>
 
         <article class="person-card" id="carton-de-wiart">
           <h3>Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</h3>
-          <p>
-            Sir Adrian Paul Ghislain Carton de Wiart (1880–1963) was a
-            Belgian-born British army officer who reached the rank of
-            lieutenant-general. He became known as “the Unkillable Soldier”
-            because he continued serving despite suffering many serious
-            injuries. Born in Brussels to a wealthy family, he attended Oxford
-            University but left to fight in the Second Boer War. Accounts say
-            he enlisted under an assumed name while underage.
-            <br><br>
-            Carton de Wiart was wounded in several conflicts, losing his left
-            eye and part of his left hand. During the First World War, he showed
-            exceptional bravery at La Boiselle on the Somme. Despite his
-            injuries, he took command after his commanding officer was killed
-            and encouraged his men under fire. He received the Victoria Cross,
-            the highest British award for gallantry.
-            <br><br>
-            He continued serving in the Second World War, including in Poland,
-            Norway, and Yugoslavia, and later worked in China as Winston
-            Churchill's representative to Chiang Kai-shek. In 1941, after being
-            captured by Italian forces, he escaped from a prisoner-of-war camp
-            by tunnelling out. He wrote in his memoirs, “Frankly, I had enjoyed
-            the war.”
-          </p>
+          <p>Sir Adrian Paul Ghislain Carton de Wiart (full name) was born on May 5th, 1880 in Brussels, Belgium. He died on June 5th, 1963. He was a Belgian-born British citizen and by the end of his military career, he had received the rank of Lieutenant-General. He served in the British army and was nicknamed "The Unkillable Soldier" due to the amount of times he suffered injuries and kept going. Adrian came from a wealthy Belgian family and attended Oxford University. However, when the Second Boer War began in 1899, he abandoned his studies as he wanted to fight, despite his parents immensely discouraging this as he was still underage and not yet a British citizen. Because of this, he reportedly enlisted using a false name and claimed to be older than he actually was. This decision was what would mark the beginning of one of the most extraordinary military careers of all time. Adrian is known as the Unkillable Soldier due to the amount of times he was wounded but still kept fighting. Adrian was shot in the stomach during the Second Boer War, shot in the groin during the Boer War, shot in the face fighting in British Somaliland, left eye being destroyed by a bullet leaving him permanently blind in that eye, lost part of his ear, his left hand was severely damaged by gunfire during the First World War, two of his fingers were reportedly torn off by Adrian himself after a doctor refused to amputate them, was seriously wounded by shrapnel in his hip, was shot through the back of the head, and suffered many additional wounds from battlefields. Eventually, surgeons even had to amputate his left hand. Despite all of these injuries, Adrian would still return to the military refusing to let his injuries end his career. In 1916, Adrian showed extraordinary bravery during the Somme, taking command of his battalion after its commanding officer was killed, repeatedly exposing himself to enemy fire, encouraged his men and helped maintain the defense during the difficult fighting. For his actions at La Boiselle in France, he received the Victoria Cross, the highest British military decoration for valor in the face of the enemy. Adrian was already missing his left eye and hand when he performed these extraordinary acts of courage. Not only that, but Adrian did not retire after World War I and went to serve in the Second World War as well, being involved in the British military mission to Poland, serving during the Norwegian campaign, involved in operations in Yugoslavia, and eventually becoming involved in diplomatic and military work connected with China. Adrian would also come to survive a plane crash during the Second World War when the aircraft he was traveling on for military business crashed. Adrian would also escape from an Italian prisoner-of-war (POW) camp in 1941; his aircraft involved in an incident over the Mediterranean and was captured by Italian forces, and despite being around 60 years at the time of this along with his various injuries from the First World War, he would manage to escape this camp after tunnelling out of it. He was subsequently sent to China to be Winston Churchill's personal representative to work with the Chinese leader at the time, Chiang Kai-shek. One of the most remarkable and remember things he claimed about his life was when he wrote in his memoirs quote, "Frankly, I had enjoyed the war" showing you an idea of how unusual his attitude was towards military life. He seemed to actually enjoy the challenges and adventures of his career, even after experiencing so many horrific injuries that a normal person would have most likely died from.</p>
         </article>
 
         <article class="person-card" id="richthofen">
           <h3>Manfred Albrecht Freiherr von Richthofen</h3>
-          <p>
-            Manfred von Richthofen (1892–1918), widely known as “The Red Baron,”
-            was a German fighter pilot and the First World War's most successful
-            fighter ace. He was officially credited with 80 aerial victories.
-            Born in Breslau, then part of the German Empire, he first served in
-            the cavalry before transferring to the German Air Service as trench
-            warfare changed the role of cavalry.
-            <br><br>
-            Richthofen became famous for his flying skill and red-painted
-            aircraft. He commanded Jagdgeschwader 1, nicknamed “The Flying
-            Circus” because its aircraft were brightly coloured and the unit
-            moved between airfields along the Western Front. His younger
-            brother, Lothar, also became a successful pilot. Richthofen
-            suffered a serious head injury in 1917 but later returned to flying.
-            <br><br>
-            On April 21, 1918, Richthofen was fatally wounded during an
-            engagement over northern France while pursuing Canadian pilot
-            Wilfrid May. Canadian pilot Arthur Roy Brown attacked during the
-            encounter, and Australian ground troops also fired at Richthofen's
-            aircraft. Historians continue to debate who fired the fatal shot.
-            Richthofen landed near Vaux-sur-Somme and died shortly afterward.
-            Australian forces gave him a military funeral with full honours.
-            His body was eventually moved to the Richthofen family burial plot
-            in Wiesbaden, Germany.
-          </p>
+          <p>Manfred Albrecht Freiherr von Richthofen was born on May 2nd, 1892 and died on April 21stm 1918. His actually name is usually said as Manfred von Richthofen, and he was a German fighter pilot during WWI. Richthofen became known as 'The Red Baron' and is widely recognized as the most successful fighter ace of the First World War. He was officially credited a total of 80 enemy aircraft shot down. He became famous and feared among the allied pilots for his red-painted aircraft, incredible flying ability, and dominance in aerial combat. What is extraordinary about him is that he had achieved all of this before dying at 25 years old. He was born in Breslau, German Empire (which is now known as Wroclaw, Poland). Richthofen reached the rank of Rittmeister (cavalry captain). Manfred came from an aristocratic Prussian family with his father being a military officer, and grew up riding horses, hunting, and participating in outdoor sports. Richthofen first joined the German cavalry before joining the air force. When WWI began, he initially served as a cavalry reconnaissance soldier. As trench warfare developed, cavalry became less useful and he eventually transferred to the German Air Service (GAS). This decision would change his life and make him the most known pilot of WWI. The nickname 'The Red Baron' came from his distinctively fully red-painted aircraft with the tail being white and multiple parts of the aircraft being Black & White for the Swastika. Opponents began identifying him by the distinctive painting and his reputation spread throughout the Allied forces. He eventually became associated with the Red Fokker Dr.I Triplane, even though he also flew other aircraft, including the Albatros fighter aircraft. During his life, he was also known as 'The Red Battle Flier'. The biggest reason why he was so famous was because between September 1916 and April 1918, he would be credited with shooting down 80 aircraft. At the time, fighter pilots were called flying aces once they achieved only five aerial victories. Richthofen's achievements including his firstly confirmed aerial victory in September 1916, reaching 16 victories by early 1917, reaching 52 victories by the end of April 1917, and reaching his 80th victory in April 1918. No other pilot of WWI surpassed the total victories that Richthofen received. Richthofen eventually became a commander of the Jagdgeschwader 1st which would come to be known as 'The Flying Circus' as all its aircraft were painted in different bright colors, and the unit frequently moving between airfields along the Western Front. Richthofen commanded a group of highly-skilled German fighter pilots and his younger brother, Lothar von Richthofen would also become a successful fighter pilot. The Flying Circus became the most decorated and famous German fighter formation of the First World War. Richthofen in 1917, suffered a serious head injury during an aerial battle when a bullet grazed his head and fractured his skull-his commanders and doctors didn't want him to return to flying after this incident as at the time Germany was losing many of its good pilots and was worried that Richthofen would eventually be killed. Despite the pressure to quit flying, Richthofen eventually returned back to combat action. On April 21st 1918, Richthofen was involved in an aerial engagement over France. During the dogfight, Richthofen was flying with The Flying Circus as they encountered Allied aircraft over the Somme region of northern France. During this engagement, Richthofen became separated from his formation, pursuing an Allied aircraft at low altitude flown by a inexperienced Canadian pilot, Lieutenant Wilfrid May. May was pursued by Richthofen when fellow Canadian, Captain Arthur Roy Brown, intervened in the dogfight. Richthofen continued chasing Wilfred failing to realize he was flying too far behind enemy lines, flying low to the ground while his fellow squadron members were dealing with a dogfight somewhere else where he moved away from the protection from his pilots. This act placed Richthofen in range of Australian ground troops who started firing at him with rifles and machineguns from the ground. However, it is not confirmed on who delivered the fatal blow to Richthofen whether it was Arthur or the ground forces. Richthofen suffered a fatal bullet wound that passed through his torso and damaged his heart. Despite this injury and severe damage to his aircraft, Richthofen managed to fly his aircraft down into a field held by Australian troops near Vaux-sur-Somme where eyewitness accounts indicate that the aircraft came down in a controlled but rough landing. According to an account later given by a Australian soldier's son (soldier was named Ernest Twycross) stated that Twycross's commanding officer sent him to capture the German pilot. When Twycross reached Richthofen's plane, Richthofen was shockingly still alive and tried to say something in German but only managing to get a few words or sounds out before dying. Richthofen's final word was "Kaputti!" which is German for something like 'finished', 'broken', or 'done for', depending on the context which it's used in. Despite how many Allied pilots he killed and instilled fear into, Richthofen's body was taken from his aircraft and brought to the Australian Flying Corps No. 3 Squadron's headquarters, where the Australians identified him and prepared him a proper burial. On April 22nd 1918 which was the day after his death, the Allied forces buried him at the civilian cemetery in Bertangles, France but wasn't an ordinary burial. The Australians had given Richthofen a full military funeral, despite him being their country's most dangerous enemy. His funeral included a specially prepared coffin, six Australian Flying Corps officers serving as pallbearers, a military firing party of approximately 25 men, a guard of honour, a priest conducting the burial service, and floral wreaths from Allied military headquarters and aviation personnel. The famous wreath "To Our Gallant and Worthy Foe" came from the Australian 5th Division Headquarters and carried the message saying 'To a Worthy and Valiant Foe' was tied to a message written on paper which said the following:
+
+"To the German Flying Corps
+Rittmeister Baron Manfred von Richthofen was killed in aerial combat on April 21st, 1918.
+He was buried with full military honours.
+From British Royal Air Force."
+This message is still preserved in Australian War Memorial archival material. After the burial and war, Richthofen's body was moved multiple times and finally in 1975, was moved to Wiesbaden, Germany to the Richthofen family burial plot at Sudfriedhof Cemetery. Until this day, Richthofen's story is still remembered around the world.</p>
         </article>
 
         <article class="person-card york" id="alvin-york">
           <h3>Alvin York</h3>
-          <p>
-            Alvin Cullum York (1887–1964) was an American soldier from
-            Tennessee and one of the most decorated American soldiers of the
-            First World War. Deeply religious and initially opposed to killing,
-            he applied for conscientious objector status. On October 8, 1918,
-            during the Meuse-Argonne Offensive in France, his unit came under
-            heavy German machine-gun fire. York took command during the
-            fighting, helped capture the German position, and escorted
-            prisoners back toward Allied lines.
-            <br><br>
-            York was born into a poor farming family in Pall Mall, Tennessee,
-            and his hunting experience made him a skilled marksman. He served
-            with Company G of the 328th Infantry Regiment, 82nd Division. His
-            actions led to the capture of four German officers and 128 other
-            soldiers, and he received the Medal of Honor. A well-known story
-            recounts his brigade commander saying, “Well York, I hear you have
-            captured the whole damn German army,” to which York replied, “No
-            sir. I only got 132.”
-            <br><br>
-            After the war, York worked to improve education in rural Tennessee
-            and established the Alvin C. York Institute. He died in Nashville
-            in 1964 and was buried in Pall Mall.
-          </p>
+          <p>Alvin Cullum York was born on December 13th, 1887 and died on September 2nd, 1964. York was an American soldier from Tennessee who became the most decorated soldier in the entire American army. York's story is particularly interesting as he wasn't originally interested in serving in the military and was actually deeply religious and opposed killing and initially applied for conscientious objector status. However on October 8th 1918, during the Meuse-Argonne Offensive in France, York found himself in an extraordinary battlefield situation after his unit came under devasting and destructive German machine-gun fire where he would take command of the unit and fought back against the German positions and captured 132 German soldiers. York received the Medal of Honor from this act of bravery, the highest military award in the American military. York was born in Pall Mall, Fentress County, Tennessee, USA into a poor sharecropping family and was one of eleven children. At the end of his military career, he was recognized as a Corporal and then later became a Sergeant. York was assigned to Company G of the 328th Infantry Regiment of the 82nd Airborne Division, known as the 'Screaming Eagles'. York grew up in the Cumberland Mountains of Tennessee where his life was physically demanding and exhausting where he was constantly working on the family farm, hunting for food, fishing, cutting timber, and supporting his family financially. Alvin's hunting experience made him a accurate marksman and was particularly familiar with shooting small game in the woods, which required patience, concentration, and accuracy. October 8th of 1918 made York famous and known as 'his extraordinary day' where he was situated near Chatel-Chehery, France during the Meuse-Argonne Offensive when the American Army was attempting the break through German defensive positions and advance through the Argonne forest. York at this time, was serving as a corporal inside the 82nd Airborne Division when him and a group of soldiers were sent to deal with German positions which were threatening the American advance. The patrol unexpectedly had become under extremely heavy fire from German positions where the situation quickly became disastrous with several soldiers being killed and wounded almost immediately. The officers and non-commissioned officers responsible for leading the patrol also became casualties and York found himself having to take command. Despite being extremely outnumbered and outgunned, York suppressed German fire and forced the German defenders to surrender. His Medal of Honor specifically came from him leading his men against a machine-gun position, capturing the German position along with four officers and 128 other soldiers. The patrol rounded up the men and escorted the prisoners back toward the Allied lines. After the escort, both a famous yet funny interaction took place between York and Brigadier General Julian Robert Lindsay who was his brigade commander, telling him quote "Well York, I hear you have captured the whole damn German army." where York would reply with "No sir. I only got 132." A funnier detail of the incident when he was asked how he managed to capture so many Germans with his small group, York reportedly said "I surrounded 'em'". After his successfully military service and life, York would die in Nashville, Tennessee at the rightful age of 76. A contributing amount of factors lead to York finally dying where he had suffered a series of health problems in his later years, experienced a cerebral haemorrhage (bleeding inside the brain) which commonly described in accounts of his death as a stroke, spent time in the hospital in Nashville, and died following complications from his illness on September 2nd, 1964. After his death, York was buried at Wolf River Cemetery in Pall Mall, Tennessee, and his wife Gracie Williams York, survived him and continued his legacy on. A fun fact about York was that after his successful career, he spent much of his later life trying to improve education in rural Tennessee and established the Alvin C. York Institute which helped children receive proper education and have a positive environment to be in since York didn't get the luxury of advanced education in his life.</p>
         </article>
 
         <article class="person-card roche" id="albert-roche">
           <h3>Albert Severin Roche</h3>
-          <p>
-            Albert Séverin Roche (1895–1939) was a French infantryman remembered
-            as an ordinary enlisted soldier with a remarkable reputation for
-            bravery. He was reportedly credited with capturing about 1,180
-            German soldiers, wounded nine times, and awarded some of France's
-            highest military decorations. His nickname, “Le premier soldat de
-            France,” means “The First Soldier of France.” Roche was born in
-            Réauville, France, to a farming family and died in 1939 at age 44.
-            <br><br>
-            His family expected him to work on the farm, but Roche wanted to
-            enlist when the First World War began. Accounts say his father
-            opposed his decision and that Roche left home to seek enlistment.
-            He was reportedly rejected more than once because of his age and
-            size before being accepted into a chasseurs unit. Roche became
-            frustrated with training and wanted to reach the front. According
-            to accounts, after deserting the training camp and being caught,
-            he told an officer, “The bad soldiers are sent up there, and I want
-            to go where they fight.” He was eventually transferred to the 27th
-            Battalion of Chasseurs Alpins, known as the “Blue Devils.”
-            <br><br>
-            At the front, Roche volunteered for dangerous assignments and
-            developed a reputation for courage and initiative. Stories about
-            his service describe him holding a position alone after a
-            bombardment, using the rifles and grenades of fallen comrades to
-            make the Germans believe the trench was still defended. Other
-            accounts tell of him approaching a German blockhouse, capturing
-            weapons and prisoners, and escaping after being taken prisoner.
-            These dramatic stories are often repeated in accounts of his life,
-            though some details are difficult to independently verify.
-            <br><br>
-            One especially well-known story places Roche during the Second
-            Battle of the Aisne in 1917. It says he crawled through dangerous
-            ground for hours to rescue a wounded French captain, then carried
-            him back to French lines. Exhausted, Roche reportedly fell asleep
-            away from his assigned post and was accused of abandoning it. The
-            account says he was sentenced to death, but the captain regained
-            consciousness and confirmed Roche had saved him just as the
-            execution was about to take place.
-            <br><br>
-            By the end of the war, Roche had reportedly been wounded nine times
-            and received decorations including the Legion of Honour, the
-            Médaille militaire, and the Croix de Guerre. On November 27, 1918,
-            Marshal Ferdinand Foch is said to have introduced him as “the first
-            soldier of France.” After the war, Roche worked in agriculture,
-            road maintenance, municipal work, and firefighting. He married
-            Madeleine Jean and had a daughter. He died after a road accident
-            near Avignon in 1939.
-          </p>
+          <p>Albert Severin Roche is one of the most remarkable, yet relatively forgotten solders of the First World War. His story is interesting because he was not a general, officer, or an aristocrat but he remained an ordinary enlisted soldier despite an extraordinary record of bravery. Albert was a French infantryman who reportedly captured approximately 1,180 German soldiers, was wounded nine times, and received some of France's highest military decorations. Albert's nickname was 'Le premier soldat de France' which translates to 'The First Soldier of France'. He was born on March 5th, 1895 in Reauville, France and died on April 14th, 1939, at the age of 44. Albert was a farmer's son who became one of the most celebrated French-enlisted soldiers of World War I. His story is extraordinary because it combines poverty, rebellion, repeated rejection by the military, battlefield bravery, captivity, an alleged near-execution, and eventual recognition by Marshal Ferdinand Foch. Roche has many dramatic stories situated with him. His family expected him to work on the farm, but we wanted something different and was eager to join the French army when the First World War began despite major disproval by his father. He was one of seven children born into a modest family. His father opposed his enlistment because he needed Roche to help with the family's agricultural work. His determination to become a soldier was so strong that he eventually left home against his father's wishes to enlist in the military-Albert packed his belongings and left home without his father's permission where he would then travel to a military recruiting area, hoping he might be accepted there. Albert was rejected multiple times because of his size and age but finally got his way and got into the French military. He was accepted into the 30th Battalion of Chasseurs and sent to a military training camp where he finally got to become a soldier but was about to encounter anther problem. Roche was not a particularly suited person to the routine of military training. He wanted to fight but instead found himself spending his days in a training camp. Accounts state that he was reportedly hot-tempered and argumentative, poorly assessed during training, unpopular with some of his instructors, frustrated with routine military exercises, frequently involved in arguments with superiors, and was involved in fights with other soldiers. He was extremely frustrated and anxious that the war was happening at the front while he was being cooped up behind in a camp to learn military drills. Albert deliberately deserted and walked away from the military training camp, and accounts state that these escapes were not an ordinary attempt to escape but he wanted to be caught. Roche understood that deserting was a serious offence and believed that being punished might get him sent to front. Military authorities caught him and arrested him for desertion where he was brought before an officers and was questioned about his behavior. When the officer wanted to know why he abandoned the training, Roche reportedly responded defiantly as "The bad soldiers and sent up there, and I want to go where they fight." He told his officer he'd rather be sent to the front than spend his time in a training camp and astounded his superiors from his comment. He got the punishment he wanted and was transferred to the 27th Battalion of Chasseurs Alpins to the frontline on July 3rd, 1915. This unit was famous for the French mountain infantrymen known as the 'Les Diables Bleus' (Blue Devils). This unit was an experienced frontline unit who fought in difficult mountainous terrain. Once Albert reached the frontlines, his personality to work in his favor. Albert volunteered for multiple dangerous assignments and developed a reputation for courage and taking initiative. One of his most famous accounts was when he was fighting in the Vosges Mountains in the Alsace region. His position at Sudel came under a devastating German artillery bombardment and according to accounts of his service, the bombardment killed every soldier defending the trench position except Albert and he was left alone, When the German Kaiser started a major assault on the trench, he pushed the Kaiser back alone in an unbelievable manner. Roche reportedly gathered the rifles belonging to his dead comrades, moved along the trench firing different weapons, used grenades against the advancing Germans, and created the impression that the French position was still defended by an entire group of men. The Germans eventually were forced into retreat by one man. Anther historic account of Albert's military service was when he volunteered for a dangerous reconnaissance mission at the German blockhouse. This would take place on the Aisne front and rather than simply attacking the fortified position with a large group, he supposedly approached the German fortification stealthily. He found a large group of German soldiers around a stove and exploited this through a chimney and threw grenades down it, causing chaos to erupt throughout the fortress. The Germans believed they were under attack by a much larger group as Roche returned with captured machineguns and prisoners. Anther story of his service depicts where Roche was on patrol accompanied by a wounded French lieutenant when the patrol was overwhelmed and both Albert and the lieutenant were captured. Roche was separated for interrogation and managed to overpower his German interrogator and took control of a pistol and turned the situation around forcing the German soldiers to surrender. Albert was carrying the French lieutenant back to friendly lines and had captured 42 Germans, holding them at gunpoint through the way back. Anther account was arguably the most dramatic episode in Roche's story while during the Second Battle of the Aisne in 1917, a French captain was seriously wounded in the fighting. The captain was stranded in dangerous territory between the French and German positions in 'No Man's Land'. Roche willingly volunteered to rescue and retrieve him. Roche crawled through barbed wire, mud, and other harsh conditions for approximately six hours before he reached the captain. Once he reached his position, Albert started dragging him back to French lines which took anther four hours. Albert was successful and got the captain to French medical personnel. After this, Roche was completely exhausted and collapsed, falling asleep in a guard position. A French patrol subsequently discovered him sleeping away from his assigned position where they believed he had abandoned his post. Roche tried to explain what had happened but he had no witnesses who could immediately confirm if his account was true or not. The captain he rescued was currently unconscious in a French field hospital and Roche was arrested and accused of abandoning his military duties. Under the harsh wartime military system at the time, the offence could carry the death penalty where Roche was sentenced execution by firing squad. According to accounts, Roche wrote a farewell letter to his father which essentially said that he was about to die despite being innocent with the note saying quote "In an hour I shall be shot, but I assure you that I am innocent." The messenger arrives and Roche was taken before the firing squad, tied up against a pole ready to be executed. However in a stroke of luck and amazing timing, the messenger returned with a confirmation message from the wounded captain who Roche rescued regained consciousness and testified that Roche ha saved him where then the execution was stopped. Albert's life was saved by the testimony of the very man he had rescued hours earlier and the messenger arriving at the last possible moment is the most memorable episode in his story. By the end of the war, Roche had developed an extraordinary military record with reported achievements like capturing approximately 1,180 German soldiers, nine wounds sustained during the war, numerous dangerous reconnaissance missions, the capture of the German fortified positions, the rescue of wounded French officers, and multiple other military awards and commendation for bravery and valor. Albert received several prestigious French decorations, some including the Legion d'honneur, Medaille millitaire, and the Croix de Guerre 1914-1918. On November 27th of 1918, Marshal Foch calls him the First Soldier of France. Following the Armistice, Foch introduced Roche to the people of Alsace with the famous words "I present to you your liberator, Albert Roche. He is the first soldier of France!" After the war, Roche returned to agricultural work, road maintenance and municipal labor, and firefighting at an explosives factory in Sorgues. He married a woman named Madeleine Jean and had a daughter. He would die at the age of 44 in 1939 after a road accident near Avignon.</p>
         </article>
       </div>
     </section>
