@@ -57,7 +57,7 @@
       z-index: 19;
       top: 4.8rem;
       left: 1rem;
-      width: min(360px, calc(100vw - 2rem));
+      width: min(390px, calc(100vw - 2rem));
       max-height: min(75vh, 620px);
       overflow-y: auto;
       padding: 0.6rem;
@@ -76,7 +76,7 @@
     .menu-link {
       display: block;
       width: 100%;
-      padding: 0.75rem;
+      padding: 0.8rem;
       border: 0;
       border-radius: 6px;
       background: transparent;
@@ -95,25 +95,44 @@
     }
 
     .menu-subitems {
-      margin: 0.1rem 0 0.5rem 1rem;
-      padding-left: 0.6rem;
+      margin: 0.15rem 0 0.65rem 1rem;
+      padding-left: 0.65rem;
       border-left: 1px solid #666;
     }
 
     .menu-link.nested {
       padding-left: 1.1rem;
+      font-size: 0.96rem;
+    }
+
+    .menu-category {
+      display: block;
+      margin: 0.3rem 0 0.2rem 0.75rem;
+      padding: 0.55rem 0.75rem;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .menu-category-links {
+      margin-left: 1rem;
+      padding-left: 0.65rem;
+      border-left: 1px solid #555;
+    }
+
+    .menu-link.deep {
+      padding-left: 1.1rem;
       font-size: 0.94rem;
     }
 
     main {
-      width: min(1240px, calc(100% - 2rem));
+      width: min(1500px, calc(100% - 2rem));
       margin: 0 auto;
       padding: 4.2rem 0 4rem;
     }
 
     section.page {
-      min-height: 100vh;
-      padding: 0.25rem 0 4rem;
+      padding: 0.25rem 0 3rem;
       scroll-margin-top: 1rem;
     }
 
@@ -130,17 +149,17 @@
     .page-subtitle {
       margin: 0 0 2rem;
       color: #d3d3d3;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
     }
 
     .intro-boxes {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 1.15rem;
     }
 
     .intro-card {
-      padding: 1.2rem 1.4rem;
+      padding: 1.3rem 1.5rem;
       border-radius: 10px;
       background: #fff;
       color: #171717;
@@ -151,13 +170,14 @@
     .intro-card h2 {
       margin: 0 0 0.8rem;
       text-align: center;
-      font-size: 1.35rem;
+      font-size: 1.45rem;
     }
 
     .intro-card ul {
       margin: 0;
       padding-left: 1.4rem;
-      line-height: 1.65;
+      font-size: 1.05rem;
+      line-height: 1.7;
     }
 
     .author {
@@ -171,9 +191,9 @@
 
     .history-heading,
     .people-heading {
-      margin: 1.6rem 0 0.5rem;
+      margin: 1.7rem 0 0.65rem;
       text-align: center;
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
       scroll-margin-top: 1rem;
     }
 
@@ -181,41 +201,40 @@
     .people-label {
       margin: 1.25rem 0 1rem;
       color: #ddd;
-      font-size: 1.25rem;
+      font-size: 1.5rem;
       scroll-margin-top: 1rem;
     }
 
-    .battle-grid,
-    .people-grid {
+    .battle-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
+      gap: 1.5rem;
       align-items: start;
     }
 
-    .battle-column,
-    .people-column {
+    .battle-column {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.5rem;
       min-width: 0;
     }
 
     .battle-card,
     .person-card {
-      padding: 1.25rem;
+      padding: 1.5rem;
       border: 1px solid #777;
       border-radius: 10px;
       background: #171717;
-      line-height: 1.65;
+      line-height: 1.75;
       scroll-margin-top: 1rem;
     }
 
     .battle-card h3,
     .person-card h3 {
-      margin: 0 0 0.8rem;
+      margin: 0 0 1rem;
       color: #fff;
-      font-size: 1.25rem;
+      font-size: 1.45rem;
+      line-height: 1.4;
       text-align: center;
     }
 
@@ -223,21 +242,27 @@
     .person-card p {
       margin: 0;
       color: #e4e4e4;
+      font-size: 1.08rem;
+      line-height: 1.75;
     }
 
     .people-grid {
+      display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
     }
 
     .person-card.york {
       grid-column: 2;
     }
 
-    @media (max-width: 850px) {
-      .intro-boxes {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    @media (max-width: 950px) {
+      main {
+        width: min(100% - 2rem, 850px);
       }
 
+      .intro-boxes,
       .people-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -261,6 +286,16 @@
 
       .person-card.york {
         grid-column: auto;
+      }
+
+      .battle-card,
+      .person-card {
+        padding: 1.15rem;
+      }
+
+      .battle-card p,
+      .person-card p {
+        font-size: 1rem;
       }
 
       .author {
@@ -311,20 +346,26 @@
     </button>
     <div class="menu-subitems" id="page2Links" hidden>
       <a class="menu-link" href="#page-2">Teleport to this page number</a>
-      <a class="menu-link nested" href="#battles">Battles</a>
-      <a class="menu-link nested" href="#somme">Battle of the Somme</a>
-      <a class="menu-link nested" href="#yser">Battle of Yser</a>
-      <a class="menu-link nested" href="#verdun">Fields of Verdun</a>
-      <a class="menu-link nested" href="#passchendaele">The Battle of Passchendaele</a>
-      <a class="menu-link nested" href="#hill-142">The Battle of Hill 142</a>
-      <a class="menu-link nested" href="#hill-70">The Battle of Hill 70</a>
-      <a class="menu-link nested" href="#first-ypres">The First Battle of Ypres</a>
-      <a class="menu-link nested" href="#vimy">Vimy Ridge</a>
-      <a class="menu-link nested" href="#famous-people">Famous Individuals</a>
-      <a class="menu-link nested" href="#pegahmagabow">Francis Pegahmagabow</a>
-      <a class="menu-link nested" href="#carton-de-wiart">Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</a>
-      <a class="menu-link nested" href="#richthofen">Manfred Albrecht Freiherr von Richthofen</a>
-      <a class="menu-link nested" href="#alvin-york">Alvin York</a>
+
+      <span class="menu-category">Battles</span>
+      <div class="menu-category-links">
+        <a class="menu-link deep" href="#somme">Battle of the Somme</a>
+        <a class="menu-link deep" href="#yser">Battle of Yser</a>
+        <a class="menu-link deep" href="#verdun">Fields of Verdun</a>
+        <a class="menu-link deep" href="#passchendaele">The Battle of Passchendaele</a>
+        <a class="menu-link deep" href="#hill-142">The Battle of Hill 142</a>
+        <a class="menu-link deep" href="#hill-70">The Battle of Hill 70</a>
+        <a class="menu-link deep" href="#first-ypres">The First Battle of Ypres</a>
+        <a class="menu-link deep" href="#vimy">Vimy Ridge</a>
+      </div>
+
+      <span class="menu-category">Famous Individuals</span>
+      <div class="menu-category-links">
+        <a class="menu-link deep" href="#pegahmagabow">Francis Pegahmagabow</a>
+        <a class="menu-link deep" href="#carton-de-wiart">Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</a>
+        <a class="menu-link deep" href="#richthofen">Manfred Albrecht Freiherr von Richthofen</a>
+        <a class="menu-link deep" href="#alvin-york">Alvin York</a>
+      </div>
     </div>
   </nav>
 
@@ -619,7 +660,7 @@
       </div>
 
       <h2 class="people-heading" id="famous-people">1910-1919 Important People</h2>
-      <p class="people-label">Famous Individuals</p>
+      <p class="people-label" id="famous-individuals">Famous Individuals</p>
 
       <div class="people-grid">
         <article class="person-card" id="pegahmagabow">
