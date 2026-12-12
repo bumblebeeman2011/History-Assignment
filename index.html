@@ -125,6 +125,7 @@
       width: min(1500px, calc(100% - 2rem));
       margin: 0 auto;
       padding: 4.2rem 0 4rem;
+      zoom: 67%;
     }
 
     section.page {
@@ -253,6 +254,112 @@
       margin-bottom: 0;
     }
 
+    .search-toolbar {
+      position: fixed;
+      z-index: 21;
+      top: 1rem;
+      right: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      max-width: calc(100vw - 6rem);
+      padding: 0.35rem;
+      border: 1px solid #666;
+      border-radius: 8px;
+      background: #171717;
+    }
+
+    .search-toolbar input[type="search"] {
+      width: clamp(120px, 24vw, 340px);
+      min-width: 0;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid #777;
+      border-radius: 5px;
+      background: #080808;
+      color: #fff;
+      font: inherit;
+    }
+
+    .search-toolbar button {
+      min-width: 2rem;
+      padding: 0.35rem 0.55rem;
+      border: 1px solid #666;
+      border-radius: 5px;
+      background: #252525;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .search-toolbar button:hover:not(:disabled),
+    .search-toolbar button:focus-visible {
+      background: #444;
+    }
+
+    .search-toolbar button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #searchStatus {
+      min-width: 4.5rem;
+      color: #ddd;
+      font-size: 0.9rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .search-hit {
+      border-radius: 2px;
+      background: #f3df59;
+      color: #111;
+    }
+
+    .search-hit.current {
+      outline: 2px solid #ff8c00;
+      background: #ffb000;
+      color: #111;
+    }
+
+    .view-controls {
+      position: fixed;
+      z-index: 21;
+      bottom: 1rem;
+      left: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: calc(100vw - 2rem);
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #666;
+      border-radius: 8px;
+      background: #171717ee;
+    }
+
+    .view-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #eee;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .view-control input[type="range"] {
+      width: clamp(90px, 14vw, 190px);
+      accent-color: #ddd;
+    }
+
+    #zoomStatus {
+      min-width: 3.2rem;
+      color: #ddd;
+      text-align: right;
+    }
+
+    .view-control.pan-control input[type="range"] {
+      width: clamp(100px, 18vw, 250px);
+    }
+
     @media (max-width: 950px) {
       main {
         width: min(100% - 2rem, 850px);
@@ -291,6 +398,44 @@
         padding: 0 1rem 1rem;
         text-align: right;
       }
+
+      .search-toolbar {
+        gap: 0.2rem;
+        padding: 0.25rem;
+      }
+
+      .search-toolbar input[type="search"] {
+        width: clamp(90px, 28vw, 180px);
+      }
+
+      #searchStatus {
+        min-width: 3.5rem;
+        font-size: 0.78rem;
+      }
+
+      .search-toolbar button {
+        min-width: 1.8rem;
+        padding: 0.3rem;
+      }
+
+      .view-controls {
+        right: 1rem;
+        flex-wrap: wrap;
+        gap: 0.3rem 0.8rem;
+      }
+
+      .view-control {
+        gap: 0.3rem;
+        font-size: 0.8rem;
+      }
+
+      .view-control input[type="range"] {
+        width: clamp(75px, 24vw, 140px);
+      }
+
+      .view-control.pan-control input[type="range"] {
+        width: clamp(90px, 30vw, 170px);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -314,6 +459,31 @@
     <span></span>
     <span></span>
   </button>
+
+  <form class="search-toolbar" id="searchForm" role="search">
+    <input
+      id="siteSearch"
+      type="search"
+      placeholder="Search this page..."
+      aria-label="Search website text"
+    >
+    <output id="searchStatus" aria-live="polite">0 matches</output>
+    <button id="previousMatch" type="button" aria-label="Previous search result" disabled>↑</button>
+    <button id="nextMatch" type="button" aria-label="Next search result" disabled>↓</button>
+  </form>
+
+  <div class="view-controls" aria-label="Zoom and horizontal scrolling controls">
+    <label class="view-control" for="zoomSlider">
+      Zoom
+      <input id="zoomSlider" type="range" min="0" max="200" value="67">
+      <output id="zoomStatus" for="zoomSlider">67%</output>
+    </label>
+
+    <label class="view-control pan-control" for="panSlider">
+      Pan
+      <input id="panSlider" type="range" min="0" max="0" value="0">
+    </label>
+  </div>
 
   <nav class="page-menu" id="pageMenu" aria-label="Page navigation" hidden>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="page1Links">
@@ -639,6 +809,177 @@
         setMenuOpen(false);
       }
     });
+
+    const mainContent = document.querySelector("main");
+    const zoomSlider = document.getElementById("zoomSlider");
+    const zoomStatus = document.getElementById("zoomStatus");
+    const panSlider = document.getElementById("panSlider");
+
+    function updatePanSlider() {
+      const maxPan = Math.max(
+        0,
+        document.documentElement.scrollWidth - window.innerWidth
+      );
+
+      panSlider.max = String(maxPan);
+      panSlider.value = String(Math.min(window.scrollX, maxPan));
+    }
+
+    zoomSlider.addEventListener("input", () => {
+      const zoom = Number(zoomSlider.value);
+      mainContent.style.zoom = `${zoom}%`;
+      zoomStatus.value = `${zoom}%`;
+      requestAnimationFrame(updatePanSlider);
+    });
+
+    panSlider.addEventListener("input", () => {
+      window.scrollTo({
+        left: Number(panSlider.value),
+        top: window.scrollY,
+        behavior: "auto"
+      });
+    });
+
+    window.addEventListener("scroll", updatePanSlider, { passive: true });
+    window.addEventListener("resize", updatePanSlider);
+    window.addEventListener("load", updatePanSlider);
+    requestAnimationFrame(updatePanSlider);
+
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("siteSearch");
+    const searchStatus = document.getElementById("searchStatus");
+    const previousMatchButton = document.getElementById("previousMatch");
+    const nextMatchButton = document.getElementById("nextMatch");
+
+    let searchMatches = [];
+    let currentMatchIndex = -1;
+
+    function clearSearchHighlights() {
+      mainContent.querySelectorAll("mark.search-hit").forEach((mark) => {
+        mark.replaceWith(document.createTextNode(mark.textContent));
+      });
+
+      mainContent.normalize();
+      searchMatches = [];
+      currentMatchIndex = -1;
+    }
+
+    function updateSearchControls() {
+      const hasMatches = searchMatches.length > 0;
+      searchStatus.value = hasMatches
+        ? `${currentMatchIndex + 1} / ${searchMatches.length}`
+        : "0 matches";
+      previousMatchButton.disabled = !hasMatches;
+      nextMatchButton.disabled = !hasMatches;
+    }
+
+    function showSearchMatch(index) {
+      if (searchMatches.length === 0) {
+        return;
+      }
+
+      currentMatchIndex =
+        (index + searchMatches.length) % searchMatches.length;
+
+      searchMatches.forEach((match) => match.classList.remove("current"));
+      const activeMatch = searchMatches[currentMatchIndex];
+      activeMatch.classList.add("current");
+      activeMatch.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+        inline: "nearest"
+      });
+
+      updateSearchControls();
+    }
+
+    function searchWebsite() {
+      clearSearchHighlights();
+
+      const query = searchInput.value.trim();
+      if (!query) {
+        updateSearchControls();
+        return;
+      }
+
+      const lowerQuery = query.toLocaleLowerCase();
+      const walker = document.createTreeWalker(
+        mainContent,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!node.nodeValue.trim()) {
+              return NodeFilter.FILTER_REJECT;
+            }
+
+            const parent = node.parentElement;
+            if (parent && parent.closest("script, style, button")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }
+      );
+
+      const textNodes = [];
+      while (walker.nextNode()) {
+        textNodes.push(walker.currentNode);
+      }
+
+      const matchesToWrap = [];
+
+      textNodes.forEach((node) => {
+        const text = node.nodeValue;
+        const lowerText = text.toLocaleLowerCase();
+        let start = 0;
+
+        while (start <= lowerText.length - lowerQuery.length) {
+          const index = lowerText.indexOf(lowerQuery, start);
+          if (index === -1) {
+            break;
+          }
+
+          matchesToWrap.push({ node, index, length: query.length });
+          start = index + query.length;
+        }
+      });
+
+      for (let i = matchesToWrap.length - 1; i >= 0; i--) {
+        const match = matchesToWrap[i];
+        const range = document.createRange();
+        range.setStart(match.node, match.index);
+        range.setEnd(match.node, match.index + match.length);
+
+        const mark = document.createElement("mark");
+        mark.className = "search-hit";
+        range.surroundContents(mark);
+        searchMatches.push(mark);
+      }
+
+      searchMatches.reverse();
+
+      if (searchMatches.length > 0) {
+        showSearchMatch(0);
+      } else {
+        updateSearchControls();
+      }
+    }
+
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      searchWebsite();
+    });
+
+    previousMatchButton.addEventListener("click", () => {
+      showSearchMatch(currentMatchIndex - 1);
+    });
+
+    nextMatchButton.addEventListener("click", () => {
+      showSearchMatch(currentMatchIndex + 1);
+    });
+
+    updateSearchControls();
   </script>
 </body>
 </html>
