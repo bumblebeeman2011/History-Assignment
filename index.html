@@ -257,6 +257,10 @@
       grid-column: 2;
     }
 
+    .person-card.roche {
+      grid-column: 1;
+    }
+
     @media (max-width: 950px) {
       main {
         width: min(100% - 2rem, 850px);
@@ -267,8 +271,9 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .person-card.york {
-        grid-column: 1 / -1;
+      .person-card.york,
+      .person-card.roche {
+        grid-column: auto;
       }
     }
 
@@ -284,7 +289,8 @@
         grid-template-columns: 1fr;
       }
 
-      .person-card.york {
+      .person-card.york,
+      .person-card.roche {
         grid-column: auto;
       }
 
@@ -365,6 +371,7 @@
         <a class="menu-link deep" href="#carton-de-wiart">Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</a>
         <a class="menu-link deep" href="#richthofen">Manfred Albrecht Freiherr von Richthofen</a>
         <a class="menu-link deep" href="#alvin-york">Alvin York</a>
+        <a class="menu-link deep" href="#albert-roche">Albert Severin Roche</a>
       </div>
     </div>
   </nav>
@@ -776,6 +783,58 @@
             in 1964 and was buried in Pall Mall.
           </p>
         </article>
+
+        <article class="person-card roche" id="albert-roche">
+          <h3>Albert Severin Roche</h3>
+          <p>
+            Albert Séverin Roche (1895–1939) was a French infantryman remembered
+            as an ordinary enlisted soldier with a remarkable reputation for
+            bravery. He was reportedly credited with capturing about 1,180
+            German soldiers, wounded nine times, and awarded some of France's
+            highest military decorations. His nickname, “Le premier soldat de
+            France,” means “The First Soldier of France.” Roche was born in
+            Réauville, France, to a farming family and died in 1939 at age 44.
+            <br><br>
+            His family expected him to work on the farm, but Roche wanted to
+            enlist when the First World War began. Accounts say his father
+            opposed his decision and that Roche left home to seek enlistment.
+            He was reportedly rejected more than once because of his age and
+            size before being accepted into a chasseurs unit. Roche became
+            frustrated with training and wanted to reach the front. According
+            to accounts, after deserting the training camp and being caught,
+            he told an officer, “The bad soldiers are sent up there, and I want
+            to go where they fight.” He was eventually transferred to the 27th
+            Battalion of Chasseurs Alpins, known as the “Blue Devils.”
+            <br><br>
+            At the front, Roche volunteered for dangerous assignments and
+            developed a reputation for courage and initiative. Stories about
+            his service describe him holding a position alone after a
+            bombardment, using the rifles and grenades of fallen comrades to
+            make the Germans believe the trench was still defended. Other
+            accounts tell of him approaching a German blockhouse, capturing
+            weapons and prisoners, and escaping after being taken prisoner.
+            These dramatic stories are often repeated in accounts of his life,
+            though some details are difficult to independently verify.
+            <br><br>
+            One especially well-known story places Roche during the Second
+            Battle of the Aisne in 1917. It says he crawled through dangerous
+            ground for hours to rescue a wounded French captain, then carried
+            him back to French lines. Exhausted, Roche reportedly fell asleep
+            away from his assigned post and was accused of abandoning it. The
+            account says he was sentenced to death, but the captain regained
+            consciousness and confirmed Roche had saved him just as the
+            execution was about to take place.
+            <br><br>
+            By the end of the war, Roche had reportedly been wounded nine times
+            and received decorations including the Legion of Honour, the
+            Médaille militaire, and the Croix de Guerre. On November 27, 1918,
+            Marshal Ferdinand Foch is said to have introduced him as “the first
+            soldier of France.” After the war, Roche worked in agriculture,
+            road maintenance, municipal work, and firefighting. He married
+            Madeleine Jean and had a daughter. He died after a road accident
+            near Avignon in 1939.
+          </p>
+        </article>
       </div>
     </section>
   </main>
@@ -810,12 +869,6 @@
         toggle.setAttribute("aria-expanded", String(!isExpanded));
         submenu.hidden = isExpanded;
       });
-    });
-
-    pageMenu.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        setMenuOpen(false);
-      }
     });
 
     document.addEventListener("keydown", (event) => {
