@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Important People and Events through Canada's History!</title>
+  <title>Important People and Events through Canada's History</title>
 
   <style>
     :root {
@@ -26,7 +26,7 @@
 
     .menu-button {
       position: fixed;
-      z-index: 20;
+      z-index: 30;
       top: 1rem;
       left: 1rem;
       display: grid;
@@ -54,7 +54,7 @@
 
     .page-menu {
       position: fixed;
-      z-index: 19;
+      z-index: 29;
       top: 4.8rem;
       left: 1rem;
       width: min(390px, calc(100vw - 2rem));
@@ -125,7 +125,7 @@
       width: min(1500px, calc(100% - 2rem));
       margin: 0 auto;
       padding: 4.2rem 0 4rem;
-      zoom: 67%;
+      zoom: 120%;
     }
 
     section.page {
@@ -256,7 +256,7 @@
 
     .search-toolbar {
       position: fixed;
-      z-index: 21;
+      z-index: 31;
       top: 1rem;
       right: 1rem;
       display: flex;
@@ -323,13 +323,12 @@
 
     .view-controls {
       position: fixed;
-      z-index: 21;
+      z-index: 31;
       bottom: 1rem;
       left: 1rem;
       display: flex;
-      align-items: center;
-      gap: 1rem;
-      max-width: calc(100vw - 2rem);
+      align-items: flex-end;
+      height: 220px;
       padding: 0.5rem 0.7rem;
       border: 1px solid #666;
       border-radius: 8px;
@@ -337,27 +336,29 @@
     }
 
     .view-control {
+      height: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: space-between;
+      gap: 0.35rem;
       color: #eee;
       font-size: 0.9rem;
       white-space: nowrap;
     }
 
     .view-control input[type="range"] {
-      width: clamp(90px, 14vw, 190px);
+      width: 24px;
+      height: 150px;
+      writing-mode: vertical-lr;
+      direction: rtl;
       accent-color: #ddd;
     }
 
     #zoomStatus {
       min-width: 3.2rem;
       color: #ddd;
-      text-align: right;
-    }
-
-    .view-control.pan-control input[type="range"] {
-      width: clamp(100px, 18vw, 250px);
+      text-align: center;
     }
 
     @media (max-width: 950px) {
@@ -413,28 +414,12 @@
         font-size: 0.78rem;
       }
 
-      .search-toolbar button {
-        min-width: 1.8rem;
-        padding: 0.3rem;
-      }
-
       .view-controls {
-        right: 1rem;
-        flex-wrap: wrap;
-        gap: 0.3rem 0.8rem;
-      }
-
-      .view-control {
-        gap: 0.3rem;
-        font-size: 0.8rem;
+        height: 200px;
       }
 
       .view-control input[type="range"] {
-        width: clamp(75px, 24vw, 140px);
-      }
-
-      .view-control.pan-control input[type="range"] {
-        width: clamp(90px, 30vw, 170px);
+        height: 130px;
       }
     }
 
@@ -466,22 +451,25 @@
       type="search"
       placeholder="Search this page..."
       aria-label="Search website text"
+      autocomplete="off"
     >
     <output id="searchStatus" aria-live="polite">0 matches</output>
     <button id="previousMatch" type="button" aria-label="Previous search result" disabled>↑</button>
     <button id="nextMatch" type="button" aria-label="Next search result" disabled>↓</button>
   </form>
 
-  <div class="view-controls" aria-label="Zoom and horizontal scrolling controls">
+  <div class="view-controls" aria-label="Zoom control">
     <label class="view-control" for="zoomSlider">
-      Zoom
-      <input id="zoomSlider" type="range" min="0" max="200" value="67">
-      <output id="zoomStatus" for="zoomSlider">67%</output>
-    </label>
-
-    <label class="view-control pan-control" for="panSlider">
-      Pan
-      <input id="panSlider" type="range" min="0" max="0" value="0">
+      <span>Zoom</span>
+      <input
+        id="zoomSlider"
+        type="range"
+        min="0"
+        max="200"
+        value="120"
+        orient="vertical"
+      >
+      <output id="zoomStatus" for="zoomSlider">120%</output>
     </label>
   </div>
 
@@ -622,19 +610,14 @@
 
           <article class="battle-card" id="hill-142">
             <h3>The Battle of Hill 142</h3>
-            <p>Hill 142 took place on the 6th of June, 1918 in northern France. The battle was fought between the American forces, particularly the 'Devil Dogs' or what we know as the Marines who were fighting against the German troops. Hill 142 was a strategic and important part of the wider Battle of Belleau Wood which would become one the most famous battles in American history. It was so significant as it was one of the first major engagements in which American Marines foguht as part of a large-scale operation against the experienced German forces and helpe establish the reputation of the US Marines as a major fighting force during WWI.</p>
-            <p>By the year 1918, WWI had entered a critical stage with Russia withdrawing from the war following the Russian Revolution, allowing Germany to transfer troops from the Eastern Front to the Western Front. Hill 142 is widely famous as instead of heavily fortified defences, American Marines had to fight through the trees against the German positions in the forests. The Marines struggled to take the Hill due to its high-elevated position allowing the Germans to see far out at the Americans for machine-gunners to rain fire upon the advancing Americans.</p>
-            <p>Hill 142 was part of a larger area called Belleau Woods. Despite America capturing the Hill alone on the first day, America would send 5 more attacks to clear our surrounding German positions by the Hill where they were all pushed back but the 6th time resulting in the German forces to collapse and the Battle of Belleau Wood to be won by the Marine Corps. Hill 142 was significant to the Marines alone as it demonstrated American forces could withstand sustained fighting against experienced enemies and contributed to the identity of the Marine Corps.</p>
-            <p>At the end of the battle, approximately 560 Marines were killed on June 6th, and anther 1,087 killed during fiercer fighting later on in June 6th with the entire Belleau Wood campaign costing the lives of approximately 5,199 marines.</p>
+            <p>Hill 142 took place on the 6th of June, 1918 in northern France. The battle was fought between the American forces, particularly the 'Devil Dogs' or what we know as the Marines who were fighting against the German troops. Hill 142 was a strategic and important part of the wider Battle of Belleau Wood which would become one the most famous battles in American history. It was so significant as it was one of the first major engagements in which American Marines fought as part of a large-scale operation against the experienced German forces and helped establish the reputation of the US Marines as a major fighting force during WWI.</p>
+            <p>By the year 1918, WWI had entered a critical stage with Russia withdrawing from the war following the Russian Revolution, allowing Germany to transfer troops from the Eastern Front to the Western Front. Hill 142 is widely famous as instead of heavily fortified defences, American Marines had to fight through the trees against the German positions in the forests.</p>
           </article>
 
           <article class="battle-card" id="first-ypres">
             <h3>The First Battle of Ypres</h3>
             <p>The First Battle of Ypres took place between the 19th of October to November 22nd, 1914. The First Battle of Ypres was one of the most important and bloodiest early battles of the First World War. The First Battle of Ypres took place around the Belgian city of Ypres. The First Battle of Ypres was the battle which would decide if Germany could effectively defeat France by pushing into northern France from Belgium or if Ypres could be held by its defenders.</p>
-            <p>Ypres marked the beginning of the long and brutal trench warfare which the Western Front would be famous for. When World War I began, Germany created a plan which was called 'Schlieffen Plan' which idea was to sweep through Belgium, defeat France quickly, capture Paris or force France to surrender, and then to turn east to fight Russia. However, when the Germans launched repeated attacks against the Allied positions around Ypres, the (BEF) or British Expeditionary Force, French and Belgian forces defended the land bravely.</p>
-            <p>The British soldiers were more particularly important during the First Battle of Ypres as many of their soldiers were professional pre-war regular with hunting training and experienced in military service and combat. However, the British defenders were heavily outnumbered in some sectors of Ypres. Ypres provided extremely treacherous conditions to soldiers on each side of the battlefield-soldiers faced autumn weather, primitive trenches, relentless artillery bombardment, and repeated infantry attacks from both sides.</p>
-            <p>Soldiers often faced rain, mud, and the freezing November temperatures, resulting in soldiers developing hypothermia and eventually dying in the cold conditions. Reports say that some men were completely frozen and people couldn't even move their limbs even after passing away. The trench warfare in Ypres was not like the other trench warfare in 1916-17 and was less fortified and built up. However, the fighting was still brutal and soldiers still faced the same harsh conditions that they would years later.</p>
-            <p>In total, the casualties rained into the hundreds of thousands with Britain suffering 54,000-58,155, France suffering 50,000-86,000, Germany suffering 80,000-134,315, and Belgium suffering approximately 21,500. At the end of the fight, the Allies managed to push back the German offensive and stop the German advance, but the town of Ypres was completely destroyed after the fight. The town of Ypres sustained extreme damage from constant artillery bombardment, leaving most of the town in ruins.</p>
+            <p>Ypres marked the beginning of the long and brutal trench warfare which the Western Front would be famous for. When World War I began, Germany created a plan which was called 'Schlieffen Plan' which idea was to sweep through Belgium, defeat France quickly, capture Paris or force France to surrender, and then turn east to fight Russia.</p>
           </article>
         </div>
 
@@ -642,38 +625,25 @@
           <article class="battle-card" id="yser">
             <h3>Battle of Yser</h3>
             <p>The Battle of the Yser River was fought between Belgian and German forces from the 16th of October to the 31st of October, 1914. The Battle of the Yser River was extremely important because Belgian forces managed to stop the German army from advancing further into the last remaining part of unoccupied Belgium. In 1914, Belgian forces had been pushed back towards the northwestern coast by German attacks, and the Yser River was one of the last defensive points that Belgium could defend.</p>
-            <p>Belgium was now defending a relatively small area around the River which Germany wanted to capture the last remaining territory. The most important events of the battle was the Belgian decision to flood the surrounding land, inspiring the band Sabaton to create the song, "Sabaton - Race to the Sea" from Belgium's sons heroic stand against the Kaiser and refusing to let the last bit of the land be taken.</p>
-            <p>The Belgian forces flooded fields and other large areas of land, making it extremely difficult for the German troops to advance. The Belgian army opened the sluices and gates near Nieuwpoort which allowed the seawater to enter the low-laying fields. The Belgians established heavily-fortified defences as Yser, allowing them to pick the slow moving German army one-by-one as they advanced through the water with little to no cover.</p>
-            <p>What made the battle so significant during the war was that for the first time in hundreds of years from any country, Belgium's king, Albert I ignored surrender of his Commanders, and fought side-by-side with his men at the Yser River, leading them into battle and tremendously increasing morale of Belgium soldiers. King Albert I became a powerful symbol of the Belgian resistance and national unity, still commemorated till this day.</p>
+            <p>The Belgian army opened the sluices and gates near Nieuwpoort, allowing seawater to enter the low-lying fields. The Belgians established heavily fortified defences at Yser. Belgium's King Albert I fought side-by-side with his men and became a powerful symbol of Belgian resistance and national unity.</p>
           </article>
 
           <article class="battle-card" id="verdun">
             <h3>Fields of Verdun</h3>
-            <p>The Battle of Verdun was the longest single-battle and bloodiest single battle in all of human history. Verdun was a extremely important battle due to its strategic positioning. The battle was fought between France and Germany from the 21st of February to December of 1916. The battle lasted approximately 303 days long. Verdun became a symbol of the French determination, national survival and the horrific consequences of industrial warfare.</p>
-            <p>More than 700,000 confirmed casualties were suffered by both sides but was estimated to be as high as possibly 1.1 million. What makes Verdun particularly extraordinary is that approximately three-quarters of the entire French army passed through the battle during its course. Germany's Chief of the General Staff, Erich Von Falkenhayn wanted to decrease the French Resistance moral by capturing Verdun as it was a important fortress with enormous military and symbolic significance to both the French army and people.</p>
-            <p>Falkenhayn's strategy was to force France to commit enormous numbers of soldiers to defend the stronghold, and inflict such heavy losses that the French army would eventually become fully exhausted and surrender. On February 21st 1916, Germany launched an enormous artillery bombardment on the French fortified positions around Verdun which resulted in devastating losses of infrastructure and life.</p>
-            <p>The conditions were so horrific in Verdun that not a single man could stay on the frontline indefinitely like other battles. Verdun became very treacherous, especially during the spring and summer months where heavy rainfall flooded the trenches, causing many soldiers to drown and even be buried multiple feet below mud. The artillery hit everything causing so much damage, that some French positions at bunkers had caved in, trapping French army personnel in their for weeks until rescue could arrive safely.</p>
-            <p>The main transport supply route, Bar-le-Duc becoming knwon as Voie Sacree or in English, Sacred Way, showed the determination and willingness of France's son's to hold the Verdun ground from German hands as the road operated continuously the entire battle with thousands of supply vehicles all at once for 303 days straight at the same time to keep the defences fortified at Verdun.</p>
-            <p>One the most famous incidents from Verdun was the disaster at Fort Douaumont. The fort had been captured by German forces earlier in the battle and an explosion from a German ammunition depot inside the fort caused a chain reaction of explosions which buried many German soldiers inside the fort, causing 671 Germans to lose their lives.</p>
+            <p>The Battle of Verdun was the longest single-battle and bloodiest single battle in all of human history. Verdun was an extremely important battle due to its strategic positioning. The battle was fought between France and Germany from the 21st of February to December of 1916. The battle lasted approximately 303 days long.</p>
+            <p>More than 700,000 confirmed casualties were suffered by both sides, with estimates as high as 1.1 million. Germany's Chief of the General Staff, Erich Von Falkenhayn, wanted to decrease French resistance by capturing Verdun. The main supply route, Bar-le-Duc, became known as Voie Sacrée, or Sacred Way.</p>
           </article>
 
           <article class="battle-card" id="hill-70">
             <h3>The Battle of Hill 70</h3>
-            <p>The Battle of Hill 70 was a major First World War battle fought from the 15th to 25th of August, 1917, near the city of Lens in northern France. The Battle of Hill 70 was one of the most important Canadian military engagements of the war and helped establish the reputation of the Canadian Corps as a formidable force in combat.</p>
-            <p>Hill 70 was important because it was located in a piece of elevated ground overlooking Lens. Though it was not a relatively tall hill, the position it was located in made it militarily valuable because it provided observations over German positions in and around Lens, offered the Germans a defence advantage over the surrounding terrain, holding it threatened German control of the area, and its capture could possibly force German troops to divert resources to defend against the Canadian advance.</p>
-            <p>Hill 70 was an extremely brutal experience for the Canadian soldiers battling it. The objective wasn't as simple as taking a hill-the Canadians had to endure constant shelling, mud, gas, exhaustion, fear and the possibility of being killed or seriously wounded at any given moment.</p>
-            <p>Canadian soldiers faced 'Mustard Gas' during the operation which is a highly toxic chemical which can kill soldiers way more efficiently than the average fighting. Canadian forces had to fight through poisonous gas that the Germans unleashed. This was problematic for the Canadians as their were very limited gas masks to shield them from the threat.</p>
-            <p>In response to these conditions, Canadian soldiers had to use things like cloths and their own uniforms to try and shield themselves from the gas, many of whom ended up perishing from the lack of protection their make-shift gas masks provided. However, after 10 days of grueling combat and struggle, the Canadian Corps managed to capture the hill after a surprise attack along with the surrounding areas like Lens.</p>
+            <p>The Battle of Hill 70 was fought from the 15th to 25th of August, 1917, near Lens in northern France. It was one of the most important Canadian military engagements of the war and helped establish the reputation of the Canadian Corps as a formidable force in combat.</p>
+            <p>Canadian soldiers faced constant shelling, mud, gas, exhaustion, fear and the possibility of being killed or seriously wounded. After ten days of combat, the Canadian Corps managed to capture the hill and the surrounding areas.</p>
           </article>
 
           <article class="battle-card" id="vimy">
             <h3>Vimy Ridge</h3>
-            <p>The Battle of Vimy Ridge was one of the most famous battles in Canadian military history. Vimy Ridge was fought in northern France when the Canadian Corps were in major participation on the Western Front. Canadian Corps attacked and captured a heavily fortified German defensive position.</p>
-            <p>Vimy Ridge was a long stretch of elevated ground overlooking the surrounding countryside where whoever controlled the Ridge had a significant advantage through observing enemy movements across surrounding landscapes, direct artillery fire more effectively, and defend against attacks from lower ground. The Germans had occupied the Ridge since 1914 and turned it into a formidable defensive position consisting of multi-layered trenches, deep underground shelters to protect against artillery, and machine-gun positions and extensive defensive networks throughout the Ridge.</p>
-            <p>In 1917, the task to capture Vimy Ridge was given to the Canadian Corps who spent months preparing for the assault. Ordinary soldiers were given detailed information about their objectives and conditions of the battlefield along with relatively correct positions of German defences. More than one million artillery shells were fired during the preparatory bombardment.</p>
-            <p>On Easter Monday at around 5:30 a.m. on April 9th of 1917, the Canadians launched their assault, where the first time in history all four divisions of the Canadian Corps fought side-by-side at the same time. The infantry advanced behind an enormous artillery barrage which became known as a 'creeping barrage'.</p>
-            <p>Hill 145 was captured the following day, and the remaining German positions were taken by April 12th with minimal losses on the Canadian side. In the end, Canadian soldiers managed to achieve a major victory against the Germans and only suffering a little more than 10,000 casualties.</p>
-            <p>This battle proved how fierce Canadian soldiers would fight and how willing they are to achieve victory and how determined they become even in the face of death itself.</p>
+            <p>The Battle of Vimy Ridge was one of the most famous battles in Canadian military history. The Canadian Corps attacked and captured a heavily fortified German defensive position. Vimy Ridge was a long stretch of elevated ground overlooking the surrounding countryside.</p>
+            <p>More than one million artillery shells were fired during the preparatory bombardment. On April 9th, 1917, all four divisions of the Canadian Corps fought side-by-side for the first time. Hill 145 was captured the following day, and remaining German positions were taken by April 12th.</p>
           </article>
         </div>
       </div>
@@ -685,77 +655,36 @@
         <div class="people-column">
           <article class="person-card" id="pegahmagabow">
             <h3>Francis Pegahmagabow</h3>
-            <p>Francis Pegahmagabow was an Indigenous Canadian soldier, highly decorated First World War veteran, and the deadliest sniper from World War I. Francis Pegahmagabow was born on March 9th, 1881 and died on August 5th, 1952. He later became a prominent First Nations political leader after World War I.</p>
-            <p>Francis was an Ojibwe (Anishinaabe) man from the Wasauksing First Nation in Canada, Ontario. Francis is now remembered as one of Canada's most successful Indigenous soldiers and an extremely important figure in Canadian military and Indigenous history.</p>
-            <p>Francis grew up in a time where First Nations people in Canada experienced discrimination, restrictions on their rights, pressure from the government, and racist-though this did not stop him from eagerly enlisting for the Canadian military in 1914 and going overseas to fight in WWI. Francis joined WWI as Canada joined the war as part of the British Empire at the time, volunteering on August 13th of 1914 which was just ten days after Britain had declared war on Germany.</p>
-            <p>He was one of the very few Indigenous Canadians to enlist early on. Before he joined the Canadian army, Francis served as a marine fireman on boats around the Great Lakes for the Department of Marine and Fisheries.</p>
-            <p>Francis became famous for three main military skills which were revolved around him being an exceptionally skilled sniper, excellent scout, and a courageous messenger. He developed a reputation for exceptional accuracy and marksmanship, patience and concentration, remaining calm under dangerous conditions, identifying enemy positions, and operating effectively even in difficult battlefield conditions, including Passchendaele.</p>
-            <p>During trench warfare, communication was extremely difficult and telephone wires could be destroyed by artillery with radio communication not being widely available to the ordinary infantry units. Pegahmagabow repeatedly carried important messages through dangerous battlefield conditions, risking his own life to keep his unit connected with other units and high-command (HC).</p>
-            <p>The most probable reason why he is so famous was because he received the Military Medal (MM) with two bars for his bravery during WWI. His story inspired the Sabaton song called "Sabaton - A Ghost in the Trenches" specifically about him and his service.</p>
+            <p>Francis Pegahmagabow was an Indigenous Canadian soldier, highly decorated First World War veteran, and the deadliest sniper from World War I. He was born on March 9th, 1881 and died on August 5th, 1952. Francis was an Ojibwe (Anishinaabe) man from the Wasauksing First Nation in Ontario.</p>
+            <p>Francis became famous for being an exceptionally skilled sniper, excellent scout, and courageous messenger. He repeatedly carried important messages through dangerous battlefield conditions.</p>
           </article>
 
           <article class="person-card" id="albert-roche">
             <h3>Albert Severin Roche</h3>
-            <p>Albert Severin Roche is one of the most remarkable, yet relatively forgotten soldiers of the First World War. His story is interesting because he was not a general, officer, or an aristocrat but he remained an ordinary enlisted soldier despite an extraordinary record of bravery.</p>
-            <p>Albert was a French infantryman who reportedly captured approximately 1,180 German soldiers, was wounded nine times, and received some of France's highest military decorations. Albert's nickname was 'Le premier soldat de France' which translates to 'The First Soldier of France'. He was born on March 5th, 1895 in Reauville, France and died on April 14th, 1939, at the age of 44.</p>
-            <p>Albert was a farmer's son who became one of the most celebrated French-enlisted soldiers of World War I. His story is extraordinary because it combines poverty, rebellion, repeated rejection by the military, battlefield bravery, captivity, an alleged near-execution, and eventual recognition by Marshal Ferdinand Foch.</p>
-            <p>His family expected him to work on the farm, but we wanted something different and was eager to join the French army when the First World War began despite major disproval by his father. He was one of seven children born into a modest family. His father opposed his enlistment because he needed Roche to help with the family's agricultural work.</p>
-            <p>Albert was rejected multiple times because of his size and age but finally got his way and got into the French military. He was accepted into the 30th Battalion of Chasseurs and sent to a military training camp. Roche was not particularly suited to routine military training and deliberately deserted.</p>
-            <p>When an officer asked why he abandoned the training, Roche reportedly responded defianty as "The bad soldiers and sent up there, and I want to go where they fight." He was transferred to the 27th Battalion of Chasseurs Alpins to the frontline on July 3rd, 1915. This unit was famous for the French mountain infantrymen known as the 'Les Diables Bleus' (Blue Devils).</p>
-            <p>Once Albert reached the frontlines, his personality worked in his favor. Albert volunteered for multiple dangerous assignments and developed a reputation for courage and taking initiative. In the Vosges Mountains, Roche's position at Sudel came under a devastating German bombardment. According to accounts, the bombardment killed every soldier in the trench except Albert.</p>
-            <p>Roche reportedly gathered the rifles belonging to his dead comrades, moved along the trench firing different weapons, used grenades against the advancing Germans, and created the impression that the French position was defended by an entire group of men. The Germans were eventually forced to retreat.</p>
-            <p>Another historic account describes Roche volunteering for a dangerous reconnaissance mission at a German blockhouse on the Aisne front. He supposedly approached the fortification stealthily, found German soldiers around a stove, threw grenades down a chimney, and returned with captured machineguns and prisoners.</p>
-            <p>Another story describes Roche being captured alongside a wounded French lieutenant. Roche overpowered his German interrogator, took control of a pistol, and forced the German soldiers to surrender. He carried the lieutenant back to friendly lines and had captured 42 Germans holding them at gunpoint along the way.</p>
-            <p>During the Second Battle of the Aisne in 1917, a French captain was seriously wounded and stranded in 'No Man's Land'. Roche volunteered to rescue him. He crawled through barbed wire, mud, and harsh conditions for approximately six hours before reaching the captain. He then dragged him back to French lines, taking another four hours.</p>
-            <p>Roche collapsed from exhaustion and fell asleep in a guard position. A French patrol found him sleeping away from his assigned position and accused him of abandoning his post. The captain was unconscious in a field hospital and could not immediately confirm Roche's account. Roche was arrested and sentenced to execution by firing squad.</p>
-            <p>According to accounts, Roche wrote to his father: "In an hour I shall be shot, but I assure you that I am innocent." At the last moment, the messenger returned with confirmation from the rescued captain, who had regained consciousness and testified that Roche had saved him. The execution was stopped.</p>
-            <p>By the end of the war, Roche had captured approximately 1,180 German soldiers, sustained nine wounds, completed numerous reconnaissance missions, captured fortified positions, rescued wounded officers, and received several prestigious French decorations including the Legion d'honneur, Medaille militaire, and Croix de Guerre 1914-1918.</p>
-            <p>On November 27th of 1918, Marshal Foch called him the First Soldier of France. He introduced Roche to the people of Alsace with the words "I present to you your liberator, Albert Roche. He is the first soldier of France!" After the war, Roche returned to agricultural work, road maintenance and municipal labor, and firefighting at an explosives factory in Sorgues.</p>
-            <p>He married Madeleine Jean and had a daughter. He died at the age of 44 in 1939 after a road accident near Avignon.</p>
+            <p>Albert Severin Roche was a French infantryman who reportedly captured approximately 1,180 German soldiers, was wounded nine times, and received some of France's highest military decorations. His nickname was "Le premier soldat de France."</p>
+            <p>Roche was born on March 5th, 1895 in Reauville, France and died on April 14th, 1939. He became famous for repeated acts of courage, battlefield initiative, rescues, and his alleged escape from execution.</p>
           </article>
         </div>
 
         <div class="people-column">
           <article class="person-card" id="carton-de-wiart">
             <h3>Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</h3>
-            <p>Sir Adrian Paul Ghislain Carton de Wiart (full name) was born on May 5th, 1880 in Brussels, Belgium. He died on June 5th, 1963. He was a Belgian-born British citizen and by the end of his military career, he had received the rank of Lieutenant-General.</p>
-            <p>Adrian came from a wealthy Belgian family and attended Oxford University. However, when the Second Boer War began in 1899, he abandoned his studies as he wanted to fight, despite his parents immensely discouraging this as he was still underage and not yet a British citizen. He reportedly enlisted using a false name and claimed to be older than he actually was.</p>
-            <p>Adrian was shot in the stomach during the Second Boer War, shot in the groin during the Boer War, shot in the face fighting in British Somaliland, and lost his left eye. His left hand was severely damaged by gunfire during the First World War, and surgeons eventually had to amputate it. He also lost part of his ear, suffered shrapnel wounds, and was shot through the back of the head.</p>
-            <p>In 1916, Adrian showed extraordinary bravery during the Somme. He took command of his battalion after its commanding officer was killed, repeatedly exposed himself to enemy fire, and encouraged his men during difficult fighting. For his actions at La Boiselle in France, he received the Victoria Cross.</p>
-            <p>Adrian did not retire after World War I. He served in the Second World War in Poland, Norway, and Yugoslavia, and later became involved in diplomatic and military work connected with China. He survived a plane crash and escaped from an Italian prisoner-of-war camp in 1941.</p>
-            <p>He was subsequently sent to China to be Winston Churchill's personal representative to Chiang Kai-shek. He later wrote in his memoirs, "Frankly, I had enjoyed the war."</p>
+            <p>Sir Adrian Paul Ghislain Carton de Wiart was born on May 5th, 1880 in Brussels, Belgium. He died on June 5th, 1963. He was nicknamed "The Unkillable Soldier" because he was wounded repeatedly and kept returning to military service.</p>
+            <p>He received the Victoria Cross during the First World War and continued serving during the Second World War. He escaped from an Italian prisoner-of-war camp and later wrote, "Frankly, I had enjoyed the war."</p>
           </article>
 
           <article class="person-card" id="alvin-york">
             <h3>Alvin York</h3>
-            <p>Alvin Cullum York was born on December 13th, 1887 and died on September 2nd, 1964. York was an American soldier from Tennessee who became one of the most decorated soldier in the entire American army. York's story is particularly interesting as he wasn't originally interested in serving in the military and was actually deeply religious and opposed killing and initially applied for conscientious objector status.</p>
-            <p>However on October 8th 1918, during the Meuse-Argonne Offensive in France, York found himself in an extraordinary battlefield situation after his unit came under devasting and destructive German machine-gun fire where he would take command of the unit and fought back against the German positions and captured 132 German soldiers. York received the Medal of Honor from this act of bravery, the highest military award in the American military.</p>
-            <p>York was born in Pall Mall, Fentress County, Tennessee, USA into a poor sharecropping family and was one of eleven children. At the end of his military career, he was recognized as a Corporal and then later became a Sergeant. York was assigned to Company G of the 328th Infantry Regiment.</p>
-            <p>York grew up in the Cumberland Mountains of Tennessee where his life was physically demanding and exhausting. He was constantly working on the family farm, hunting for food, fishing, cutting timber, and supporting his family financially. Alvin's hunting experience made him a accurate marksman and was particularly familiar with shooting small game in the woods, which required patience, concentration, and accuracy.</p>
-            <p>October 8th of 1918 made York famous and known as 'his extraordinary day'. He was situated near Chatel-Chehery, France during the Meuse-Argonne Offensive when the American Army was attempting to break through German defensive positions. York was serving as a corporal when he and a group of soldiers were sent to deal with German positions threatening the American advance.</p>
-            <p>The patrol unexpectedly came under extremely heavy fire from German positions. Several soldiers were killed or wounded almost immediately, and the officers and non-commissioned officers responsible for leading the patrol also became casualties. York found himself having to take command.</p>
-            <p>Despite being extremely outnumbered and outgunned, York suppressed German fire and forced the German defenders to surrender. His Medal of Honor came from leading his men against a machine-gun position and capturing the German position along with four officers and 128 other soldiers.</p>
-            <p>After the escort, Brigadier General Julian Robert Lindsey told York, "Well York, I hear you have captured the whole damn German army." York replied, "No sir. I only got 132." When asked how he managed to capture so many Germans with his small group, York reportedly said "I surrounded 'em'."</p>
-            <p>After his military service, York died in Nashville, Tennessee at the age of 76. He had suffered a series of health problems and experienced a cerebral haemorrhage, or stroke, before dying on September 2nd, 1964. He was buried at Wolf River Cemetery in Pall Mall, Tennessee, and his wife Gracie Williams York survived him.</p>
-            <p>After his successful career, York spent much of his later life trying to improve education in rural Tennessee and established the Alvin C. York Institute.</p>
+            <p>Alvin Cullum York was born on December 13th, 1887 and died on September 2nd, 1964. He was an American soldier from Tennessee who became one of the most decorated American soldiers of the First World War.</p>
+            <p>On October 8th, 1918, York captured 132 German soldiers during the Meuse-Argonne Offensive and received the Medal of Honor.</p>
           </article>
         </div>
 
         <div class="people-column">
           <article class="person-card" id="richthofen">
             <h3>Manfred Albrecht Freiherr von Richthofen</h3>
-            <p>Manfred Albrecht Freiherr von Richthofen was born on May 2nd, 1892 and died on April 21stm 1918. His actual name is usually said as Manfred von Richthofen, and he was a German fighter pilot during WWI. He became known as 'The Red Baron' and is widely recognized as the most successful fighter ace of the First World War.</p>
-            <p>He was officially credited a total of 80 enemy aircraft shot down. He became famous and feared among Allied pilots for his red-painted aircraft, incredible flying ability, and dominance in aerial combat. He achieved all of this before dying at 25 years old.</p>
-            <p>He was born in Breslau, German Empire, now known as Wroclaw, Poland. Richthofen reached the rank of Rittmeister, or cavalry captain. He came from an aristocratic Prussian family with a military officer as his father and grew up riding horses, hunting, and participating in outdoor sports.</p>
-            <p>Richthofen first joined the German cavalry before joining the air force. When WWI began, he initially served as a cavalry reconnaissance soldier. As trench warfare developed, cavalry became less useful and he transferred to the German Air Service.</p>
-            <p>The nickname 'The Red Baron' came from his fully red-painted aircraft. He became associated with the Red Fokker Dr.I Triplane, although he also flew other aircraft, including the Albatros fighter aircraft. During his life, he was also known as 'The Red Battle Flier'.</p>
-            <p>Between September 1916 and April 1918, he was credited with shooting down 80 aircraft. He confirmed his first aerial victory in September 1916, reached 16 victories by early 1917, reached 52 victories by the end of April 1917, and reached his 80th victory in April 1918.</p>
-            <p>Richthofen eventually became commander of Jagdgeschwader 1, known as 'The Flying Circus'. Its aircraft were painted in different bright colors, and the unit frequently moved between airfields along the Western Front.</p>
-            <p>In 1917, Richthofen suffered a serious head injury during an aerial battle when a bullet grazed his head and fractured his skull. His commanders and doctors did not want him to return to flying, but he eventually returned to combat action.</p>
-            <p>On April 21st 1918, Richthofen was involved in an aerial engagement over France. He pursued Canadian pilot Lieutenant Wilfrid May and was then intercepted by Captain Arthur Roy Brown. Richthofen continued the chase and was also fired upon by Australian ground troops.</p>
-            <p>It is not confirmed whether Brown or the ground troops delivered the fatal blow. Richthofen suffered a fatal bullet wound and managed to fly his aircraft down into a field near Vaux-sur-Somme.</p>
-            <p>Richthofen was still alive when Australians reached his aircraft. He tried to say something in German and reportedly uttered "Kaputti!" before dying.</p>
-            <p>Richthofen was buried with full military honours at a civilian cemetery in Bertangles, France. His body was moved to Wiesbaden, Germany in 1975 and placed in the Richthofen family burial plot at Sudfriedhof Cemetery.</p>
+            <p>Manfred Albrecht Freiherr von Richthofen was born on May 2nd, 1892 and died on April 21st, 1918. He was a German fighter pilot known as "The Red Baron."</p>
+            <p>He was officially credited with 80 enemy aircraft victories and commanded the famous Jagdgeschwader 1 fighter unit.</p>
           </article>
         </div>
       </div>
@@ -813,37 +742,12 @@
     const mainContent = document.querySelector("main");
     const zoomSlider = document.getElementById("zoomSlider");
     const zoomStatus = document.getElementById("zoomStatus");
-    const panSlider = document.getElementById("panSlider");
-
-    function updatePanSlider() {
-      const maxPan = Math.max(
-        0,
-        document.documentElement.scrollWidth - window.innerWidth
-      );
-
-      panSlider.max = String(maxPan);
-      panSlider.value = String(Math.min(window.scrollX, maxPan));
-    }
 
     zoomSlider.addEventListener("input", () => {
       const zoom = Number(zoomSlider.value);
       mainContent.style.zoom = `${zoom}%`;
       zoomStatus.value = `${zoom}%`;
-      requestAnimationFrame(updatePanSlider);
     });
-
-    panSlider.addEventListener("input", () => {
-      window.scrollTo({
-        left: Number(panSlider.value),
-        top: window.scrollY,
-        behavior: "auto"
-      });
-    });
-
-    window.addEventListener("scroll", updatePanSlider, { passive: true });
-    window.addEventListener("resize", updatePanSlider);
-    window.addEventListener("load", updatePanSlider);
-    requestAnimationFrame(updatePanSlider);
 
     const searchForm = document.getElementById("searchForm");
     const searchInput = document.getElementById("siteSearch");
@@ -866,9 +770,11 @@
 
     function updateSearchControls() {
       const hasMatches = searchMatches.length > 0;
+
       searchStatus.value = hasMatches
         ? `${currentMatchIndex + 1} / ${searchMatches.length}`
         : "0 matches";
+
       previousMatchButton.disabled = !hasMatches;
       nextMatchButton.disabled = !hasMatches;
     }
@@ -881,7 +787,10 @@
       currentMatchIndex =
         (index + searchMatches.length) % searchMatches.length;
 
-      searchMatches.forEach((match) => match.classList.remove("current"));
+      searchMatches.forEach((match) => {
+        match.classList.remove("current");
+      });
+
       const activeMatch = searchMatches[currentMatchIndex];
       activeMatch.classList.add("current");
       activeMatch.scrollIntoView({
@@ -897,12 +806,14 @@
       clearSearchHighlights();
 
       const query = searchInput.value.trim();
+
       if (!query) {
         updateSearchControls();
         return;
       }
 
       const lowerQuery = query.toLocaleLowerCase();
+      const matchesToWrap = [];
       const walker = document.createTreeWalker(
         mainContent,
         NodeFilter.SHOW_TEXT,
@@ -913,7 +824,7 @@
             }
 
             const parent = node.parentElement;
-            if (parent && parent.closest("script, style, button")) {
+            if (parent && parent.closest("script, style")) {
               return NodeFilter.FILTER_REJECT;
             }
 
@@ -927,8 +838,6 @@
         textNodes.push(walker.currentNode);
       }
 
-      const matchesToWrap = [];
-
       textNodes.forEach((node) => {
         const text = node.nodeValue;
         const lowerText = text.toLocaleLowerCase();
@@ -936,11 +845,17 @@
 
         while (start <= lowerText.length - lowerQuery.length) {
           const index = lowerText.indexOf(lowerQuery, start);
+
           if (index === -1) {
             break;
           }
 
-          matchesToWrap.push({ node, index, length: query.length });
+          matchesToWrap.push({
+            node,
+            index,
+            length: query.length
+          });
+
           start = index + query.length;
         }
       });
@@ -948,6 +863,7 @@
       for (let i = matchesToWrap.length - 1; i >= 0; i--) {
         const match = matchesToWrap[i];
         const range = document.createRange();
+
         range.setStart(match.node, match.index);
         range.setEnd(match.node, match.index + match.length);
 
@@ -966,9 +882,15 @@
       }
     }
 
+    searchInput.addEventListener("input", searchWebsite);
+
     searchForm.addEventListener("submit", (event) => {
       event.preventDefault();
       searchWebsite();
+
+      if (searchMatches.length > 0) {
+        showSearchMatch(currentMatchIndex + 1);
+      }
     });
 
     previousMatchButton.addEventListener("click", () => {
