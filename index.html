@@ -1706,10 +1706,6 @@
       });
     });
 
-    pageMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMenuOpen(false));
-    });
-
     document.addEventListener("click", (event) => {
       if (
         !pageMenu.hidden &&
@@ -1846,6 +1842,151 @@
       viewControls.classList.add("horizontal");
       document.getElementById("verticalZoom").setAttribute("aria-pressed", "false");
       document.getElementById("horizontalZoom").setAttribute("aria-pressed", "true");
+    });
+
+    const searchForm = document.getElementById("searchForm");
+    const siteSearch = document.getElementById("siteSearch");
+    const searchStatus = document.getElementById("searchStatus");
+    const previousMatch = document.getElementById("previousMatch");
+    const nextMatch = document.getElementById("nextMatch");
+    const mainContent = document.querySelector("main");
+
+    let searchMatches = [];
+    let currentSearchMatch = -1;
+
+    function clearMainSearchHighlights() {
+      mainContent.querySelectorAll("mark.search-hit").forEach((mark) => {
+        mark.replaceWith(document.createTextNode(mark.textContent));
+      });
+
+      mainContent.normalize();
+      searchMatches = [];
+      currentSearchMatch = -1;
+    }
+
+    function updateSearchStatus() {
+      const hasMatches = searchMatches.length > 0;
+
+      searchStatus.value = hasMatches
+        ? `${currentSearchMatch + 1} / ${searchMatches.length}`
+        : "0 matches";
+
+      previousMatch.disabled = !hasMatches;
+      nextMatch.disabled = !hasMatches;
+    }
+
+    function showSearchMatch(index) {
+      if (searchMatches.length === 0) {
+        return;
+      }
+
+      currentSearchMatch =
+        (index + searchMatches.length) % searchMatches.length;
+
+      searchMatches.forEach((match) => {
+        match.classList.remove("current");
+      });
+
+      const currentMatch = searchMatches[currentSearchMatch];
+      currentMatch.classList.add("current");
+      currentMatch.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+        inline: "nearest"
+      });
+
+      updateSearchStatus();
+    }
+
+    function searchMainContent() {
+      clearMainSearchHighlights();
+
+      const query = siteSearch.value.trim();
+
+      if (!query) {
+        updateSearchStatus();
+        return;
+      }
+
+      const lowerQuery = query.toLocaleLowerCase();
+      const walker = document.createTreeWalker(
+        mainContent,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!node.nodeValue.trim()) {
+              return NodeFilter.FILTER_REJECT;
+            }
+
+            if (
+              node.parentElement?.closest(
+                "script, style, button, input, textarea, select"
+              )
+            ) {
+              return NodeFilter.FILTER_REJECT;
+            }
+
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }
+      );
+
+      const textNodes = [];
+
+      while (walker.nextNode()) {
+        textNodes.push(walker.currentNode);
+      }
+
+      textNodes.forEach((node) => {
+        const text = node.nodeValue;
+        const lowerText = text.toLocaleLowerCase();
+        const indexes = [];
+        let start = 0;
+
+        while (start <= lowerText.length - lowerQuery.length) {
+          const index = lowerText.indexOf(lowerQuery, start);
+
+          if (index === -1) {
+            break;
+          }
+
+          indexes.push(index);
+          start = index + lowerQuery.length;
+        }
+
+        const nodeMatches = new Array(indexes.length);
+
+        for (let i = indexes.length - 1; i >= 0; i--) {
+          const range = document.createRange();
+          range.setStart(node, indexes[i]);
+          range.setEnd(node, indexes[i] + query.length);
+
+          const mark = document.createElement("mark");
+          mark.className = "search-hit";
+          range.surroundContents(mark);
+          nodeMatches[i] = mark;
+        }
+
+        searchMatches.push(...nodeMatches);
+      });
+
+      if (searchMatches.length > 0) {
+        showSearchMatch(0);
+      } else {
+        updateSearchStatus();
+      }
+    }
+
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+    });
+
+    siteSearch.addEventListener("input", searchMainContent);
+    previousMatch.addEventListener("click", () => {
+      showSearchMatch(currentSearchMatch - 1);
+    });
+    nextMatch.addEventListener("click", () => {
+      showSearchMatch(currentSearchMatch + 1);
     });
 
     const detailsMenuButton = document.getElementById("detailsMenuButton");
