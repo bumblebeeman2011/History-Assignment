@@ -202,8 +202,7 @@
       scroll-margin-top: 1rem;
     }
 
-    .battle-grid,
-    .people-grid {
+    .battle-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.5rem;
@@ -211,8 +210,10 @@
     }
 
     .people-grid {
-      gap: 1.8rem;
+      display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.8rem;
+      align-items: start;
     }
 
     .battle-column,
@@ -228,7 +229,8 @@
     }
 
     .battle-card,
-    .person-card {
+    .person-card,
+    .history-topic-card {
       padding: 1.5rem;
       border: 1px solid #777;
       border-radius: 10px;
@@ -244,7 +246,8 @@
     }
 
     .battle-card h3,
-    .person-card h3 {
+    .person-card h3,
+    .history-topic-card h3 {
       margin: 0 0 1rem;
       color: #fff;
       font-size: 1.45rem;
@@ -253,7 +256,8 @@
     }
 
     .battle-card p,
-    .person-card p {
+    .person-card p,
+    .history-topic-card p {
       margin: 0 0 1.1rem;
       color: #e4e4e4;
       font-size: 1.08rem;
@@ -261,8 +265,13 @@
     }
 
     .battle-card p:last-child,
-    .person-card p:last-child {
+    .person-card p:last-child,
+    .history-topic-card p:last-child {
       margin-bottom: 0;
+    }
+
+    .battle-wide {
+      margin-top: 1.5rem;
     }
 
     .search-toolbar {
@@ -389,17 +398,20 @@
 
       .intro-boxes,
       .battle-grid,
-      .people-grid {
+      .people-grid,
+      .history-topic-grid {
         grid-template-columns: 1fr;
       }
 
       .battle-card,
-      .person-card {
+      .person-card,
+      .history-topic-card {
         padding: 1.15rem;
       }
 
       .battle-card p,
-      .person-card p {
+      .person-card p,
+      .history-topic-card p {
         font-size: 1rem;
       }
 
@@ -473,6 +485,27 @@
       color: #e7c56d;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       text-align: center;
+    }
+
+    .page-subheading {
+      margin: 1.3rem 0 0.8rem;
+      color: #eee;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+    }
+
+    .history-topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .history-topic-card h3 {
+      text-align: center;
+    }
+
+    .technology-heading {
+      margin-top: 2rem;
     }
 
     .utility-button {
@@ -661,6 +694,34 @@
       background: #383838;
     }
 
+    .details-nav .details-year {
+      display: block;
+      padding: .6rem .55rem;
+      color: #e7c56d;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .details-nav .details-section-link {
+      margin-top: .2rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .details-nav .details-sub-link {
+      padding-left: 1.5rem;
+    }
+
+    .details-nav .details-subsection-link {
+      margin-top: .45rem;
+      padding-left: 1.5rem;
+      font-weight: 700;
+    }
+
+    .details-nav .details-term-link {
+      padding-left: 2.5rem;
+    }
+
     .details-content h3 {
       margin: 1.35rem 0 .45rem;
       color: #fff;
@@ -700,13 +761,22 @@
       color: #fff;
     }
 
+    .details-content .detail-item {
+      margin-left: 2rem;
+    }
+
+    .details-content .detail-subsection {
+      margin-left: 1rem;
+    }
+
     body.light-mode {
       background: #f4f4f4;
       color: #171717;
     }
 
     body.light-mode .battle-card,
-    body.light-mode .person-card {
+    body.light-mode .person-card,
+    body.light-mode .history-topic-card {
       background: #111;
       color: #fff;
     }
@@ -875,7 +945,9 @@
             aria-label="Search important details"
             autocomplete="off"
           >
-          <output id="detailsSearchStatus" aria-live="polite">0 matches</output>
+          <output id="detailsSearchStatus" aria-live="polite">
+            0 matches
+          </output>
           <button
             type="button"
             id="detailsPrev"
@@ -905,26 +977,36 @@
           aria-label="Important details sections"
           hidden
         >
-          <a href="#details-battles">Battles</a>
-          <a href="#details-somme">Battle of the Somme</a>
-          <a href="#details-yser">Battle of Yser</a>
-          <a href="#details-passchendaele">Battle of Passchendaele</a>
-          <a href="#details-verdun">Fields of Verdun</a>
-          <a href="#details-hill142">Hill 142</a>
-          <a href="#details-firstypres">First Battle of Ypres</a>
-          <a href="#details-hill70">Hill 70</a>
-          <a href="#details-vimy">Vimy Ridge</a>
-          <a href="#details-individuals">Individuals</a>
-          <a href="#details-pegahmagabow">Francis Pegahmagabow</a>
-          <a href="#details-carton">Carton de Wiart</a>
-          <a href="#details-richthofen">Manfred von Richthofen</a>
-          <a href="#details-roche">Albert Severin Roche</a>
-          <a href="#details-york">Alvin York</a>
-          <a href="#details-key-terms">Key Terms</a>
-          <a href="#term-military">Military Terminology</a>
-          <a href="#term-tactics">Battlefield Strategies and Tactics</a>
-          <a href="#term-chemical">Chemical Warfare and Battlefield Conditions</a>
-          <a href="#term-concepts">Important Historical and Military Concepts</a>
+          <span class="details-year">1910–1939</span>
+
+          <a class="details-section-link" href="#details-battles">Battles</a>
+          <a class="details-sub-link" href="#details-somme">Battle of the Somme</a>
+          <a class="details-sub-link" href="#details-yser">Battle of Yser</a>
+          <a class="details-sub-link" href="#details-passchendaele">Battle of Passchendaele</a>
+          <a class="details-sub-link" href="#details-verdun">Fields of Verdun</a>
+          <a class="details-sub-link" href="#details-hill142">Hill 142</a>
+          <a class="details-sub-link" href="#details-firstypres">First Battle of Ypres</a>
+          <a class="details-sub-link" href="#details-hill70">Hill 70</a>
+          <a class="details-sub-link" href="#details-vimy">Vimy Ridge</a>
+
+          <a class="details-section-link" href="#details-individuals">Individuals</a>
+          <a class="details-sub-link" href="#details-pegahmagabow">Francis Pegahmagabow</a>
+          <a class="details-sub-link" href="#details-carton">Carton de Wiart</a>
+          <a class="details-sub-link" href="#details-richthofen">Manfred von Richthofen</a>
+          <a class="details-sub-link" href="#details-roche">Albert Severin Roche</a>
+          <a class="details-sub-link" href="#details-york">Alvin York</a>
+          <a class="details-sub-link" href="#details-mccrae">John McCrae</a>
+
+          <a class="details-section-link" href="#details-key-terms">Key Terms</a>
+          <a class="details-subsection-link" href="#term-military">Military Terminology</a>
+          <a class="details-term-link" href="#term-casualties">Casualties</a>
+          <a class="details-term-link" href="#term-western-front">Western Front</a>
+
+          <a class="details-subsection-link" href="#term-tactics">Battlefield Strategies and Tactics</a>
+
+          <a class="details-subsection-link" href="#term-chemical">Chemical Warfare and Battlefield Conditions</a>
+
+          <a class="details-subsection-link" href="#term-concepts">Important Historical and Military Concepts</a>
         </nav>
 
         <h3 id="details-battles">Battles</h3>
@@ -1002,15 +1084,20 @@
         </p>
 
         <p id="details-roche">
-          <strong>Albert Severin Roche</strong> — One of the most remarkable and relatively
-          unknown First World War soldiers. He captured more than 1,000 enemy soldiers and
-          was credited as "The First Soldier of France" by Marshal Ferdinand Foch.
+          <strong>Albert Severin Roche</strong> — One of the most remarkable but relatively
+          unknown soldiers of the First World War. He captured more than 1,000 enemy
+          soldiers and fought with other soldiers in the Alsace trenches.
         </p>
 
         <p id="details-york">
           <strong>Alvin York</strong> — One of the most decorated American soldiers of
-          the First World War. Although deeply religious and initially opposed to killing,
-          he captured 132 German soldiers during the Meuse-Argonne Offensive.
+          the First World War. He captured 132 German soldiers after leading an attack
+          against a German machine-gun position.
+        </p>
+
+        <p id="details-mccrae">
+          <strong>John McCrae</strong> — Canadian poet and physician who wrote
+          "In Flanders Fields" while serving during the First World War.
         </p>
 
         <hr class="section-rule">
@@ -1020,131 +1107,101 @@
         <h4 id="term-military">Military Terminology</h4>
         <hr class="subsection-rule">
 
-        <p><strong>Casualties</strong> - People who died, were captured, were wounded,
-        or were otherwise lost during fighting.</p>
+        <p id="term-casualties">
+          <strong>Casualties</strong> - Not classified as how many people died but counts
+          who died, was captured, lost, or wounded during the fighting
+        </p>
 
-        <p><strong>Western Front</strong> - The main area of fighting between Allied and
-        German forces in France and Belgium during World War I.</p>
+        <p id="term-western-front">
+          <strong>Western Front</strong> - Main area of fighting between Allied and German
+          forces in France and Belgium during WWI
+        </p>
 
         <p><strong>Allied Forces</strong> - Countries fighting against the Central Powers,
-        including Britain, France, Belgium, Canada, and later the United States.</p>
-
-        <p><strong>Central Powers</strong> - The alliance of Germany, Austria-Hungary,
-        the Ottoman Empire, and Bulgaria.</p>
-
-        <p><strong>Canadian Corps</strong> - The major Canadian military formation that
-        fought on the Western Front.</p>
-
+          which included Britain, France, Belgium, Canada, and later the United States</p>
+        <p><strong>Central Powers</strong> - The alliance that included Germany,
+          Austria-Hungary, the Ottoman Empire, and Bulgaria</p>
+        <p><strong>Canadian Corps</strong> - Major Canadian military formation that fought
+          on the Western Front</p>
         <p><strong>British Expeditionary Force (BEF)</strong> - The British Army sent to
-        fight in Europe during the First World War.</p>
-
-        <p><strong>Infantry</strong> - Soldiers who fight on foot using rifles and other
-        small arms.</p>
-
+          fight in Europe during WWI</p>
+        <p><strong>Infantry</strong> - Soldiers who fight on foot, usually using rifles
+          and other small arms</p>
         <p><strong>Artillery</strong> - Large guns used to fire explosive shells over
-        long distances.</p>
-
-        <p><strong>Machine-gun positions</strong> - Defensive locations where
-        machine-guns were placed to fire at advancing soldiers.</p>
-
+          long distances</p>
+        <p><strong>Machine-gun positions</strong> - Defensive locations where machineguns
+          were placed to fire at advancing enemy soldiers</p>
         <p><strong>Fortified position</strong> - An area strengthened with trenches,
-        bunkers, weapons, and other defensive structures.</p>
-
-        <p><strong>Counterattack</strong> - An attack launched against an enemy that has
-        recently advanced or captured a position.</p>
-
+          bunkers, weapons, and other defensive structures</p>
+        <p><strong>Counterattack</strong> - An attack launched against an enemy who has
+          recently advanced or captured a position</p>
         <p><strong>Military engagement</strong> - A battle or smaller-scale fight between
-        opposing military forces.</p>
-
+          opposing military forces</p>
         <p><strong>Defensive network</strong> - A connected system of trenches, bunkers,
-        machine-gun positions, and other fortifications.</p>
-
-        <p><strong>Canadian Expeditionary Force (CEF)</strong> - Canada's overseas
-        military force during the First World War.</p>
+          machinegun positions, and other fortifications</p>
+        <p><strong>Canadian Expeditionary Force (CEF)</strong> - Canada's overseas military
+          force during the First World War, consisting of soldiers and supporting military
+          units who served overseas</p>
 
         <h4 id="term-tactics">Battlefield Strategies and Tactics</h4>
         <hr class="subsection-rule">
 
-        <p><strong>Creeping barrage</strong> - An artillery tactic in which shells move
-        forward in stages ahead of advancing infantry.</p>
-
-        <p><strong>Dugout</strong> - An underground shelter built to protect soldiers
-        from artillery fire and enemy bombardment.</p>
-
-        <p><strong>Trench warfare</strong> - A style of fighting in which armies defend
-        positions through networks of trenches.</p>
-
-        <p><strong>Preparatory bombardment</strong> - Heavy artillery fire used before
-        an infantry assault to weaken enemy defences.</p>
-
-        <p><strong>Barbed wire</strong> - Wire obstacles placed around defensive
-        positions to slow or stop advancing soldiers.</p>
-
-        <p><strong>Strategic high ground</strong> - Elevated terrain that provides
-        military observation and defensive advantages.</p>
+        <p><strong>Creeping barrage</strong> - An artillery tactic where shells are fired
+          in a moving pattern ahead of advancing infantry to suppress enemy defenders</p>
+        <p><strong>Dugout</strong> - An underground shelter built to protect soldiers from
+          artillery bombardments and enemy fire</p>
+        <p><strong>Trench warfare</strong> - A style of fighting where opposing armies
+          defend positions from networks of trenches, often resulting in prolonged battles</p>
+        <p><strong>Preparatory bombardment</strong> - Heavy artillery fire used before an
+          infantry assault to weaken enemy defences</p>
+        <p><strong>Barbed wire</strong> - Wire obstacles placed around defensive positions
+          to slow down or stop advancing enemy soldiers</p>
+        <p><strong>Strategic high ground</strong> - Elevated terrain that provides military
+          advantages, including better observation and defensive positioning</p>
 
         <h4 id="term-chemical">Chemical Warfare and Battlefield Conditions</h4>
         <hr class="subsection-rule">
 
-        <p><strong>Mustard gas</strong> - A chemical-warfare agent that causes severe
-        burns, blistering, eye injuries, and damage to the respiratory system.</p>
-
-        <p><strong>Chemical warfare</strong> - The use of toxic chemical substances
-        as weapons during warfare.</p>
-
-        <p><strong>Gas respirator</strong> - Protective equipment designed to reduce
-        exposure to poisonous gases.</p>
-
-        <p><strong>Artillery bombardment</strong> - Continuous or repeated firing of
-        explosive artillery shells at enemy positions.</p>
-
-        <p><strong>Shell crater</strong> - A hole in the ground created by an
-        exploding artillery shell.</p>
-
-        <p><strong>No man's land</strong> - The dangerous open ground between opposing
-        trench systems.</p>
-
-        <p><strong>Hypothermia</strong> - A dangerous condition in which the body loses
-        heat faster than it can produce it.</p>
-
+        <p><strong>Mustard gas</strong> - A chemical warfare agent that causes severe burns,
+          blistering, eye injuries, and damage to the respiratory system</p>
+        <p><strong>Chemical warfare</strong> - Use of toxic chemical substances as weapons
+          during warfare</p>
+        <p><strong>Gas respirator</strong> - Protective equipment designed to reduce exposure
+          to poisonous gases</p>
+        <p><strong>Artillery bombardment</strong> - Continuous or repeated firing of explosive
+          artillery shells at enemy positions</p>
+        <p><strong>Shell crater</strong> - A hole in the ground created by an exploding
+          artillery shell</p>
+        <p><strong>No man's land</strong> - The dangerous area of open ground between opposing
+          sides trench systems</p>
+        <p><strong>Hypothermia</strong> - A dangerous condition where the body loses heat
+          faster than it can produce it</p>
         <p><strong>Attrition warfare</strong> - A strategy of weakening an enemy through
-        prolonged fighting and gradual depletion of its soldiers and resources.</p>
+          prolonged fighting and the gradual depletion of its soldiers and resources</p>
 
-        <h4 id="term-concepts">
-          Important Historical and Military Concepts
-        </h4>
+        <h4 id="term-concepts">Important Historical and Military Concepts</h4>
         <hr class="subsection-rule">
 
-        <p><strong>Schlieffen plan</strong> - Germany's pre-war strategy to defeat
-        France quickly by advancing through Belgium before turning forces toward
-        Russia.</p>
-
-        <p><strong>Eastern Front</strong> - The area of fighting involving Germany,
-        Austria-Hungary, and their opponents, particularly Russia, in Eastern Europe.</p>
-
+        <p><strong>Schlieffen plan</strong> - Germany's pre-war strategy to defeat France
+          quickly by advancing through Belgium before turning its forces toward Russia</p>
+        <p><strong>Eastern Front</strong> - The area of fighting between Germany,
+          Austria-Hungary and their opponents, particularly Russia in Eastern Europe</p>
         <p><strong>Western Front deadlock</strong> - The prolonged military stalemate
-        between opposing armies in France and Belgium.</p>
-
-        <p><strong>Strategic advantage</strong> - A position or circumstance that gives
-        a military force an important benefit.</p>
-
-        <p><strong>Military objective</strong> - A specific location, position, or goal
-        that a military force is ordered to capture or achieve.</p>
-
-        <p><strong>National identity</strong> - A shared sense of belonging and
-        connection to a country, its history, and its people.</p>
-
+          between opposing armies in France and Belgium</p>
+        <p><strong>Strategic advantage</strong> - A position or circumstance that provides
+          a military force with an important benefit</p>
+        <p><strong>Military objective</strong> - A specific location, position or goal that
+          a military force is ordered to capture or achieve</p>
+        <p><strong>National identity</strong> - A shared sense of belonging and connection
+          to a country, its history, and people</p>
         <p><strong>Military decorations</strong> - Awards given to soldiers for bravery,
-        distinguished service, or other achievements.</p>
-
-        <p><strong>Sniper</strong> - A specially trained marksman who engages targets
-        from concealed positions at long distances.</p>
-
+          distinguished service, or other military achievements</p>
+        <p><strong>Sniper</strong> - A specially trained marksman who engages targets from
+          concealed positions at long distances</p>
         <p><strong>Reconnaissance</strong> - The gathering of information about enemy
-        positions, terrain, and military activity.</p>
-
+          positions, terrain, and military activity</p>
         <p><strong>Messenger</strong> - A soldier responsible for delivering important
-        information and orders between military positions.</p>
+          information and orders between military positions</p>
       </div>
     </section>
   </div>
@@ -1224,9 +1281,7 @@
         <a class="menu-link deep" href="#somme">Battle of the Somme</a>
         <a class="menu-link deep" href="#yser">Battle of Yser</a>
         <a class="menu-link deep" href="#verdun">Fields of Verdun</a>
-        <a class="menu-link deep" href="#passchendaele">
-          The Battle of Passchendaele
-        </a>
+        <a class="menu-link deep" href="#passchendaele">The Battle of Passchendaele</a>
         <a class="menu-link deep" href="#hill-142">The Battle of Hill 142</a>
         <a class="menu-link deep" href="#hill-70">The Battle of Hill 70</a>
         <a class="menu-link deep" href="#first-ypres">The First Battle of Ypres</a>
@@ -1236,21 +1291,21 @@
       <span class="menu-category">Famous Individuals</span>
       <div class="menu-category-links">
         <a class="menu-link deep" href="#pegahmagabow">Francis Pegahmagabow</a>
-        <a class="menu-link deep" href="#carton-de-wiart">
-          Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart
-        </a>
-        <a class="menu-link deep" href="#richthofen">
-          Manfred Albrecht Freiherr von Richthofen
-        </a>
+        <a class="menu-link deep" href="#carton-de-wiart">Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</a>
+        <a class="menu-link deep" href="#richthofen">Manfred Albrecht Freiherr von Richthofen</a>
         <a class="menu-link deep" href="#alvin-york">Alvin York</a>
         <a class="menu-link deep" href="#albert-roche">Albert Severin Roche</a>
         <a class="menu-link deep" href="#john-mccrae">John McCrae</a>
       </div>
     </div>
+
+    <a class="menu-link" href="#page-3">
+      Page 3 — 1920–1929
+    </a>
   </nav>
 
   <main>
-    <section class="page" id="page-1" aria-labelledby="mainTitle">
+        <section class="page" id="page-1" aria-labelledby="mainTitle">
       <h1 id="mainTitle" class="main-title">
         Important Individuals, Events, and Technologies Through History
       </h1>
@@ -1320,9 +1375,7 @@
     </section>
         <section class="page" id="page-2" aria-labelledby="decadeTitle">
       <h1 id="decadeTitle">1910-1939</h1>
-      <p class="page-subtitle">
-        WW1, Aftermath Causes, and Tensions before WW2
-      </p>
+      <p class="page-subtitle">WW1, Aftermath Causes, and Tensions before WW2</p>
 
       <h2 class="year-heading">1910-1919</h2>
       <h2 class="history-heading">World War I</h2>
@@ -1333,38 +1386,29 @@
           <article class="battle-card" id="somme">
             <h3>Battle of the Somme</h3>
             <p>The Battle of the Somme was one of the largest and more consequential battles of the First World War. The battle was fought between British and French forces on one side and the German Empire on the other, taking place along the River Somme in northern France from the 1st of July to the 18th of November, 1916. The first day of the Somme was the single-deadliest and one of the most tragic days in British history, causing the lives of almost 20,000 men with anther almost 37,000 being injured or captured. The Somme was chosen because Britain and France wanted to weaken the German Empire.</p>
-
             <p>They chose the Somme as the French army was under enormous pressure from the German attacks at Verdun and the Somme was used to try and deter some forces from Verdun and head to the Somme to support the French. However, so many British and French soldiers died during the Somme and the land was so treacherous because the British bombarded the Somme immensely, believing that it destroyed the German defences. Most German had however, survived the artillery bombardment due to deep unground shelters they had constructed, resulting in British soldiers advancing through open grounds with little cover and allow German machine-gunners to take them by surprise and kill many of the Allied soldiers.</p>
           </article>
 
           <article class="battle-card" id="passchendaele">
             <h3>The Battle of Passchendaele</h3>
             <p>The Battle of Passchendaele, also known as the Third Battle of Ypres, was fought during the First World War between the Allied forces, mainly the British and Commonwealth troops fighting the German army. Passchendaele began on the 31st of July to the 10th of November, 1917. Passchendaele was a 3-month-long battle and is famous for its terrible mud, horrific conditions, and enormous loss of life in such a short amount of time. The Allies managed to eventually capture the village of Passchendaele, but they suffered enormous casualties for a small gain of land.</p>
-
             <p>Passchendaele happened as Britain wanted to capture the German-controlled territory in Belgium, and try to weaken the German army and gain access towards the Belgian coast where the Germans were operating submarines and causing immense casualties to both neutral countries and countries who were at war. However, their were many reasons for Passchendaele such as capturing the submarine operating bases, weaken the German army, break the 3 year deadlock at the Western Front, and to capture the high ground around Passchendaele giving the allies a strategic advantage.</p>
-
-            <p>Passchendaele had some of the most grueling fighting to ever take place in human history with ground so treacherous that you could be stuck in a hole for weeks without being able to move. In the end, the Allies captured the land of 6 miles but at the cost of more than 500,000 men on all sides of the fight.</p>
+            <p>Passchendaele had some of the most grueling fighting to ever take place in human history with ground so treacherous that you could be stuck in a hole for weeks without being able to move. In the end, the Allies captured the land of 6 miles but of the cost of more than 500,000 men on all sides of the fight.</p>
           </article>
 
           <article class="battle-card" id="hill-142">
             <h3>The Battle of Hill 142</h3>
             <p>Hill 142 took place on the 6th of June, 1918 in northern France. The battle was fought between the American forces, particularly the 'Devil Dogs' or what we know as the Marines who were fighting against the German troops. Hill 142 was a strategic and important part of the wider Battle of Belleau Wood which would become one the most famous battles in American history. It was so significant as it was one of the first major engagements in which American Marines foguht as part of a large-scale operation against the experienced German forces and helpe establish the reputation of the US Marines as a major fighting force during WWI. By the year 1918, WWI had entered a critical stage with Russia withdrawing from the war following the Russian Revolution, allowing Germany to transfer troops from the Eastern Front to the Western Front.</p>
-
             <p>Hill 142 is widely famous as instead of heavily fortified defences, American Marines had to fight through the trees against the German positions in the forests. The Marines struggled to take the Hill due to its high-elevated position allowing the Germans to see far out at the Americans for machine-gunners to rain fire upon the advancing Americans. Hill 142 was part of a larger area called Belleau Woods. Despite America capturing the Hill alone on the first day, America would send 5 more attacks to clear our surrounding German positions by the Hill where they were all pushed back but the 6th time resulting in the German forces to collapse and the Battle of Belleau Wood to be won by the Marine Corps.</p>
-
             <p>Hill 142 was significant to the Marines alone as it demonstrated American forces could withstand sustained fighting against experienced enemies and contributed to the identity of the Marine Corps. At the end of the battle, approximately 560 Marines were killed on June 6th, and anther 1,087 killed during fiercer fighting later on in June 6th with the entire Belleau Wood campaign costing the lives of approximately 5,199 marines.</p>
           </article>
 
           <article class="battle-card" id="first-ypres">
             <h3>The First Battle of Ypres</h3>
             <p>The First Battle of Ypres took place between the 19th of October to November 22nd, 1914. The First Battle of Ypres was one of the most important and bloodiest early battles of the First World War. The First Battle of Ypres took place around the Belgian city of Ypres. The First Battle of Ypres was the battle which would decide if Germany could effectively defeat France by pushing into northern France from Belgium or if Ypres could be held by its defenders. Ypres marked the beginning of the long and brutal trench warfare which the Western Front would be famous for.</p>
-
             <p>When World War I began, Germany created a plan which was called 'Schlieffen Plan' which idea was to sweep through Belgium, defeat France quickly, capture Paris or force France to surrender, and then to turn east to fight Russia. However, when the Germans launched repeated attacks against the Allied positions around Ypres, the (BEF) or British Expeditionary Force, French and Belgian forces defended the land bravely. The British soldiers were more particularly important during the First Battle of Ypres as many of their soldiers were professional pre-war regular with hunting training and experienced in military service and combat.</p>
-
             <p>However, the British defenders were heavily outnumbered in some sectors of Ypres. Ypres provided extremely treacherous conditions to soldiers on each side of the battlefield-soldiers faced autumn weather, primitive trenches, relentless artillery bombardment, and repeated infantry attacks from both sides. Soldiers often faced rain, mud, and the freezing November temperatures, resulting in soldiers developing hypothermia and eventually dying in the cold conditions. Reports say that some men were completely frozen and people couldn't even move their limbs even after passing away.</p>
-
             <p>The trench warfare in Ypres was not like the other trench warfare in 1916-17 and was less fortified and built up. However, the fighting was still brutal and soldiers still faced the same harsh conditions that they would years later. Since many of the trenches were poorly constructed, they were susceptible to collapse after rainfall and burry many soldiers multiple feet beneath mud. Psychological conditions on the battlefield was also anther enemy to both sides as many soldiers watched their friends getting killed, the sound of loud artillery drawing closer to your positions continuously, knowing that German infantry could attack at almost any moment, having very little sleep, and the constant fear of possibly being sent into an attacking force knowing you would most likely be shot and killed from the heavily defended German positions.</p>
-
             <p>In total, the casualties rained into the hundreds of thousands with Britain suffering 54,000-58,155, France suffering 50,000-86,000, Germany suffering 80,000-134,315, and Belgium suffering approximately 21,500. At the end of the fight, the Allies managed to push back the German offensive and stop the German advance, but the town of Ypres was completely destroyed after the fight. The town of Ypres sustained extreme damage from constant artillery bombardment, leaving most of the town in ruins.</p>
           </article>
         </div>
@@ -1372,222 +1416,206 @@
           <article class="battle-card" id="yser">
             <h3>Battle of Yser</h3>
             <p>The Battle of the Yser River was fought between Belgian and German forces from the 16th of October to the 31st of October, 1914. The Battle of the Yser River was extremely important because Belgian forces managed to stop the German army from advancing further into the last remaining part of unoccupied Belgium. In 1914, Belgian forces had been pushed back towards the northwestern coast by German attacks, and the Yser River was one of the last defensive points that Belgium could defend.</p>
-
             <p>Belgium was now defending a relatively small area around the River which Germany wanted to capture the last remaining territory. The most important events of the battle was the Belgian decision to flood the surrounding land, inspiring the band Sabaton to create the song, "Sabaton - Race to the Sea" from Belgium's sons heroic stand against the Kaiser and refusing to let the last bit of the land be taken.</p>
-
             <p>The Belgian forces flooded fields and other large areas of land, making it extremely difficult for the German troops to advance. The Belgian army opened the sluices and gates near Nieuwpoort which allowed the seawater to enter the low-laying fields. The Belgians established heavily-fortified defences as Yser, allowing them to pick the slow moving German army one-by-one as they advanced through the water with little to no cover.</p>
-
             <p>What made the battle so significant during the war was that for the first time in hundreds of years from any country, Belgium's king, Albert I ignored surrender of his Commanders, and fought side-by-side with his men at the Yser River, leading them into battle and tremendously increasing morale of Belgium soldiers. King Albert I became a powerful symbol of the Belgian resistance and national unity, still commemorated till this day.</p>
           </article>
 
           <article class="battle-card" id="verdun">
             <h3>Fields of Verdun</h3>
             <p>The Battle of Verdun was the longest single-battle and bloodiest single battle in all of human history. Verdun was a extremely important battle due to its strategic positioning. The battle was fought between France and Germany from the 21st of February to December of 1916. The battle lasted approximately 303 days long. Verdun became a symbol of the French determination, national survival and the horrific consequences of industrial warfare.</p>
-
             <p>More than 700,000 confirmed casualties were suffered by both sides but was estimated to be as high as possibly 1.1 million. What makes Verdun particularly extraordinary is that approximately three-quarters of the entire French army passed through the battle during its course. Germany's Chief of the General Staff, Erich Von Falkenhayn wanted to decrease the French Resistance moral by capturing Verdun as it was a important fortress with enormous military and symbolic significance to both the French army and people.</p>
-
             <p>Falkenhayn's strategy was to force France to commit enormous numbers of soldiers to defend the stronghold, and inflict such heavy losses that the French army would eventually become fully exhausted and surrender. On February 21st 1916, Germany launched an enormous artillery bombardment on the French fortified positions around Verdun which resulted in devastating losses of infrastructure and life.</p>
-
             <p>Thousands of shells would hit French positions on this day alone but more than a million artillery shells would be fired and strike French positions during the battle. The entire French military ended up fighting in Verdun but separated by shifts and not fighting all at the same time. Since Verdun was so devastating to morale and life, the French high-command was forced to create a system sending troops into the battle for 10 tens days and then extracting the survivors to replenish and send anther group in for 10 days.</p>
-
             <p>The conditions were so horrific in Verdun that not a single man could stay on the frontline indefinitely like other battles. The sights were horrific in Verdun and first-hand eyewitness accounts stated that you could not walk one step in Verdun without stepping on a body part whether it was a foot, leg, brain, or whatnot. Verdun became very treacherous, especially during the spring and summer months where heavy rainfall flooded the trenches, causing many soldiers to drown and even be buried multiple feet below mud.</p>
-
             <p>The artillery hit everything causing so much damage, that some French positions at bunkers had caved in, trapping French army personnel in their for weeks until rescue could arrive safely. The main transport supply route, Bar-le-Duc becoming knwon as Voie Sacree or in English, Sacred Way, showed the determination and willingness of France's son's to hold the Verdun ground from German hands as the road operated continuously the entire battle with thousands of supply vehicles all at once for 303 days straight at the same time to keep the defences fortified at Verdun.</p>
-
             <p>One the most famous incidents from Verdun was the disaster at Fort Douaumont. The fort had been captured by German forces earlier in the battle and an explosion from a German ammunition depot inside the fort caused a chain reaction of explosions which buried many German soldiers inside the fort, causing 671 Germans to lose their lives.</p>
           </article>
 
           <article class="battle-card" id="hill-70">
             <h3>The Battle of Hill 70</h3>
             <p>The Battle of Hill 70 was a major First World War battle fought from the 15th to 25th of August, 1917, near the city of Lens in northern France. The Battle of Hill 70 was one of the most important Canadian military engagements of the war and helped establish the reputation of the Canadian Corps as a formidable force in combat. Hill 70 was important because it was located in a piece of elevated ground overlooking Lens.</p>
-
-            <p>Though it was not a relatively tall hill, the position it was located in made it militarily valuable because it provided observations over German positions in and around Lens, offered the Germans a defence advantage over the surrounding terrain, holding it threatened German control of the area, and its capture could possibly force German troops to divert resources to defend against the Canadian advance. Hill 70 was an extremely brutal experience for the Canadian soldiers battling it.</p>
-
-            <p>The objective wasn't as simple as taking a hill-the Canadians had to endure constant shelling, mud, gas, exhaustion, fear and the possibility of being killed or seriously wounded at any given moment. The Canadian forces suffered approximately 9,000-10,000 casualties during the Hill 70 and Lens assaults. Hill 70 gave the Canadian soldiers a very hard time to advance through it because of the extreme heat, dehydration, dust & smoke, poor sleep, filthy surroundings, and exhaustion that the assault produced.</p>
-
-            <p>Canadian soldiers faced 'Mustard Gas' during the operation which is a highly toxic chemical which can kill soldiers way more efficiently than the average fighting. On top of being shelled, in fear, exhausted with very little food water and other supplies, Canadian forces had to fight through poisonous gas that the Germans unleashed. This was problematic for the Canadians as their were very limited gas masks to shield them from the threat.</p>
-
-            <p>Mustard gas could cause severe burns and blistering of the skin, serious eye injuries and temporary or permanent blindness, damage to the lungs and respiratory system, and painful injuries that could take a long time to recover home. In response to these conditions, Canadian soldiers had to use things like cloths and their own uniforms to try and shield themselves from the gas, many of whom ended up perishing from the lack of protection their make-shift gas masks provided.</p>
-
-            <p>However, after 10 days of grueling combat and struggle, the Canadian Corps managed to capture the hill after a surprise attack along with the surrounding areas like Lens.</p>
-          </article>
-
-          <article class="battle-card" id="vimy">
-            <h3>Vimy Ridge</h3>
-            <p>The Battle of Vimy Ridge was one of the most famous battles in Canadian military history. Vimy Ridge was fought in northern France when the Canadian Corps were in major participation on the Western Front. Canadian Corps attacked and captured a heavily fortified German defensive position. Vimy Ridge was a long stretch of elevated ground overlooking the surrounding countryside where whoever controlled the Ridge had a significant advantage through observing enemy movements across surrounding landscapes, direct artillery fire more effectively, and defend against attacks from lower ground.</p>
-
-            <p>The Germans had occupied the Ridge since 1914 and turned it into a formidable defensive position consisting of multi-layered trenches, deep underground shelters to protect against artillery, and machine-gun positions and extensive defensive networks throughout the Ridge. The German army basically turned Vimy Ridge into a fortress of rock, stone, firepower and additional defences.</p>
-
-            <p>The French had previously attempted to capture the Ridge but resulted in a major defeat and enormous losses. In 1917, the task to capture Vimy Ridge was given to the Canadian Corps who spent months preparing for the assault. Unlike many earlier attacks, ordinary soldiers were given detailed information about their objectives and conditions of the battlefield along with relatively correct positions of German defences.</p>
-
-            <p>More than one million artillery shells were fired during the preparatory bombardment to weaken the German defences for when the Canadians attacked. On Easter Monday at around 5:30 a.m. on April 9th of 1917, the Canadians launched their assault, where the first time in history all four divisions of the Canadian Corps fought side-by-side at the same time.</p>
-
-            <p>The infantry advanced behind an enormous artillery barrage which became known as a 'creeping barrage'. It was relatively dangerous as the Canadians had to advance extremely closely to their own artillery fire. Nevertheless, the Canadian Corps made remarkable progress and captured a majority of the Ridge in just the first day.</p>
-
-            <p>Hill 145 was captured the following day, and the remaining German positions were taken by April 12th with minimal losses on the Canadian side. Snow and sleet made visibility difficult, with churned grounds from artillery bombardments, trenches and shell craters filled with mud and water, landscape being an almost completely destroyed wasteland from shellfire, and soldiers had to carry heavy equipment while advancing across the broken ground.</p>
-
-            <p>In the end, Canadian soldiers managed to achieve a major victory against the Germans and only suffering a little more than 10,000 casualties. This battle proved how fierce Canadian soldiers would fight and how willing they are to achieve victory and how determined they become even in the face of death itself.</p>
+            <p>Though it was not a relatively tall hill, the position it was located in made it militarily valuable because it provided a clear view over German positions in and around Lens, whoever controlled it had an important observation advantage over the surrounding area. Capturing the hill would also allow Canadian forces to observe German positions and force German troops to divert resources to defend against the Canadian advance. Hill 70 was an extremely brutal experience for the Canadian soldiers battling it.</p>
+            <p>The objective wasn't as simple as taking a hill - the Canadians had to endure constant shelling, poisonous gas attacks, extreme summer heat, dehydration, exhaustion, and the constant possibility of being killed or seriously wounded. The Canadian forces suffered approximately 8,677 casualties during the wider Hill 70 and Lens operations. Hill 70 gave the Canadian soldiers a very hard time during the fighting because of the extreme heat, dehydration, dust and smoke, poor sleep, constant artillery bombardments, and exhaustion that the assault produced. Another major difficulty was the repeated German counterattacks, as German forces launched at least 21 attempts to recapture the hill, forcing Canadian soldiers to continuously defend their newly captured positions.</p>
+            <p>Canadian soldiers faced 'Mustard Gas' during the operation, that could cause severe injuries and sometimes death. On top of being shelled, and struggling with exhaustion, limited water supplies, and very little rest, Canadian forces had to fight through poisonous gas that the Germans unleashed. This was problematic for the Canadians as they had to wear protective gas respirators, which were uncomfortable and made it difficult to breathe, see, and communicate while fighting.</p>
+            <p>Mustard gas could cause severe burns and blistering of the skin, serious eye injuries and temporary or permanent blindness, damage to the lungs and respiratory system, and painful injuries that could take a long time to recover from. Although soldiers had protective equipment, it did not completely eliminate the danger of gas exposure, making mustard gas another serious threat that Canadian troops had to deal with during the battle.</p>
+            <p>However, after 10 days of grueling combat and struggle, the Canadian Corps managed to capture the hill after a surprise attack on August 15, 1917. Although the Canadians successfully captured and defended Hill 70 against repeated German counterattacks, they were unable to capture the entire city of Lens despite launching further attacks in the area.</p>
           </article>
         </div>
       </div>
 
-      <h2 class="people-heading" id="famous-people">
-        1910-1919 Important People
-      </h2>
-      <p class="people-label" id="famous-individuals">Famous Individuals</p>
+      <article
+        class="battle-card"
+        id="vimy"
+        style="grid-column: 1 / -1;"
+      >
+        <h3>Vimy Ridge</h3>
+        <p>The Battle of Vimy Ridge was one of the most famous battles in Canadian military history. Vimy Ridge was fought in northern France when the Canadian Corps were in major participation on the Western Front. Canadian Corps attacked and captured a heavily fortified German defensive position. Vimy Ridge was a long stretch of elevated ground overlooking the surrounding countryside where whoever controlled the Ridge had a significant advantage through observing enemy movements across surrounding landscapes, direct artillery fire more effectively, and defend against attacks from lower ground.</p>
+        <p>The Germans had occupied the Ridge since 1914 and turned it into a formidable defensive position consisting of multi-layered trenches, deep underground shelters to protect against artillery, and machine-gun positions and extensive defensive networks throughout the Ridge. The German army basically turned Vimy Ridge into a fortress of rock, stone, firepower and additional defences.</p>
+        <p>The French had previously attempted to capture the Ridge but resulted in a major defeat and enormous losses. In 1917, the task to capture Vimy Ridge was given to the Canadian Corps who spent months preparing for the assault. Unlike many earlier attacks, ordinary soldiers were given detailed information about their objectives and conditions of the battlefield along with relatively correct positions of German defences.</p>
+        <p>More than one million artillery shells were fired during the preparatory bombardment to weaken the German defences for when the Canadians attacked. On Easter Monday at around 5:30 a.m. on April 9th of 1917, the Canadians launched their assault, where the first time in history all four divisions of the Canadian Corps fought side-by-side at the same time.</p>
+        <p>The infantry advanced behind an enormous artillery barrage which became known as a 'creeping barrage'. It was relatively dangerous as the Canadians had to advance extremely closely to their own artillery fire. Nevertheless, the Canadian Corps made remarkable progress and captured a majority of the Ridge in just the first day.</p>
+        <p>Hill 145 was captured the following day, and the remaining German positions were taken by April 12th with minimal losses on the Canadian side. Snow and sleet made visibility difficult, with churned grounds from artillery bombardments, trenches and shell craters filled with mud and water, landscape being an almost completely destroyed wasteland from shellfire, and soldiers had to carry heavy equipment while advancing across the broken ground.</p>
+        <p>In the end, Canadian soldiers managed to achieve a major victory against the Germans, capturing the heavily defended Vimy Ridge while suffering approximately 10,600 casualties. Although these were significant losses, considering the strength of the German defensive positions and the difficulty of the assault, the Canadians achieved their objectives with fewer casualties than might have been expected from such a heavily fortified position.</p>
+      </article>
+            <p class="people-label" id="famous-individuals">Famous Individuals</p>
 
       <div class="people-grid">
-                <div class="people-column">
+        <div class="people-column">
           <article class="person-card" id="pegahmagabow">
             <h3>Francis Pegahmagabow</h3>
-
             <p>Francis Pegahmagabow was an Indigenous Canadian soldier, highly decorated First World War veteran, and the deadliest sniper from World War I. Francis Pegahmagabow was born on March 9th, 1881 and died on August 5th, 1952. He later became a prominent First Nations political leader after World War I.</p>
-
             <p>Francis was an Ojibwe (Anishinaabe) man from the Wasauksing First Nation in Canada, Ontario. Francis is now remembered as one of Canada's most successful Indigenous soldiers and an extremely important figure in Canadian military and Indigenous history. Francis was assigned to the 1st Canadian Infantry Battalion and would become a Corporal and later on in his career, would become a Sergeant-Major.</p>
-
             <p>Francis was mainly a sniper, scout, and a messenger. Francis grew up in a time where First Nations people in Canada experienced discrimination, restrictions on their rights, pressure from the government, and racist-though this did not stop him from eagerly enlisting for the Canadian military in 1914 and going overseas to fight in WWI.</p>
-
             <p>Francis joined WWI as Canada joined the war as part of the British Empire at the time, volunteering on August 13th of 1914 which was just ten days after Britain had declared war on Germany. He was one of the very few Indigenous Canadians to enlist early on.</p>
-
             <p>Before he joined the Canadian army, Francis served as a marine fireman on boats around the Great Lakes for the Department of Marine and Fisheries. Francis became famous for three main military skills which were revolved around him being an exceptionally skilled sniper, excellent scout, and a courageous messenger.</p>
-
             <p>He developed a reputation for exceptional accuracy and marksmanship, patience and concentration, remaining calm under dangerous conditions, identifying enemy positions, and operating effectively even in difficult battlefield conditions, including Passchendaele.</p>
           </article>
 
           <article class="person-card" id="albert-roche">
             <h3>Albert Severin Roche</h3>
-
             <p>Albert Severin Roche is one of the most remarkable, yet relatively forgotten soldiers of the First World War. His story is interesting because he was not a general, officer, or an aristocrat but he remained an ordinary enlisted soldier despite an extraordinary record of bravery. Albert was a French infantryman who reportedly captured approximately 1,180 German soldiers, was wounded nine times, and received some of France's highest military decorations.</p>
-
             <p>Albert's nickname was 'Le premier soldat de France' which translates to 'The First Soldier of France'. He was born on March 5th, 1895 in Reauville, France and died on April 14th, 1939, at the age of 44. Albert was a farmer's son who became one of the most celebrated French-enlisted soldiers of World War I.</p>
-
             <p>His family expected him to work on the farm, but we wanted something different and was eager to join the French army when the First World War began despite major disproval by his father. He was one of seven children born into a modest family. His father opposed his enlistment because he needed Roche to help with the family's agricultural work.</p>
-
             <p>Albert was rejected multiple times because of his size and age but finally got his way and got into the French military. He was accepted into the 30th Battalion of Chasseurs and sent to a military training camp where he finally got to become a soldier.</p>
-
             <p>Roche was not a particularly suited person to the routine of military training. He wanted to fight but instead found himself spending his days in a training camp. Accounts state that he was reportedly hot-tempered and argumentative, poorly assessed during training, unpopular with some of his instructors, frustrated with routine military exercises, frequently involved in arguments with superiors, and was involved in fights with other soldiers.</p>
+            <p>During the war, Roche repeatedly volunteered for dangerous missions and became known for his courage under fire. On one occasion, after the soldiers around him had been killed or captured, he continued fighting alone and held off German troops in the trenches. His actions helped prevent the position from immediately falling into enemy hands.</p>
+            <p>Roche also risked his life to rescue his captain, who had been wounded and left behind during a battle. He made his way through heavy German fire, reached the captain, and carried him back toward the French lines. Roche was later arrested and sentenced to execution for leaving his post, but a messenger arrived with news of his bravery and the order was stopped just in time.</p>
+            <p>By the end of the war, Roche had reportedly captured more than 1,000 enemy soldiers. Marshal Ferdinand Foch called him "The First Soldier of France," recognizing his remarkable record and bravery. Despite his extraordinary service, Roche remained relatively unknown outside France.</p>
           </article>
         </div>
-                <div class="people-column">
+
+        <div class="people-column">
           <article class="person-card" id="carton-de-wiart">
             <h3>Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</h3>
-
             <p>Sir Adrian Paul Ghislain Carton de Wiart (full name) was born on May 5th, 1880 in Brussels, Belgium. He died on June 5th, 1963. He was a Belgian-born British citizen and by the end of his military career, he had received the rank of Lieutenant-General.</p>
-
             <p>Adrian came from a wealthy Belgian family and attended Oxford University. However, when the Second Boer War began in 1899, he abandoned his studies as he wanted to fight. Adrian was shot in the stomach during the Second Boer War, shot in the groin during the Boer War, shot in the face fighting in British Somaliland, and lost his left eye.</p>
-
             <p>His left hand was severely damaged by gunfire during the First World War, and surgeons eventually had to amputate it. In 1916, Adrian showed extraordinary bravery during the Somme and received the Victoria Cross. Adrian later served in the Second World War and escaped from an Italian prisoner-of-war camp in 1941.</p>
-
             <p>He later wrote in his memoirs, "Frankly, I had enjoyed the war."</p>
           </article>
 
           <article class="person-card" id="alvin-york">
             <h3>Alvin York</h3>
-
             <p>Alvin Cullum York was born on December 13th, 1887 and died on September 2nd, 1964. York was an American soldier from Tennessee who became one of the most decorated soldiers in the entire American army. York was actually deeply religious and opposed killing and initially applied for conscientious objector status.</p>
-
             <p>However on October 8th 1918, during the Meuse-Argonne Offensive in France, York found himself in an extraordinary battlefield situation after his unit came under devasting and destructive German machine-gun fire. York took command of the unit, fought back against the German positions, and captured 132 German soldiers. York received the Medal of Honor.</p>
-
             <p>York was born in Pall Mall, Fentress County, Tennessee, USA into a poor sharecropping family and was one of eleven children. York grew up in the Cumberland Mountains where he was constantly working on the family farm, hunting for food, fishing, cutting timber, and supporting his family financially.</p>
-
             <p>After the war, York spent much of his later life trying to improve education in rural Tennessee and established the Alvin C. York Institute.</p>
-          </article>
-        </div>
-                <div class="people-column">
-          <article class="person-card" id="richthofen">
-            <h3>Manfred Albrecht Freiherr von Richthofen</h3>
-
-            <p>Manfred Albrecht Freiherr von Richthofen was born on May 2nd, 1892 and died on April 21stm 1918. His actual name is usually said as Manfred von Richthofen, and he was a German fighter pilot during WWI. He became known as 'The Red Baron' and is widely recognized as the most successful fighter ace of the First World War.</p>
-
-            <p>He was officially credited a total of 80 enemy aircraft shot down. He became famous and feared among the allied pilots for his red-painted aircraft, incredible flying ability, and dominance in aerial combat. He achieved all of this before dying at 25 years old.</p>
-
-            <p>He was born in Breslau, German Empire, now known as Wroclaw, Poland. Richthofen reached the rank of Rittmeister (cavalry captain). Richthofen first joined the German cavalry before joining the air force.</p>
-
-            <p>On April 21st 1918, Richthofen was involved in an aerial engagement over France. He pursued Canadian pilot Lieutenant Wilfrid May and was also intercepted by Captain Arthur Roy Brown. Australian ground troops also fired at him. It is not confirmed who delivered the fatal blow.</p>
-
-            <p>Richthofen was buried with full military honours at the civilian cemetery in Bertangles, France. In 1975, his body was moved to Wiesbaden, Germany to the Richthofen family burial plot at Sudfriedhof Cemetery.</p>
           </article>
         </div>
 
         <div class="people-column">
+          <article class="person-card" id="richthofen">
+            <h3>Manfred Albrecht Freiherr von Richthofen</h3>
+            <p>Manfred Albrecht Freiherr von Richthofen was born on May 2nd, 1892 and died on April 21stm 1918. His actual name is usually said as Manfred von Richthofen, and he was a German fighter pilot during WWI. He became known as 'The Red Baron' and is widely recognized as the most successful fighter ace of the First World War.</p>
+            <p>He was officially credited a total of 80 enemy aircraft shot down. He became famous and feared among the allied pilots for his red-painted aircraft, incredible flying ability, and dominance in aerial combat. He achieved all of this before dying at 25 years old.</p>
+            <p>He was born in Breslau, German Empire, now known as Wroclaw, Poland. Richthofen reached the rank of Rittmeister (cavalry captain). Richthofen first joined the German cavalry before joining the air force.</p>
+            <p>On April 21st 1918, Richthofen was involved in an aerial engagement over France. He pursued Canadian pilot Lieutenant Wilfrid May and was also intercepted by Captain Arthur Roy Brown. Australian ground troops also fired at him. It is not confirmed who delivered the fatal blow.</p>
+            <p>Richthofen was buried with full military honours at the civilian cemetery in Bertangles, France. In 1975, his body was moved to Wiesbaden, Germany to the Richthofen family burial plot at Sudfriedhof Cemetery.</p>
+          </article>
+
           <article class="person-card" id="john-mccrae">
             <h3>John McCrae</h3>
-
-            <p>John McCrae was born on November 30, 1872 in Guelph, Ontario.
-            He died on January 28, 1918 in Wimereux, France. McCrae was a doctor,
-            soldier, poet, and medical officer.</p>
-
-            <p>John McCrae became famous for writing the poem
-            "<em>In Flanders Fields</em>" during the First World War. The poem became
-            one of the most recognized literary works of the war and helped make the
-            red poppy an important symbol of remembrance.</p>
-
-            <p>McCrae was raised in a family that valued education and public service.
-            His father was a military man, while his mother was Janet Simpson Eckford
-            McCrae. He attended school in Guelph and showed interest in learning from
-            an early age.</p>
-
-            <p>He studied at the University of Toronto and graduated in medicine in
-            1898. While studying, he also worked as a teaching assistant in English
-            and mathematics.</p>
-
-            <p>McCrae became a respected physician and medical instructor. He worked
-            at several institutions, including the Royal Alexandra Hospital for
-            Infectious Diseases in Montreal.</p>
-
-            <p>Before the First World War, McCrae had established a successful medical
-            career. When the war began, he volunteered for military service at 41
-            years old.</p>
-
-            <p>McCrae joined the Canadian Expeditionary Force as a medical officer
-            with the First Brigade of the Canadian Field Artillery. He held the rank
-            of major and treated wounded and seriously ill soldiers near the front
-            lines.</p>
-
-            <p>He brought his horse, Bonfire, overseas with him. Bonfire became an
-            important companion during his military service.</p>
-
-            <p>McCrae worked under difficult conditions, treating soldiers injured by
-            gunfire, explosions, and other battlefield dangers. Medical outposts were
-            overcrowded, supplies were limited, and medical personnel worked for long
-            hours with little rest.</p>
-
-            <p>During the Second Battle of Ypres in 1915, McCrae witnessed the first
-            large-scale use of chlorine gas by German forces against Allied troops.
-            He worked tirelessly treating the wounded for approximately seventeen days
-            and nights.</p>
-
-            <p>On May 2, 1915, McCrae's close friend Lieutenant Alex Helmer was killed
-            during the fighting. McCrae was deeply affected by his friend's death.</p>
-
-            <p>After Helmer's death, McCrae noticed red poppies growing among the graves
-            of fallen soldiers. On May 3, 1915, he wrote
-            "<em>In Flanders Fields</em>." The poem remembers the fallen and encourages
-            those still living to continue their responsibilities.</p>
-
-            <p>McCrae continued serving at No. 3 Canadian General Hospital in Boulogne,
-            France. He was responsible for supervising medical treatment and caring for
-            wounded and sick soldiers.</p>
-
-            <p>His health began to suffer because of difficult conditions, asthma, and
-            bronchitis, but he continued working and also wrote the poem
-            "The Anxious Dead."</p>
-
-            <p>McCrae died from pneumonia and meningitis on January 28, 1918, before
-            the war ended. He was buried at Wimereux Communal Cemetery in France.</p>
-
-            <p>McCrae received a military funeral. His poem continued his legacy and
-            helped establish the red poppy as a lasting symbol of remembrance.</p>
+            <p>John McCrae was born on November 30th, 1872 in Guelph, Ontario, Canada. McCrae died on January 28th, 1918 in Wimereux, France. McCrae was a doctor, soldier, poet, and a medical officer. John McCrae became famous for writing the poem '<em>In Flanders Fields</em>' during World War I. His poem would become one of the most recognized literary works connected to World War I and would help make the poppy an important symbol of remembrance for soldiers who never came home. He is remembered not only from his poetry but for medical service, dedication to wounded soldiers, and contributions he made to Canada during the war.</p>
+            <p>John was born into a family which valued education, disciple, and public service. His father David, was a military man which influenced John to military life, encouraging his interest in serving his country. His mother was Janet Simpson Eckford McCrae.</p>
+            <p>McCrae attended school in Guelph and showed interest in learning from an early age, eventually studying at the University of Toronto where he would pursue a degree in the medical field. He graduated in 1898, his education helping him develop knowledge and skills which were needed to be a physician.</p>
+            <p>While he was studying he worked as a teaching assistant in English along with mathematics, showing his interests extended beyond medicine. McCrae would eventually graduate and work in hospitals, gaining experience treating patients. John would later become a respected physician and medical instructor, working at several institutions, including the Royal Alexandra Hospitals for Infectious Diseases in Montreal.</p>
+            <p>Before the start of WWI, he had already established a good life for himself with good pay, respect, and a well-known figure. McCrae would be 41 years old when WWI started and chose to volunteer for military service because he believed it was in his responsibility to help defend his country. McCrae would join the CEF and became a medical officer with the First Brigade of the (CFA) Canadian Field Artillery which he would hold the rank of major and provide medical treatment of wounded soldiers. His job included treating injuries, helping soldiers who were seriously ill, and performing other medical duties close to the frontlines. He would also bring his horse who's name was Bonfire with him overseas. Bonfire would become a very important companion for him during his military service.</p>
+            <p>McCrae would work under very difficult conditions, treating soldiers who had been injured due to gunfire, explosions, and other dangerous from the battlefield. Medical outposts near the Front were often overcrowded with not enough supplies or resources to treat everyone comfortably. Medical personnel had to work long hours, and sometimes without proper rest due to the amount of patients and conditions. McCrae would witness terrible injuries and deaths of many soldiers during his time working in the medical field near the Front. The experiences that McCrae would have showed him the real cost of war, not just working as a simple doctor treating ordinary illnesses but responsible for helping men from his country survive some of the worst conditions in their lives.</p>
+            <p>During the Second Battle of Ypres in 1915, John would experience one of the most important events in his life. The Second Battle of Ypres introduced a new form of weapon, some saying it was the 'ultimate weapon of cruelty', gas. German forces would launch major assaults with chlorine gas against Allied forces, causing serious breathing difficulties and made the battlefield even more dangerous than it already was. McCrae would work tirelessly to help the injured and wounded. For an approximate 17 days and nights, McCrae would witness the suffering of soldiers and treated hundreds of casualties. He would see soldiers who had lost their lives, badly injured, and many who were fighting to survive. This experience deeply affected McCrae emotionally and physically, exhausting him by the constant fighting, lack of sleep, and the large amount of wounded soldiers needing medical attention.</p>
+            <p>A particular painful moment which occurred on May 2nd 1915, would take the life of his close friend, Lieutenant Alex Helmer who was killed during the fighting. His close friend's death would affect John deeply, witnessing the loss of many soldiers, but he would lose someone he personally knew and made connections with which would make McCrae learn that this tragedy made it very clear to him the price of war and what his job was.</p>
+            <p>After the death of Helmer, McCrae would start noticing red poppies growing among graves of fallen soldiers. These poppies became a very powerful image to McCrae because they continued growing in the middle of a landscape which was filled with destruction, death, and extreme amounts of sadness and suffering. On May 3rd 1915, just 1 day after the death of Helmer, he would write his famous poem, '<em>In Flanders Fields</em>'. This poem is so important, even to today because it remembered the fallen soldiers, the horrors of war, encouraging remembrance of the men who never came home back to their families, and popularizing the red poppy as a strong symbol to soldiers.</p>
+            <p>Even after all this loss during Ypres, McCrae would still continue serving in the military because of what he knew he needed to do.</p>
+            <p>John would eventually become involved in medical work at the No. 3 Canadian General Hospital in Boulogne, France where he would serve as the officer in charge of medicine, responsibilities including supervising medical treatment along with helping care for wounded and sick soldiers.</p>
+            <p>Though his poem brought him recognition, McCrae would continue focusing on his responsibilities instead of letting the attention get to him. His health would start to suffer because of difficult conditions and would experienced repeated asthma attacks and bouts of bronchitis, but continued working.</p>
+            <p>He would continue writing poems, one being called 'The Anxious Dead', exploring themes of sacrifice, remembrance, and continuing responsibilities of those who survived the war.</p>
+            <p>McCrae unfortunately wouldn't see the end of the war, dying while the war was happening in January of 1918, with the war ending 10 months later on November 11th. There was no period in which he returned home after the war and would never get to see his family again after he enlisted. Though he may of died during the war serving his country, his influence and legacy continued long after his death.</p>
+            <p>McCrae would die because of a battle with pneumonia and meningitis. McCrae was suffering from health problems for a while already from asthma and bronchitis, but his final battle with pneumonia and meningitis is what ended his journey. He would die at the age of 45, making it a major loss to his fellow soldiers, friends, and medical community, decreasing morale among Allied soldiers but knew to continue living for what he did best to give them during hard times.</p>
+            <p>He would receive a military funeral in recognition of his service to Canada, buried at Wimereux Communal Cemetery in France, near where he had served during the war. Bonfire was part of the funeral procession, with McCrae's riding boots placed backwards in the stirrups, which was a traditional military gesture of remembrance for a fallen soldier.</p>
+            <p>Despite not surviving the war, McCrae's (which I want in italized or whatever it's spelt writing the following '<em>In Flanders Fields</em>' poem would continue his legacy, making people remember him for generations afterwards. in 1946, He would officially be recognized as a National Historic Person in Canada. His birthplace would become known as the McCrae House, a historic site where visitors can learn about his childhood, military service, medical career, and poetry.</p>
           </article>
         </div>
       </div>
     </section>
-  </main>
+        <section class="page" id="page-3" aria-labelledby="page3Title">
+      <h1
+        id="page3Title"
+        style="color: #e7c56d;"
+      >
+        1920-1929
+      </h1>
 
-  <p class="author">Brennan Wright</p>
+      <h2
+        class="page-subheading"
+        style="text-align: left;"
+      >
+        Aftermath of World War I
+      </h2>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.5rem;
+          align-items: start;
+        "
+      >
+        <article
+          class="history-topic-card"
+          style="
+            padding: 1.5rem;
+            border: 1px solid #777;
+            border-radius: 10px;
+            background: #171717;
+            line-height: 1.75;
+          "
+        >
+          <h3 style="text-align: center;">Europe</h3>
+          <p>When World War I ended in November of 1918, Europe was left in terrible condition. The war had lasted four grueling and long years, involving the world's major powers. Countries had spent enormous amounts of money fighting, and much of Europe had become a battlefield. Europe looked like a post-apocalyptic wasteland. Infrastructure like roads, railways, factories, farms, and homes had been damaged or completely destroyed. Particularly, most of this damage occurred in France and Belgium. Europe was filled with massive loss of life with estimated casualties between 15-20 million. Almost half of the casualties were civilian. Many of the survivors returned home with serious physical and psychological injuries. The entire map was redrawn and some communities were completely wiped off the map altogether. Governments had borrowed enormous amounts of money to finance the war with many countries facing debt, inflation, unemployment, and shortages of many resources. People lost faith and confidence in their governments and traditional political systems. Women had to take jobs which were previously held by men during the war and many wanted to keep their independence and participate more in society. Millions of people were forced from their homes or had found themselves living in newly created countries. The war left many people questioning the traditional ideas about nationalism, government, authority, and society which caused massive outrage across the European continent. Europe was completely exhausted and countries had to rebuild their economies from scratch, repair their infrastructure, support returning soldiers, and had to figure out how to create political stability within the chaos. One of the most important events that shaped the 1920s was the Treaty of Versailles which was signed in June of 1919. This Treaty officially established a peace between Germany and the Allied Powers but its conditions created serious problems. WWI started because of the assassination of Archduke Franz Ferdinand of Austria-Hungary who was shot along with his wife by a Serbian man in their car. When Austria invaded Serbia, its allies came. At the time, the European continent was filled with agreements and alliances which had countries participate in war to help their ally if they were to ever go to war. This resulted in Germany joining the war and other countries coming in as well which caused absolute mayhem. However, the Treaty of Versailles blamed the entire war on Germany, particularly because Germany was the last standing country against the Allied Powers and had used some of the most inhumane weapons which would be used in war during human history. The Treaty inflicted many penalties on Germany which included them having to give up land up from its country and colonies overseas, restricting its military size and weapons it could have, was required to pay compensation for war damage, and Article 231 of the Treaty placed responsibility for the war on Germany and its allies for the purpose of the treaty's reparations provisions. This Treaty was important for the 1920s as after the war many Germans felt humiliated and angry about the signed Treaty and believed that their country had been unfairly punished which was in all terms, true. This created resentment, political division, and distrust of the German government among its people. Germany's economy fell into a crisis as prices were going up tremendously, with people having to carry literal suitcases around just to be able to pay for something like bread as that is how much money was required just to have basic living necessities. Hyperinflation became so extreme that German money rapidly lost its value in the market. Countries didn't want to trade with Germany, people didn't want to visit Germany, and many investors from their own country stopped investing as well as many people started moving out of Germany. The aftermath of WWI saw the collapse of European empires and created new countries from the collapse. After the war, Germany shrunk in about a quarter of its size. The Austro-Hungarian Empire turned into Austria, Czechoslovakia, Poland, Lithuania, Latyia, Hungary, and Yugoslavia. Romania also acquired more land and Bulgaria shrunk with Greece taking some of its southern territory. The Ottoman empire became Turkey and the Russian Empire lost some land in the east from the many countries being formed. The Kaiser of Germany was forced to abdicate and Germany became a republic. The Russian Revolution of 1917 brought the Bolsheviks, led by Vladimir Lenin to power and established a communist government. By 1922, the Soviet Union (USSR) was officially created and the Russian people indepthly appealed to this new way as it promised a society with less economic inequality and collective ownership of major industries. After WWI, Italy experienced political and economic instability with many Italians unhappy because they believed Italy had not received enough territory and money from the peace settlement. This caused unemployment, strikes, and fear of communist revolution which increased political tensions between Italy's government and their people. In 1922, Mussolini would come to power and establish a fascist dictatorship that emphasized extreme nationalism, strong centralized leadership, military strength, obedience to the state, and opposition to communism and liberal democracy. France had suffered enormous damage because much of the fighting on the Western Front took place on French soil and during the 20s, France had to focus on rebuilding its country and have its economy stable again. Britain had won the war but victory did not mean that life immediately became easier because Britain would then see high unemployment, many casualties from the war, government debt, industrial decline, strikes and labour disputes and had to rebuild its entire economy and country again. Britain would also disband their colonial forces and lost much territory all over the world. In conclusion, WWI saw millions of deaths with millions of families separated and hundreds of thousands of communities completely wiped off the map. Many fields and locations were filled with hundreds of thousands of bodies which littered the ground, with the smell of death all around.</p>
+        </article>
+
+        <article
+          class="history-topic-card"
+          style="
+            padding: 1.5rem;
+            border: 1px solid #777;
+            border-radius: 10px;
+            background: #171717;
+            line-height: 1.75;
+          "
+        >
+          <h3 style="text-align: center;">North and South America</h3>
+          <p>After WWI while Europe was in shambles and recovering, North and South America were mostly fine economic-wise. The North and South American countries, especially the United States, experienced a major economic boom and recovering quickly. South America experienced growth in certain industries but it also remained economically dependent on exporting raw materials. The war had actually created many opportunities for many countries in the Americas because the European countries needed supplies and had reduced their own industrial production during the conflict which gave the American countries an opportunity to make loads of money by assisting the repair of Europe. The North and South American countries were in a better position as the war was mainly fought in Europe and the Americas cities and factories weren't destroyed, the countries didn't have battlefields on their territory, farms factories railways and infrastructure remained largely intact, and and countries could continue producing and exporting goods. The United States became one of the world's leading economic powers after World War I and before WWI, Europe had been a central hub for global finance and industry but since Europe was in complete recover, the Americas took over the world economic lead. In Canada after the war, it also experienced economic growth but its recovery was not immediate. Since Canada participated a lot in WWI, it expanded its factories to produce military supplies and after the war, those factories began shifting toward consumer goods. In the 1920s, Canada experienced unemployment as soldiers returned home, a short economic downturn in 1920-1921, difficulties for farmers and agricultural exporters, and inflations and the adjustment from wartime production to peacetime production but during the mid-1920s, Canada was on a stable economic growth again.</p>
+        </article>
+      </div>
+            <h2
+        style="
+          margin: 2rem 0 0.8rem;
+          text-align: left;
+        "
+      >
+        Technologies
+      </h2>
+
+      <article
+        class="history-topic-card"
+        style="
+          padding: 1.5rem;
+          border: 1px solid #777;
+          border-radius: 10px;
+          background: #171717;
+          line-height: 1.75;
+        "
+      >
+        <h3 style="text-align: center;">Canada</h3>
+        <p>During the 1920s, Canada experienced significant technological development. Since Canada shifted toward consumer, transportation, communication, and scientific research instead of wartime manufacturing after the war, many breakthroughs were made in Canada.  Between 1923-1927, Edward Samuel Rogers Sr invented a new kind of radio technology which allowed radios to operate using household electrical power instead of having to rely on batteries. Before this breakthrough, most radios required batteries which could be expensive and inconvenient to the public. This invention impacted Canada where more families could listen to radio broadcasts, people could hear news music and entertainment, communities became more connected, and radio became an important part of everyday life. Between 1925-1926, Arthur Sicard would develop the snowblower which was a huge change for Canada as it made it much more easier to clear snow from areas like roads, driveways, and sidewalks. It would also reduce the amount of manual labour that was required, helped transportation continue during heavy snowfall, and influenced the modern snow-removal equipment that we have today. Canada would also contribute to aviation technology when Wallace Rupert Turnbull invented a variable-pitch airplane propeller in 1922 which allowed an aircraft's propeller blade angle to be adjusted which improved how aircraft propellers could operate under different flying conditions.</p>
+      </article>
+    </section>
+      </main>
+
+  <p class="author"><em>Brennan Wright</em></p>
 
   <script>
-        const menuButton = document.getElementById("menuButton");
+    const menuButton = document.getElementById("menuButton");
     const pageMenu = document.getElementById("pageMenu");
     const menuToggles = document.querySelectorAll(".menu-toggle");
 
@@ -1611,8 +1639,8 @@
         );
         const isExpanded = toggle.getAttribute("aria-expanded") === "true";
 
-        submenu.hidden = isExpanded;
         toggle.setAttribute("aria-expanded", String(!isExpanded));
+        submenu.hidden = isExpanded;
       });
     });
 
@@ -1624,19 +1652,40 @@
       ) {
         setMenuOpen(false);
       }
+
+      if (
+        event.target.matches("[data-close]")
+      ) {
+        const modal = document.getElementById(
+          event.target.getAttribute("data-close")
+        );
+
+        if (modal) {
+          modal.hidden = true;
+        }
+      }
     });
 
-    const settingsModal = document.getElementById("settingsModal");
-    const detailsModal = document.getElementById("detailsModal");
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+
+        document.querySelectorAll(".modal-backdrop").forEach((modal) => {
+          modal.hidden = true;
+        });
+      }
+    });
+
+    document.querySelectorAll(".page-menu a").forEach((link) => {
+      link.addEventListener("click", () => {
+        setMenuOpen(false);
+      });
+    });
+
     const settingsButton = document.getElementById("settingsButton");
+    const settingsModal = document.getElementById("settingsModal");
     const detailsButton = document.getElementById("detailsButton");
-    const darkModeToggle = document.getElementById("darkModeToggle");
-    const scrollSensitivity = document.getElementById("scrollSensitivity");
-    const sensitivityStatus = document.getElementById("sensitivityStatus");
-    const viewControls = document.querySelector(".view-controls");
-    const zoomSlider = document.getElementById("zoomSlider");
-    const zoomStatus = document.getElementById("zoomStatus");
-    const mainContent = document.querySelector("main");
+    const detailsModal = document.getElementById("detailsModal");
 
     settingsButton.addEventListener("click", () => {
       settingsModal.hidden = false;
@@ -1646,421 +1695,332 @@
       detailsModal.hidden = false;
     });
 
-    document.querySelectorAll("[data-close]").forEach((button) => {
-      button.addEventListener("click", () => {
-        document.getElementById(button.dataset.close).hidden = true;
-      });
-    });
-
-    [settingsModal, detailsModal].forEach((modal) => {
-      modal.addEventListener("click", (event) => {
-        if (event.target === modal) {
-          modal.hidden = true;
-        }
-      });
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+    settingsModal.addEventListener("click", (event) => {
+      if (event.target === settingsModal) {
         settingsModal.hidden = true;
-        detailsModal.hidden = true;
-        setMenuOpen(false);
       }
     });
+
+    detailsModal.addEventListener("click", (event) => {
+      if (event.target === detailsModal) {
+        detailsModal.hidden = true;
+      }
+    });
+
+    const darkModeToggle = document.getElementById("darkModeToggle");
 
     darkModeToggle.addEventListener("change", () => {
-      document.body.classList.toggle("light-mode", !darkModeToggle.checked);
+      document.body.classList.toggle(
+        "light-mode",
+        !darkModeToggle.checked
+      );
     });
+
+    const scrollSensitivity =
+      document.getElementById("scrollSensitivity");
+
+    const sensitivityStatus =
+      document.getElementById("sensitivityStatus");
+
+    let sensitivity = 1;
+    let wheelDelta = 0;
+    let wheelFrame = 0;
 
     scrollSensitivity.addEventListener("input", () => {
-      sensitivityStatus.value = `${scrollSensitivity.value}%`;
+      sensitivity = Number(scrollSensitivity.value) / 100;
+      sensitivityStatus.value =
+        `${scrollSensitivity.value}%`;
     });
-
-    function findScrollableElement(target, axis, delta) {
-      let element = target instanceof Element ? target : null;
-
-      while (
-        element &&
-        element !== document.body &&
-        element !== document.documentElement
-      ) {
-        const style = window.getComputedStyle(element);
-        const overflow = axis === "y" ? style.overflowY : style.overflowX;
-        const position = axis === "y" ? element.scrollTop : element.scrollLeft;
-        const size = axis === "y" ? element.scrollHeight : element.scrollWidth;
-        const clientSize =
-          axis === "y" ? element.clientHeight : element.clientWidth;
-        const maxPosition = size - clientSize;
-        const canScrollInDirection =
-          delta < 0 ? position > 0 : position < maxPosition;
-
-        if (
-          /^(auto|scroll|overlay)$/.test(overflow) &&
-          maxPosition > 0 &&
-          canScrollInDirection
-        ) {
-          return element;
-        }
-
-        element = element.parentElement;
-      }
-
-      return document.scrollingElement;
-    }
 
     window.addEventListener(
       "wheel",
       (event) => {
-        const sensitivity = Number(scrollSensitivity.value) / 100;
+        if (event.ctrlKey) {
+          return;
+        }
 
-        if (sensitivity === 1) {
+        const target = event.target;
+
+        if (
+          target.closest(".page-menu") ||
+          target.closest(".modal-backdrop") ||
+          target.closest(".details-nav")
+        ) {
+          return;
+        }
+
+        if (event.deltaY === 0) {
           return;
         }
 
         event.preventDefault();
 
-        const unit =
-          event.deltaMode === WheelEvent.DOM_DELTA_LINE
-            ? 16
-            : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
-              ? window.innerHeight
-              : 1;
-        const deltaY = event.deltaY * unit * sensitivity;
-        const deltaX = event.deltaX * unit * sensitivity;
+        let delta = event.deltaY;
 
-        if (deltaY !== 0) {
-          findScrollableElement(event.target, "y", event.deltaY).scrollBy({
-            top: deltaY,
-            behavior: "auto"
-          });
+        if (event.deltaMode === 1) {
+          delta *= 16;
+        } else if (event.deltaMode === 2) {
+          delta *= window.innerHeight;
         }
 
-        if (deltaX !== 0) {
-          findScrollableElement(event.target, "x", event.deltaX).scrollBy({
-            left: deltaX,
-            behavior: "auto"
+        wheelDelta += delta * sensitivity;
+
+        if (!wheelFrame) {
+          wheelFrame = requestAnimationFrame(() => {
+            window.scrollBy({
+              top: wheelDelta,
+              behavior: "auto"
+            });
+
+            wheelDelta = 0;
+            wheelFrame = 0;
           });
         }
       },
       { passive: false }
     );
 
-    zoomSlider.addEventListener("input", () => {
-      mainContent.style.zoom = `${zoomSlider.value}%`;
-      zoomStatus.value = `${zoomSlider.value}%`;
-    });
+    const detailsMenuButton =
+      document.getElementById("detailsMenuButton");
 
-    document.getElementById("verticalZoom").addEventListener("click", () => {
-      viewControls.classList.remove("horizontal");
-      document.getElementById("verticalZoom").setAttribute("aria-pressed", "true");
-      document.getElementById("horizontalZoom").setAttribute("aria-pressed", "false");
-    });
+    const detailsNav =
+      document.getElementById("detailsNav");
 
-    document.getElementById("horizontalZoom").addEventListener("click", () => {
-      viewControls.classList.add("horizontal");
-      document.getElementById("verticalZoom").setAttribute("aria-pressed", "false");
-      document.getElementById("horizontalZoom").setAttribute("aria-pressed", "true");
-    });
+    detailsMenuButton.addEventListener("click", () => {
+      const isOpen =
+        detailsMenuButton.getAttribute("aria-expanded") === "true";
 
-    const searchForm = document.getElementById("searchForm");
-    const siteSearch = document.getElementById("siteSearch");
-    const searchStatus = document.getElementById("searchStatus");
-    const previousMatch = document.getElementById("previousMatch");
-    const nextMatch = document.getElementById("nextMatch");
-
-    let searchMatches = [];
-    let currentSearchMatch = -1;
-
-    function clearMainSearchHighlights() {
-      mainContent.querySelectorAll("mark.search-hit").forEach((mark) => {
-        mark.replaceWith(document.createTextNode(mark.textContent));
-      });
-
-      mainContent.normalize();
-      searchMatches = [];
-      currentSearchMatch = -1;
-    }
-
-    function updateSearchStatus() {
-      const hasMatches = searchMatches.length > 0;
-
-      searchStatus.value = hasMatches
-        ? `${currentSearchMatch + 1} / ${searchMatches.length}`
-        : "0 matches";
-
-      previousMatch.disabled = !hasMatches;
-      nextMatch.disabled = !hasMatches;
-    }
-
-    function showSearchMatch(index) {
-      if (searchMatches.length === 0) {
-        return;
-      }
-
-      currentSearchMatch =
-        (index + searchMatches.length) % searchMatches.length;
-
-      searchMatches.forEach((match) => {
-        match.classList.remove("current");
-      });
-
-      const currentMatch = searchMatches[currentSearchMatch];
-      currentMatch.classList.add("current");
-      currentMatch.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-        inline: "nearest"
-      });
-
-      updateSearchStatus();
-    }
-
-    function searchMainContent() {
-      clearMainSearchHighlights();
-
-      const query = siteSearch.value.trim();
-
-      if (!query) {
-        updateSearchStatus();
-        return;
-      }
-
-      const lowerQuery = query.toLocaleLowerCase();
-      const walker = document.createTreeWalker(
-        mainContent,
-        NodeFilter.SHOW_TEXT,
-        {
-          acceptNode(node) {
-            if (!node.nodeValue.trim()) {
-              return NodeFilter.FILTER_REJECT;
-            }
-
-            if (
-              node.parentElement?.closest(
-                "script, style, button, input, textarea, select"
-              )
-            ) {
-              return NodeFilter.FILTER_REJECT;
-            }
-
-            return NodeFilter.FILTER_ACCEPT;
-          }
-        }
+      detailsMenuButton.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
       );
 
-      const textNodes = [];
+      detailsNav.hidden = isOpen;
+    });
 
-      while (walker.nextNode()) {
-        textNodes.push(walker.currentNode);
+    const mainContent = document.querySelector("main");
+    const zoomSlider = document.getElementById("zoomSlider");
+    const zoomStatus = document.getElementById("zoomStatus");
+
+    mainContent.style.zoom = "120%";
+
+    zoomSlider.addEventListener("input", () => {
+      const zoom = Number(zoomSlider.value);
+      mainContent.style.zoom = `${zoom}%`;
+      zoomStatus.value = `${zoom}%`;
+    });
+
+    const viewControls =
+      document.querySelector(".view-controls");
+
+    const verticalZoom =
+      document.getElementById("verticalZoom");
+
+    const horizontalZoom =
+      document.getElementById("horizontalZoom");
+
+    verticalZoom.addEventListener("click", () => {
+      viewControls.classList.remove("horizontal");
+      verticalZoom.setAttribute("aria-pressed", "true");
+      horizontalZoom.setAttribute("aria-pressed", "false");
+      zoomSlider.orient = "vertical";
+    });
+
+    horizontalZoom.addEventListener("click", () => {
+      viewControls.classList.add("horizontal");
+      horizontalZoom.setAttribute("aria-pressed", "true");
+      verticalZoom.setAttribute("aria-pressed", "false");
+      zoomSlider.orient = "horizontal";
+    });
+
+    function createSearch(
+      inputId,
+      statusId,
+      previousId,
+      nextId,
+      root
+    ) {
+      const input = document.getElementById(inputId);
+      const status = document.getElementById(statusId);
+      const previousButton = document.getElementById(previousId);
+      const nextButton = document.getElementById(nextId);
+
+      let matches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        root.querySelectorAll("mark.search-hit").forEach((mark) => {
+          mark.replaceWith(document.createTextNode(mark.textContent));
+        });
+
+        root.normalize();
+        matches = [];
+        currentIndex = -1;
       }
 
-      textNodes.forEach((node) => {
-        const text = node.nodeValue;
-        const lowerText = text.toLocaleLowerCase();
-        const indexes = [];
-        let start = 0;
+      function updateStatus() {
+        const hasMatches = matches.length > 0;
 
-        while (start <= lowerText.length - lowerQuery.length) {
-          const index = lowerText.indexOf(lowerQuery, start);
+        status.value = hasMatches
+          ? `${currentIndex + 1} / ${matches.length}`
+          : "0 matches";
 
-          if (index === -1) {
-            break;
-          }
+        previousButton.disabled = !hasMatches;
+        nextButton.disabled = !hasMatches;
+      }
 
-          indexes.push(index);
-          start = index + lowerQuery.length;
+      function showMatch(index) {
+        if (matches.length === 0) {
+          return;
         }
 
-        const nodeMatches = new Array(indexes.length);
+        currentIndex =
+          (index + matches.length) % matches.length;
 
-        for (let i = indexes.length - 1; i >= 0; i--) {
+        matches.forEach((match) => {
+          match.classList.remove("current");
+        });
+
+        const activeMatch = matches[currentIndex];
+        activeMatch.classList.add("current");
+
+        activeMatch.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+          inline: "nearest"
+        });
+
+        updateStatus();
+      }
+
+      function search() {
+        clearHighlights();
+
+        const query = input.value.trim();
+
+        if (!query) {
+          updateStatus();
+          return;
+        }
+
+        const lowerQuery = query.toLocaleLowerCase();
+        const textNodes = [];
+        const matchesToWrap = [];
+
+        const walker = document.createTreeWalker(
+          root,
+          NodeFilter.SHOW_TEXT,
+          {
+            acceptNode(node) {
+              if (!node.nodeValue.trim()) {
+                return NodeFilter.FILTER_REJECT;
+              }
+
+              const parent = node.parentElement;
+
+              if (
+                parent &&
+                parent.closest("script, style, input, textarea")
+              ) {
+                return NodeFilter.FILTER_REJECT;
+              }
+
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          }
+        );
+
+        while (walker.nextNode()) {
+          textNodes.push(walker.currentNode);
+        }
+
+        textNodes.forEach((node) => {
+          const text = node.nodeValue;
+          const lowerText = text.toLocaleLowerCase();
+          let start = 0;
+
+          while (start <= lowerText.length - lowerQuery.length) {
+            const index =
+              lowerText.indexOf(lowerQuery, start);
+
+            if (index === -1) {
+              break;
+            }
+
+            matchesToWrap.push({
+              node,
+              index,
+              length: query.length
+            });
+
+            start = index + query.length;
+          }
+        });
+
+        for (
+          let i = matchesToWrap.length - 1;
+          i >= 0;
+          i--
+        ) {
+          const match = matchesToWrap[i];
           const range = document.createRange();
-          range.setStart(node, indexes[i]);
-          range.setEnd(node, indexes[i] + query.length);
+
+          range.setStart(match.node, match.index);
+          range.setEnd(
+            match.node,
+            match.index + match.length
+          );
 
           const mark = document.createElement("mark");
           mark.className = "search-hit";
           range.surroundContents(mark);
-          nodeMatches[i] = mark;
+          matches.push(mark);
         }
 
-        searchMatches.push(...nodeMatches);
+        matches.reverse();
+
+        if (matches.length > 0) {
+          showMatch(0);
+        } else {
+          updateStatus();
+        }
+      }
+
+      input.addEventListener("input", search);
+
+      previousButton.addEventListener("click", () => {
+        showMatch(currentIndex - 1);
       });
 
-      if (searchMatches.length > 0) {
-        showSearchMatch(0);
-      } else {
-        updateSearchStatus();
-      }
+      nextButton.addEventListener("click", () => {
+        showMatch(currentIndex + 1);
+      });
+
+      updateStatus();
     }
+
+    const searchForm = document.getElementById("searchForm");
+    const siteSearch = document.getElementById("siteSearch");
 
     searchForm.addEventListener("submit", (event) => {
       event.preventDefault();
     });
 
-    siteSearch.addEventListener("input", searchMainContent);
-    previousMatch.addEventListener("click", () => {
-      showSearchMatch(currentSearchMatch - 1);
-    });
-    nextMatch.addEventListener("click", () => {
-      showSearchMatch(currentSearchMatch + 1);
-    });
+    createSearch(
+      "siteSearch",
+      "searchStatus",
+      "previousMatch",
+      "nextMatch",
+      mainContent
+    );
 
-    const detailsMenuButton = document.getElementById("detailsMenuButton");
-    const detailsNav = document.getElementById("detailsNav");
-
-    detailsMenuButton.addEventListener("click", () => {
-      detailsNav.hidden = !detailsNav.hidden;
-      detailsMenuButton.setAttribute(
-        "aria-expanded",
-        String(!detailsNav.hidden)
-      );
-    });
-
-    detailsNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        detailsNav.hidden = true;
-        detailsMenuButton.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    const detailsInput = document.getElementById("detailsSearch");
-    const detailsStatus = document.getElementById("detailsSearchStatus");
-    const detailsPrev = document.getElementById("detailsPrev");
-    const detailsNext = document.getElementById("detailsNext");
-    const detailsContent = document.getElementById("detailsContent");
-
-    let detailMatches = [];
-    let currentDetail = -1;
-
-    function clearDetailMarks() {
-      detailsContent.querySelectorAll("mark.search-hit").forEach((mark) => {
-        mark.replaceWith(document.createTextNode(mark.textContent));
-      });
-
-      detailsContent.normalize();
-      detailMatches = [];
-      currentDetail = -1;
-    }
-
-    function updateDetailStatus() {
-      const hasMatches = detailMatches.length > 0;
-
-      detailsStatus.value = hasMatches
-        ? `${currentDetail + 1} / ${detailMatches.length}`
-        : "0 matches";
-
-      detailsPrev.disabled = !hasMatches;
-      detailsNext.disabled = !hasMatches;
-    }
-
-    function showDetail(index) {
-      if (detailMatches.length === 0) {
-        return;
-      }
-
-      currentDetail =
-        (index + detailMatches.length) % detailMatches.length;
-
-      detailMatches.forEach((mark) => {
-        mark.classList.remove("current");
-      });
-
-      detailMatches[currentDetail].classList.add("current");
-      detailMatches[currentDetail].scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-        inline: "nearest"
-      });
-
-      updateDetailStatus();
-    }
-
-    function searchDetails() {
-      clearDetailMarks();
-
-      const query = detailsInput.value.trim();
-
-      if (!query) {
-        updateDetailStatus();
-        return;
-      }
-
-      const lowerQuery = query.toLocaleLowerCase();
-      const found = [];
-      const walker = document.createTreeWalker(
-        detailsContent,
-        NodeFilter.SHOW_TEXT,
-        {
-          acceptNode(node) {
-            if (!node.nodeValue.trim()) {
-              return NodeFilter.FILTER_REJECT;
-            }
-
-            if (node.parentElement?.closest("script, style, nav")) {
-              return NodeFilter.FILTER_REJECT;
-            }
-
-            return NodeFilter.FILTER_ACCEPT;
-          }
-        }
-      );
-
-      const nodes = [];
-
-      while (walker.nextNode()) {
-        nodes.push(walker.currentNode);
-      }
-
-      nodes.forEach((node) => {
-        const text = node.nodeValue;
-        const lowerText = text.toLocaleLowerCase();
-        let start = 0;
-
-        while (start <= lowerText.length - lowerQuery.length) {
-          const index = lowerText.indexOf(lowerQuery, start);
-
-          if (index === -1) {
-            break;
-          }
-
-          found.push({
-            node,
-            index,
-            length: query.length
-          });
-
-          start = index + query.length;
-        }
-      });
-
-      for (let i = found.length - 1; i >= 0; i--) {
-        const item = found[i];
-        const range = document.createRange();
-
-        range.setStart(item.node, item.index);
-        range.setEnd(item.node, item.index + item.length);
-
-        const mark = document.createElement("mark");
-        mark.className = "search-hit";
-        range.surroundContents(mark);
-        detailMatches.unshift(mark);
-      }
-
-      if (detailMatches.length) {
-        showDetail(0);
-      } else {
-        updateDetailStatus();
-      }
-    }
-
-    detailsInput.addEventListener("input", searchDetails);
-    detailsPrev.addEventListener("click", () => {
-      showDetail(currentDetail - 1);
-    });
-    detailsNext.addEventListener("click", () => {
-      showDetail(currentDetail + 1);
-    });
+    createSearch(
+      "detailsSearch",
+      "detailsSearchStatus",
+      "detailsPrev",
+      "detailsNext",
+      document.getElementById("detailsContent")
+    );
   </script>
 </body>
 </html>
