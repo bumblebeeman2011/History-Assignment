@@ -19,36 +19,61 @@
     }
 
     body {
-      margin: 0;
       min-height: 100vh;
+      margin: 0;
       background: #080808;
     }
 
-    .menu-button {
+    button,
+    input {
+      font: inherit;
+    }
+
+    .menu-button,
+    .utility-button {
       position: fixed;
-      z-index: 30;
-      top: 1rem;
+      z-index: 31;
       left: 1rem;
       display: grid;
-      gap: 5px;
-      padding: 0.8rem;
+      place-items: center;
       border: 1px solid #777;
       border-radius: 8px;
       background: #171717;
+      color: #fff;
       cursor: pointer;
+    }
+
+    .menu-button {
+      top: 1rem;
+      gap: 5px;
+      padding: 0.8rem;
     }
 
     .menu-button span {
       width: 26px;
       height: 3px;
       border-radius: 2px;
-      background: white;
+      background: #fff;
+    }
+
+    .utility-button {
+      width: 3.25rem;
+      height: 3.25rem;
+      font-size: 1.45rem;
+    }
+
+    #settingsButton {
+      top: 4.8rem;
+    }
+
+    #detailsButton {
+      top: 8.6rem;
     }
 
     .menu-button:hover,
     .menu-button:focus-visible,
-    .menu-toggle:hover,
-    .menu-toggle:focus-visible {
+    .utility-button:hover,
+    .utility-button:focus-visible {
       background: #303030;
     }
 
@@ -73,24 +98,31 @@
     }
 
     .menu-toggle,
-    .menu-link {
+    .menu-link,
+    .menu-expand {
       display: block;
       width: 100%;
-      padding: 0.8rem;
+      padding: 0.75rem;
       border: 0;
       border-radius: 6px;
       background: transparent;
       color: #fff;
-      font: inherit;
       text-align: left;
       text-decoration: none;
       cursor: pointer;
     }
 
+    .menu-toggle,
+    .menu-expand {
+      font-weight: 700;
+    }
+
     .menu-toggle:hover,
     .menu-link:hover,
+    .menu-expand:hover,
     .menu-toggle:focus-visible,
-    .menu-link:focus-visible {
+    .menu-link:focus-visible,
+    .menu-expand:focus-visible {
       background: #333;
     }
 
@@ -100,48 +132,15 @@
       border-left: 1px solid #666;
     }
 
-    .menu-category {
-      display: block;
-      margin: 0.3rem 0 0.2rem 0.75rem;
-      padding: 0.55rem 0.75rem;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .menu-category-links {
-      margin-left: 1rem;
-      padding-left: 0.65rem;
-      border-left: 1px solid #555;
-    }
-
     .menu-link.nested,
     .menu-link.deep {
       padding-left: 1.1rem;
       font-size: 0.94rem;
     }
 
-    .menu-expand {
-      display: block;
-      width: 100%;
-      padding: 0.65rem 0.8rem;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: #fff;
-      font: inherit;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .menu-expand:hover,
-    .menu-expand:focus-visible {
-      background: #333;
-    }
-
     .menu-teleport {
       display: block;
-      margin: 0.15rem 0 0.35rem 0.5rem;
+      margin: 0.15rem 0 0.35rem 0;
       padding: 0.45rem 0.7rem;
       border-left: 1px solid #777;
       color: #ddd;
@@ -174,6 +173,14 @@
     h1 {
       margin: 0.5rem 0 0.6rem;
       font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    .main-title {
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      text-shadow: 0 2px 0 #777, 0 5px 18px #9b7a35aa;
     }
 
     .page-subtitle {
@@ -219,12 +226,23 @@
       font-style: italic;
     }
 
+    .year-heading,
+    .history-heading,
+    .people-heading {
+      text-align: center;
+      scroll-margin-top: 1rem;
+    }
+
+    .year-heading {
+      margin: 1.65rem 0 0.3rem;
+      color: #e7c56d;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+    }
+
     .history-heading,
     .people-heading {
       margin: 1.7rem 0 0.65rem;
-      text-align: center;
       font-size: clamp(1.8rem, 4vw, 2.6rem);
-      scroll-margin-top: 1rem;
     }
 
     .battles-label,
@@ -235,7 +253,10 @@
       scroll-margin-top: 1rem;
     }
 
-    .battle-grid {
+    .battle-grid,
+    .people-grid,
+    .history-topic-grid,
+    .technology-card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.5rem;
@@ -243,10 +264,8 @@
     }
 
     .people-grid {
-      display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.8rem;
-      align-items: start;
     }
 
     .battle-column,
@@ -257,13 +276,10 @@
       min-width: 0;
     }
 
-    .people-column {
-      width: 100%;
-    }
-
     .battle-card,
     .person-card,
     .history-topic-card {
+      min-width: 0;
       padding: 1.5rem;
       border: 1px solid #777;
       border-radius: 10px;
@@ -274,7 +290,6 @@
 
     .person-card {
       width: 100%;
-      min-width: 0;
       padding: 1.7rem;
     }
 
@@ -303,6 +318,36 @@
       margin-bottom: 0;
     }
 
+    .technology-heading {
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .technology-wide,
+    .battle-wide {
+      grid-column: 1 / -1;
+    }
+
+    .technology-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .history-topic-card h4 {
+      margin: 0 0 0.7rem;
+      color: #eee;
+      font-size: 1.2rem;
+    }
+
+    .depression-section-title {
+      margin: 2rem 0 1rem;
+      color: #e7c56d;
+      text-align: center;
+    }
+
+    .depression-card {
+      width: 100%;
+    }
+
     .search-toolbar {
       position: fixed;
       z-index: 31;
@@ -318,31 +363,35 @@
       background: #171717;
     }
 
-    .search-toolbar input[type="search"] {
-      width: clamp(120px, 24vw, 340px);
+    .search-toolbar input[type="search"],
+    .details-search input {
       min-width: 0;
       padding: 0.45rem 0.6rem;
       border: 1px solid #777;
       border-radius: 5px;
       background: #080808;
       color: #fff;
-      font: inherit;
     }
 
-    .search-toolbar button {
-      min-width: 2rem;
-      padding: 0.35rem 0.55rem;
+    .search-toolbar input[type="search"] {
+      width: clamp(120px, 24vw, 340px);
+    }
+
+    .search-toolbar button,
+    .modal-close,
+    .details-menu-button,
+    .details-search button,
+    .orientation-buttons button {
       border: 1px solid #666;
-      border-radius: 5px;
-      background: #252525;
+      border-radius: 6px;
+      background: #303030;
       color: #fff;
-      font: inherit;
       cursor: pointer;
     }
 
-    .search-toolbar button:hover:not(:disabled),
-    .search-toolbar button:focus-visible {
-      background: #444;
+    .search-toolbar button,
+    .details-search button {
+      padding: 0.35rem 0.55rem;
     }
 
     .search-toolbar button:disabled {
@@ -409,6 +458,277 @@
       text-align: center;
     }
 
+    .view-controls.horizontal {
+      width: 260px;
+      height: auto;
+    }
+
+    .view-controls.horizontal .view-control {
+      flex-direction: row;
+      width: 100%;
+    }
+
+    .view-controls.horizontal .view-control input[type="range"] {
+      width: 150px;
+      height: 24px;
+      writing-mode: horizontal-tb;
+      direction: ltr;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: #000b;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-panel {
+      display: flex;
+      flex-direction: column;
+      width: min(760px, 96vw);
+      max-height: min(82vh, 850px);
+      overflow: hidden;
+      border: 1px solid #777;
+      border-radius: 12px;
+      background: #171717;
+      box-shadow: 0 16px 50px #000c;
+    }
+
+    .modal-header {
+      position: sticky;
+      z-index: 3;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #777;
+      background: #202020;
+    }
+
+    .modal-header h2 {
+      flex: 1;
+      margin: 0;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .modal-close,
+    .details-menu-button {
+      padding: 0.45rem 0.7rem;
+    }
+
+    .settings-content,
+    .details-content {
+      overflow-y: auto;
+      padding: 1.1rem 1.35rem 1.5rem;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #555;
+    }
+
+    .orientation-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .orientation-buttons button {
+      padding: 0.5rem 0.75rem;
+    }
+
+    .orientation-buttons button[aria-pressed="true"] {
+      outline: 2px solid #e7c56d;
+    }
+
+    .details-search {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .details-search input {
+      width: clamp(110px, 20vw, 230px);
+    }
+
+    #detailsSearchStatus {
+      min-width: 4rem;
+      color: #ddd;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .details-nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      max-height: 60vh;
+      overflow-y: auto;
+      margin: 0 0 1rem;
+      padding: 0.5rem 0.5rem 1rem;
+      border: 1px solid #666;
+      border-radius: 8px;
+      background: #202020;
+    }
+
+    .details-nav[hidden],
+    .details-subitems[hidden] {
+      display: none;
+    }
+
+    .details-nav a,
+    .details-nav button {
+      display: block;
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: #eee;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .details-nav a:hover,
+    .details-nav a:focus-visible,
+    .details-nav button:hover,
+    .details-nav button:focus-visible {
+      background: #383838;
+    }
+
+    .details-nav .details-year {
+      display: block;
+      padding: 0.6rem 0.55rem;
+      color: #e7c56d;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .details-section-toggle {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .details-subitems {
+      margin-left: 0.55rem;
+      padding-left: 0.6rem;
+      border-left: 1px solid #555;
+    }
+
+    .details-teleport {
+      margin: 0.15rem 0 0.25rem 0.4rem;
+      padding-left: 0.75rem !important;
+      border-left: 1px solid #777 !important;
+      color: #ddd !important;
+      font-size: 0.9rem !important;
+    }
+
+    .details-nav .details-sub-link {
+      padding-left: 1.25rem;
+    }
+
+    .details-nav .details-subsection-link {
+      margin-top: 0.35rem;
+      padding-left: 1.25rem;
+      font-weight: 700;
+    }
+
+    .details-nav .details-term-link {
+      padding-left: 2.1rem;
+    }
+
+    .details-content h3 {
+      margin: 1.35rem 0 0.45rem;
+      color: #fff;
+      font-size: 1.35rem;
+      scroll-margin-top: 0.75rem;
+    }
+
+    .details-content h4 {
+      margin: 1rem 0 0.45rem;
+      color: #eee;
+      font-size: 1.08rem;
+      scroll-margin-top: 0.75rem;
+    }
+
+    .details-content .section-rule {
+      margin: 0.55rem 0 1rem;
+      border: 0;
+      border-top: 3px solid #777;
+    }
+
+    .details-content .subsection-rule {
+      margin: 0.5rem 0 0.8rem;
+      border: 0;
+      border-top: 1px solid #555;
+    }
+
+    .details-content p {
+      margin: 0.45rem 0;
+      color: #e3e3e3;
+      line-height: 1.55;
+    }
+
+    .details-content strong {
+      color: #fff;
+    }
+
+    body.light-mode {
+      background: #f4f4f4;
+      color: #171717;
+    }
+
+    body.light-mode .page-subtitle,
+    body.light-mode .battles-label,
+    body.light-mode .people-label,
+    body.light-mode .author,
+    body.light-mode .view-control,
+    body.light-mode #zoomStatus {
+      color: #333;
+    }
+
+    body.light-mode h1,
+    body.light-mode .history-heading,
+    body.light-mode .people-heading {
+      color: #111;
+      text-shadow: none;
+    }
+
+    body.light-mode .battle-card,
+    body.light-mode .person-card,
+    body.light-mode .history-topic-card {
+      background: #111;
+      color: #fff;
+    }
+
+    body.light-mode .intro-card {
+      background: #111;
+      color: #fff;
+    }
+
+    body.light-mode .intro-card h2,
+    body.light-mode .intro-card ul {
+      color: #fff;
+    }
+
+    body.light-mode .view-controls {
+      background: #eee;
+    }
+
     @media (max-width: 950px) {
       main {
         width: min(100% - 2rem, 850px);
@@ -428,8 +748,14 @@
       .intro-boxes,
       .battle-grid,
       .people-grid,
-      .history-topic-grid {
+      .history-topic-grid,
+      .technology-card-grid {
         grid-template-columns: 1fr;
+      }
+
+      .technology-wide,
+      .battle-wide {
+        grid-column: auto;
       }
 
       .battle-card,
@@ -500,436 +826,10 @@
         scroll-behavior: auto;
       }
     }
-
-    .main-title {
-      color: #fff;
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 700;
-      letter-spacing: 0.025em;
-      text-shadow: 0 2px 0 #777, 0 5px 18px #9b7a35aa;
-    }
-
-    .year-heading {
-      margin: 1.65rem 0 0.3rem;
-      color: #e7c56d;
-      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
-      text-align: center;
-    }
-
-    .page-subheading {
-      margin: 1.3rem 0 0.8rem;
-      color: #eee;
-      font-size: clamp(1.4rem, 3vw, 1.9rem);
-    }
-
-    .history-topic-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .history-topic-card h3 {
-      text-align: center;
-    }
-
-    .history-topic-card h4 {
-      margin: 0 0 0.7rem;
-      color: #eee;
-      font-size: 1.2rem;
-    }
-
-    .technology-heading {
-      margin-top: 2rem;
-      text-align: left;
-    }
-
-    .technology-card-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .utility-button {
-      position: fixed;
-      z-index: 31;
-      left: 1rem;
-      display: grid;
-      width: 3.25rem;
-      height: 3.25rem;
-      place-items: center;
-      border: 1px solid #777;
-      border-radius: 8px;
-      background: #171717;
-      color: #fff;
-      font-size: 1.45rem;
-      cursor: pointer;
-    }
-
-    #settingsButton {
-      top: 4.8rem;
-    }
-
-    #detailsButton {
-      top: 8.6rem;
-    }
-
-    .utility-button:hover,
-    .utility-button:focus-visible {
-      background: #303030;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      z-index: 50;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 1rem;
-      background: #000b;
-    }
-
-    .modal-backdrop[hidden] {
-      display: none;
-    }
-
-    .modal-panel {
-      display: flex;
-      flex-direction: column;
-      width: min(760px, 96vw);
-      max-height: min(82vh, 850px);
-      overflow: hidden;
-      border: 1px solid #777;
-      border-radius: 12px;
-      background: #171717;
-      box-shadow: 0 16px 50px #000c;
-    }
-
-    .modal-header {
-      position: sticky;
-      z-index: 3;
-      top: 0;
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      padding: .8rem 1rem;
-      border-bottom: 1px solid #777;
-      background: #202020;
-    }
-
-    .settings-header h2 {
-      text-align: right;
-    }
-
-    .modal-header h2 {
-      flex: 1;
-      margin: 0;
-      color: #fff;
-      font-size: 1.15rem;
-      font-weight: 600;
-      text-align: left;
-    }
-
-    .modal-close,
-    .details-menu-button,
-    .details-search button,
-    .orientation-buttons button {
-      border: 1px solid #666;
-      border-radius: 6px;
-      background: #303030;
-      color: #fff;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .modal-close,
-    .details-menu-button {
-      padding: .45rem .7rem;
-    }
-
-    .settings-content,
-    .details-content {
-      overflow-y: auto;
-      padding: 1.1rem 1.35rem 1.5rem;
-    }
-
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 0;
-      border-bottom: 1px solid #555;
-    }
-
-    .setting-row input[type="range"] {
-      width: min(55%, 300px);
-      accent-color: #ddd;
-    }
-
-    .orientation-buttons {
-      display: flex;
-      gap: .5rem;
-    }
-
-    .orientation-buttons button {
-      padding: .5rem .75rem;
-    }
-
-    .orientation-buttons button[aria-pressed="true"] {
-      outline: 2px solid #e7c56d;
-    }
-
-    .details-search {
-      display: flex;
-      align-items: center;
-      gap: .3rem;
-    }
-
-    .details-search input {
-      width: clamp(110px, 20vw, 230px);
-      padding: .45rem .55rem;
-      border: 1px solid #777;
-      border-radius: 5px;
-      background: #080808;
-      color: #fff;
-      font: inherit;
-    }
-
-    .details-search button {
-      padding: .35rem .55rem;
-    }
-
-    #detailsSearchStatus {
-      min-width: 4rem;
-      color: #ddd;
-      font-size: .82rem;
-      text-align: center;
-    }
-
-    .details-nav {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      max-height: 55vh;
-      overflow-y: auto;
-      margin: 0 0 1rem;
-      padding: .5rem;
-      border: 1px solid #666;
-      border-radius: 8px;
-      background: #202020;
-    }
-
-    .details-nav[hidden],
-    .details-subitems[hidden] {
-      display: none;
-    }
-
-    .details-nav a,
-    .details-nav button {
-      display: block;
-      width: 100%;
-      padding: .4rem .55rem;
-      border: 0;
-      border-radius: 5px;
-      background: transparent;
-      color: #eee;
-      font: inherit;
-      text-align: left;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .details-nav a:hover,
-    .details-nav a:focus-visible,
-    .details-nav button:hover,
-    .details-nav button:focus-visible {
-      background: #383838;
-    }
-
-    .details-nav .details-year {
-      display: block;
-      padding: .6rem .55rem;
-      color: #e7c56d;
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
-    .details-section-toggle {
-      font-size: 1.05rem !important;
-      font-weight: 700 !important;
-    }
-
-    .details-subitems {
-      margin-left: .55rem;
-      padding-left: .6rem;
-      border-left: 1px solid #555;
-    }
-
-    .details-teleport {
-      margin: .15rem 0 .25rem .4rem;
-      padding-left: .75rem !important;
-      border-left: 1px solid #777 !important;
-      color: #ddd !important;
-      font-size: .9rem !important;
-    }
-
-    .details-nav .details-sub-link {
-      padding-left: 1.25rem;
-    }
-
-    .details-nav .details-subsection-link {
-      margin-top: .35rem;
-      padding-left: 1.25rem;
-      font-weight: 700;
-    }
-
-    .details-nav .details-term-link {
-      padding-left: 2.1rem;
-    }
-
-    .details-content h3 {
-      margin: 1.35rem 0 .45rem;
-      color: #fff;
-      font-size: 1.35rem;
-      scroll-margin-top: .75rem;
-    }
-
-    .details-content h4 {
-      margin: 1rem 0 .45rem;
-      color: #eee;
-      font-size: 1.08rem;
-      scroll-margin-top: .75rem;
-    }
-
-    .details-content .section-rule {
-      border: 0;
-      border-top: 3px solid #777;
-      margin: .55rem 0 1rem;
-    }
-
-    .details-content .subsection-rule {
-      border: 0;
-      border-top: 1px solid #555;
-      margin: .5rem 0 .8rem;
-    }
-
-    .details-content p {
-      margin: .45rem 0;
-      color: #e3e3e3;
-      line-height: 1.55;
-    }
-
-    .details-content strong {
-      color: #fff;
-    }
-
-    .details-content .detail-item {
-      margin-left: 2rem;
-    }
-
-    .details-content .detail-subsection {
-      margin-left: 1rem;
-    }
-
-    body.light-mode {
-      background: #f4f4f4;
-      color: #171717;
-    }
-
-    body.light-mode .battle-card,
-    body.light-mode .person-card,
-    body.light-mode .history-topic-card {
-      background: #111;
-      color: #fff;
-    }
-
-    body.light-mode .intro-card {
-      background: #111;
-      color: #fff;
-    }
-
-    body.light-mode .intro-card ul,
-    body.light-mode .intro-card h2 {
-      color: #fff;
-    }
-
-    body.light-mode h1,
-    body.light-mode .history-heading,
-    body.light-mode .people-heading {
-      color: #111;
-      text-shadow: none;
-    }
-
-    body.light-mode .page-subtitle,
-    body.light-mode .battles-label,
-    body.light-mode .people-label {
-      color: #333;
-    }
-
-    body.light-mode .author {
-      color: #333;
-    }
-
-    body.light-mode .view-controls {
-      background: #eee;
-    }
-
-    body.light-mode .view-control,
-    body.light-mode #zoomStatus {
-      color: #222;
-    }
-
-    .view-controls.horizontal {
-      width: 260px;
-      height: auto;
-    }
-
-    .view-controls.horizontal .view-control {
-      flex-direction: row;
-      width: 100%;
-    }
-
-    .view-controls.horizontal .view-control input[type="range"] {
-      width: 150px;
-      height: 24px;
-      writing-mode: horizontal-tb;
-      direction: ltr;
-    }
-
-    @media (max-width: 650px) {
-      .technology-card-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .modal-header {
-        flex-wrap: wrap;
-      }
-
-      .modal-header h2 {
-        min-width: 35%;
-      }
-
-      .details-search {
-        width: 100%;
-      }
-
-      .details-search input {
-        flex: 1;
-        width: auto;
-      }
-
-      .setting-row {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
   </style>
-  </head>
-
+</head>
 <body>
-  <button
+    <button
     class="menu-button"
     id="menuButton"
     type="button"
@@ -995,8 +895,7 @@
       </div>
     </section>
   </div>
-
-  <div class="modal-backdrop" id="detailsModal" hidden>
+    <div class="modal-backdrop" id="detailsModal" hidden>
     <section
       class="modal-panel"
       role="dialog"
@@ -1152,10 +1051,10 @@
             <a class="details-term-link" href="#term-messenger">Messenger</a>
           </div>
         </nav>
-
-        <h3 id="details-battles">Battles</h3>
+                <h3 id="details-battles">Battles</h3>
         <hr class="section-rule">
-                <p id="details-somme">
+
+        <p id="details-somme">
           <strong>Battle of the Somme</strong> — Major battle during the First World War,
           causing the deadliest day in British Military History, causing the lives of
           more than 20,000 men.
@@ -1269,7 +1168,8 @@
         <hr class="section-rule">
         <h3 id="details-key-terms">Key Terms</h3>
         <hr class="section-rule">
-                <h4 id="term-military">Military Terminology</h4>
+
+        <h4 id="term-military">Military Terminology</h4>
         <hr class="subsection-rule">
 
         <p id="term-casualties"><strong>Casualties</strong> - Not classified as how many people died but counts who died, was captured, lost, or wounded during the fighting</p>
@@ -1325,11 +1225,10 @@
         <p id="term-sniper"><strong>Sniper</strong> - A specially trained marksman who engages targets from concealed positions at long distances</p>
         <p id="term-reconnaissance"><strong>Reconnaissance</strong> - The gathering of information about enemy positions, terrain, and military activity</p>
         <p id="term-messenger"><strong>Messenger</strong> - A soldier responsible for delivering important information and orders between military positions</p>
-              </div>
+      </div>
     </section>
   </div>
-
-  <form class="search-toolbar" id="searchForm" role="search">
+    <form class="search-toolbar" id="searchForm" role="search">
     <input
       id="siteSearch"
       type="search"
@@ -1397,28 +1296,40 @@
     </button>
 
     <div class="menu-subitems" id="page2Links" hidden>
-      <a class="menu-link" href="#page-2">Teleport to this page number</a>
+      <a class="menu-teleport" href="#page-2">
+        Teleport to this page number
+      </a>
 
-      <span class="menu-category">Battles</span>
-      <div class="menu-category-links">
-        <a class="menu-link deep" href="#somme">Battle of the Somme</a>
-        <a class="menu-link deep" href="#yser">Battle of Yser</a>
-        <a class="menu-link deep" href="#verdun">Fields of Verdun</a>
-        <a class="menu-link deep" href="#passchendaele">The Battle of Passchendaele</a>
-        <a class="menu-link deep" href="#hill-142">The Battle of Hill 142</a>
-        <a class="menu-link deep" href="#hill-70">The Battle of Hill 70</a>
-        <a class="menu-link deep" href="#first-ypres">The First Battle of Ypres</a>
-        <a class="menu-link deep" href="#vimy">Vimy Ridge</a>
+      <button
+        class="menu-expand"
+        type="button"
+        aria-expanded="false"
+        aria-controls="page2BattlesLinks"
+      >Battles</button>
+      <div class="menu-subitems" id="page2BattlesLinks" hidden>
+        <a class="menu-link nested" href="#somme">Battle of the Somme</a>
+        <a class="menu-link nested" href="#yser">Battle of Yser</a>
+        <a class="menu-link nested" href="#verdun">Fields of Verdun</a>
+        <a class="menu-link nested" href="#passchendaele">The Battle of Passchendaele</a>
+        <a class="menu-link nested" href="#hill-142">The Battle of Hill 142</a>
+        <a class="menu-link nested" href="#hill-70">The Battle of Hill 70</a>
+        <a class="menu-link nested" href="#first-ypres">The First Battle of Ypres</a>
+        <a class="menu-link nested" href="#vimy">Vimy Ridge</a>
       </div>
 
-      <span class="menu-category">Famous Individuals</span>
-      <div class="menu-category-links">
-        <a class="menu-link deep" href="#pegahmagabow">Francis Pegahmagabow</a>
-        <a class="menu-link deep" href="#carton-de-wiart">Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</a>
-        <a class="menu-link deep" href="#richthofen">Manfred Albrecht Freiherr von Richthofen</a>
-        <a class="menu-link deep" href="#alvin-york">Alvin York</a>
-        <a class="menu-link deep" href="#albert-roche">Albert Severin Roche</a>
-        <a class="menu-link deep" href="#john-mccrae">John McCrae</a>
+      <button
+        class="menu-expand"
+        type="button"
+        aria-expanded="false"
+        aria-controls="page2IndividualsLinks"
+      >Famous Individuals</button>
+      <div class="menu-subitems" id="page2IndividualsLinks" hidden>
+        <a class="menu-link nested" href="#pegahmagabow">Francis Pegahmagabow</a>
+        <a class="menu-link nested" href="#carton-de-wiart">Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</a>
+        <a class="menu-link nested" href="#richthofen">Manfred Albrecht Freiherr von Richthofen</a>
+        <a class="menu-link nested" href="#alvin-york">Alvin York</a>
+        <a class="menu-link nested" href="#albert-roche">Albert Severin Roche</a>
+        <a class="menu-link nested" href="#john-mccrae">John McCrae</a>
       </div>
 
       <button
@@ -1443,7 +1354,9 @@
     </button>
 
     <div class="menu-subitems" id="page3Links" hidden>
-      <a class="menu-link" href="#page-3">Teleport to this page number</a>
+      <a class="menu-teleport" href="#page-3">
+        Teleport to this page number
+      </a>
 
       <button
         class="menu-expand"
@@ -1466,6 +1379,13 @@
         <a class="menu-link nested" href="#technology-canada">Canada</a>
         <a class="menu-link nested" href="#technology-united-states">United States</a>
       </div>
+
+      <a class="menu-link" href="#great-depression-start">
+        The Start of the Great Depression
+      </a>
+      <a class="menu-link" href="#great-depression-1930s">
+        1930–1939 — The Great Depression
+      </a>
     </div>
   </nav>
 
@@ -1478,7 +1398,7 @@
 
       <div class="intro-boxes">
         <article class="intro-card" id="intro-1910">
-          <h2>1910-1919</h2>
+          <h2>1910-1939</h2>
           <ul>
             <li>World War I</li>
             <li>Aftermath of WWI</li>
@@ -1538,8 +1458,7 @@
         </article>
       </div>
     </section>
-
-    <section class="page" id="page-2" aria-labelledby="decadeTitle">
+        <section class="page" id="page-2" aria-labelledby="decadeTitle">
       <h1 id="decadeTitle">1910-1919</h1>
       <p class="page-subtitle">WW1, Aftermath Causes, and Tensions before WW2</p>
 
@@ -1577,8 +1496,9 @@
             <p>The trench warfare in Ypres was not like the other trench warfare in 1916-17 and was less fortified and built up. However, the fighting was still brutal and soldiers still faced the same harsh conditions that they would years later. Since many of the trenches were poorly constructed, they were susceptible to collapse after rainfall and burry many soldiers multiple feet beneath mud. Psychological conditions on the battlefield was also anther enemy to both sides as many soldiers watched their friends getting killed, the sound of loud artillery drawing closer to your positions continuously, knowing that German infantry could attack at almost any moment, having very little sleep, and the constant fear of possibly being sent into an attacking force knowing you would most likely be shot and killed from the heavily defended German positions.</p>
             <p>In total, the casualties rained into the hundreds of thousands with Britain suffering 54,000-58,155, France suffering 50,000-86,000, Germany suffering 80,000-134,315, and Belgium suffering approximately 21,500. At the end of the fight, the Allies managed to push back the German offensive and stop the German advance, but the town of Ypres was completely destroyed after the fight. The town of Ypres sustained extreme damage from constant artillery bombardment, leaving most of the town in ruins.</p>
           </article>
-        </div>
-                <div class="battle-column">
+                  </div>
+
+        <div class="battle-column">
           <article class="battle-card" id="yser">
             <h3>Battle of Yser</h3>
             <p>The Battle of the Yser River was fought between Belgian and German forces from the 16th of October to the 31st of October, 1914. The Battle of the Yser River was extremely important because Belgian forces managed to stop the German army from advancing further into the last remaining part of unoccupied Belgium. In 1914, Belgian forces had been pushed back towards the northwestern coast by German attacks, and the Yser River was one of the last defensive points that Belgium could defend.</p>
@@ -1609,8 +1529,7 @@
           </article>
         </div>
       </div>
-
-      <article
+            <article
         class="battle-card battle-wide"
         id="vimy"
       >
@@ -1649,8 +1568,7 @@
             <p>By the end of the war, Roche had reportedly captured more than 1,000 enemy soldiers. Marshal Ferdinand Foch called him "The First Soldier of France," recognizing his remarkable record and bravery. Despite his extraordinary service, Roche remained relatively unknown outside France.</p>
           </article>
         </div>
-
-        <div class="people-column">
+                <div class="people-column">
           <article class="person-card" id="carton-de-wiart">
             <h3>Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</h3>
             <p>Sir Adrian Paul Ghislain Carton de Wiart (full name) was born on May 5th, 1880 in Brussels, Belgium. He died on June 5th, 1963. He was a Belgian-born British citizen and by the end of his military career, he had received the rank of Lieutenant-General.</p>
@@ -1667,8 +1585,7 @@
             <p>After the war, York spent much of his later life trying to improve education in rural Tennessee and established the Alvin C. York Institute.</p>
           </article>
         </div>
-
-        <div class="people-column">
+                <div class="people-column">
           <article class="person-card" id="richthofen">
             <h3>Manfred Albrecht Freiherr von Richthofen</h3>
             <p>Manfred Albrecht Freiherr von Richthofen was born on May 2nd, 1892 and died on April 21stm 1918. His actual name is usually said as Manfred von Richthofen, and he was a German fighter pilot during WWI. He became known as 'The Red Baron' and is widely recognized as the most successful fighter ace of the First World War.</p>
@@ -1706,13 +1623,28 @@
         <article class="history-topic-card" id="wwi-britain-france">
           <h3>Britain and France</h3>
           <h4>Tanks</h4>
-          <p>At the beginning of World War I, armies became trapped in trench warfare where deep trenches, barbed wire, machinegun positions, and artillery would make it extremely difficult for infantry to advance across open ground. Military planners needed something that could cross muddy and uneven battlefields, travel over trenches and obstacles, protect its own occupants with armor, support infantry as they advanced, and break through defensive positions. Britain would become the first country to develop a practical vehicle and introduce it into combat which would come to be known as the 'tank'. The first tank to ever be constructed would be known as 'Little Willy' which was constructed in 1915. However, this was just a prototype to see what designers could do and Little Willy would help to develop the first tanks like the 'Mark I' to be efficient in combat. The Mark I would be the first tank to ever see combat action in 1916. The Battle of Flers-Courcelette would be said to 'lead the way' when the Mark I was first introduced to combat in this very battle. When this tank rolled into the battlefield, the Germans became terrified and gave it the nickname 'The devil's coaches' seeing a giant box of metal and steel rolling towards them, and running over their trenches. The German small-arms couldn't do anything to these machines and caused major psychological impact on German soldiers. Just the appearance of these machines alone caused widespread panic among the German troops which caused a chaotic response as they were unfamiliar with the concept of armored vehicles. First-hand recounts of German soldiers who fought in Flers-Courcelette things like it appearing as 'squashy, black, and ugly', some described it as having 'shovels', others described it as 'crocodiles' or 'monsters'. Some joked around saying that they looked to be 'x-shaped' or 'square-shaped' and some would say that this was 'some sort of secret weapon'. The Battle of Flers-Courcelette would come to be a major tactical victory for the Allied forces, capturing all objectives and sending the Germans in full-on retreat from the sight of the warmachines. This Mark I would see major improvements and design changes all the war up to the Mark V* (Star). France would adopt what Britain had designed and would recognize that using armoured vehicles were effective in combat against enemy infantry, leading to a much faster victory and less-costly victory than what had previously been possible with just infantry. France would develop tanks such as the Schneider CA1 in 1917, the Saint-Chamond in 1917, and the Renault FT between 1917-1918. However, the French tanks aren't widely recognized and praised as much as the Mark I since they experienced combat much later than what Britain achieved.</p>
+          <p>At the beginning of World War I, armies became trapped in trench warfare where deep trenches, barbed wire, machinegun positions, and artillery would make it extremely difficult for infantry to advance across open ground. Military planners needed something that could cross muddy and uneven battlefields, travel over trenches and obstacles, protect its own occupants with armor, support infantry as they advanced, and break through defensive positions. Britain would become the first country to develop a practical vehicle and introduce it into combat which would come to be known as the 'tank'. The first tank to ever be constructed would be known as 'Little Willy' which was constructed in 1915. However, this was just a prototype to see what designers could do and Little Willy would help to develop the first tanks like the 'Mark I' to be efficient in combat. The Mark I would be the first tank to ever see combat action in 1916.</p>
+          <p>The Battle of Flers-Courcelette would be said to 'lead the way' when the Mark I was first introduced to combat in this very battle. When this tank rolled into the battlefield, the Germans became terrified and gave it the nickname 'The devil's coaches' seeing a giant box of metal and steel rolling towards them, and running over their trenches. The German small-arms couldn't do anything to these machines and caused major psychological impact on German soldiers. Just the appearance of these machines alone caused widespread panic among the German troops which caused a chaotic response as they were unfamiliar with the concept of armored vehicles. First-hand recounts of German soldiers who fought in Flers-Courcelette things like it appearing as 'squashy, black, and ugly', some described it as having 'shovels', others described it as 'crocodiles' or 'monsters'. Some joked around saying that they looked to be 'x-shaped' or 'square-shaped' and some would say that this was 'some sort of secret weapon'. The Battle of Flers-Courcelette would come to be a major tactical victory for the Allied forces, capturing all objectives and sending the Germans in full-on retreat from the sight of the warmachines. This Mark I would see major improvements and design changes all the war up to the Mark V* (Star).</p>
+          <p>France would adopt what Britain had designed and would recognize that using armoured vehicles were effective in combat against enemy infantry, leading to a much faster victory and less-costly victory than what had previously been possible with just infantry. France would develop tanks such as the Schneider CA1 in 1917, the Saint-Chamond in 1917, and the Renault FT between 1917-1918. However, the French tanks aren't widely recognized and praised as much as the Mark I since they experienced combat much later than what Britain achieved.</p>
         </article>
 
         <article class="history-topic-card" id="wwi-germany">
           <h3>Germany</h3>
           <h4>Aviation</h4>
-          <p>Though the Wright brothers had made their first successful powered flight in 1903 who were not German but American, Germany would be one of the leading nations for aviation warfare 11 years after their first successful flight. When World War I began, aircraft were still relatively new inventions and aircraft weren't initially designed to fight each other. The main jobs of the aircraft were reconnaissance, artillery observation, photography, and communication. The leading powers would quickly discover than an aircraft could see things ground troops couldn't. By the middle to the end of the war, aircraft would be divided into 4 categories; reconnaissance aircraft, fighter aircraft, bombers, and ground-attack aircraft. Germany would develop some of the most recognisable aircraft of the entire war. Some of their lead aircraft manufactures like Fokker, Albatros Flugzeugwerke, Luftschiffbau Zeppelin, and AEG established massive reputations for war effort contribution to Germany. The aircraft people associate most with Germany from WWI would be the Fokker Dr.I which was released in 1917, a three-winged fightr, and famously associated with Manfred von Richthofen as The Red Baron, known for his red painted aircraft. Germany would also develop the Albatros D. III in 1917 which appearance was streamlined with two wings. These fighters would important during the period when Germany was establishing strong presence in aerial combat. Anther famous design would be the Fokker D. VII in 1918 which became known for such great manoverability and speed that postwar Allied armistice terms specifically required Germany to surrender its remaining D.VII aircraft. Richthofen would also famously fly the Fokker Eindecker which was the first aircraft in history that introduced Germany's famous synchronised machinegun fighter advantage in 1915 which could shoot bullets through its propellers from being timed perfectly right between bursts of gunfire and where the propellers would be.</p>
+          <p>Though the Wright brothers had made their first successful powered flight in 1903 who were not German but American, Germany would be one of the leading nations for aviation warfare 11 years after their first successful flight. When World War I began, aircraft were still relatively new inventions and aircraft weren't initially designed to fight each other. The main jobs of the aircraft were reconnaissance, artillery observation, photography, and communication. The leading powers would quickly discover than an aircraft could see things ground troops couldn't. By the middle to the end of the war, aircraft would be divided into 4 categories; reconnaissance aircraft, fighter aircraft, bombers, and ground-attack aircraft.</p>
+          <p>Germany would develop some of the most recognisable aircraft of the entire war. Some of their lead aircraft manufactures like Fokker, Albatros Flugzeugwerke, Luftschiffbau Zeppelin, and AEG established massive reputations for war effort contribution to Germany. The aircraft people associate most with Germany from WWI would be the Fokker Dr.I which was released in 1917, a three-winged fightr, and famously associated with Manfred von Richthofen as The Red Baron, known for his red painted aircraft. Germany would also develop the Albatros D. III in 1917 which appearance was streamlined with two wings. These fighters would important during the period when Germany was establishing strong presence in aerial combat.</p>
+          <p>Anther famous design would be the Fokker D. VII in 1918 which became known for such great manoverability and speed that postwar Allied armistice terms specifically required Germany to surrender its remaining D.VII aircraft. Richthofen would also famously fly the Fokker Eindecker which was the first aircraft in history that introduced Germany's famous synchronised machinegun fighter advantage in 1915 which could shoot bullets through its propellers from being timed perfectly right between bursts of gunfire and where the propellers would be.</p>
+        </article>
+
+        <article class="history-topic-card technology-wide" id="wwi-u-boats">
+          <h3>Germany</h3>
+          <h4>U-Boats</h4>
+          <p>The first submarine ever created was back in 1620 by Cornelius Drebbel who was a Dutch inventor that was employed by England. However three centuries later, Germany would transform the concept of a submarine into more than just a boat that can go underwater, but a famous weapon used by countries all over the world now. The German word U-Boat comes from Unterseeboot which means 'undersea boat'. Germany would seriously start developing military submarines in the late 19th and 20th centuries. The company which built the very first U-Boat to start the famous German U-Boat design was Friedrich Krupp Germaniawerft, which was based in the port of Kiel, Germany. Krupp was notorious for manufacturing steel and heavy industrial equipment, producing artillery and military equipment, building warships and other naval vessels, and developing advanced steel products for military applications. A very important figure was Raimundo Lorenzo d'Equevilley-Montjustin who was a Spanish engineer who worked for Germaniawerft. Raimundo would start working in 1902 for submarines meant for militarial purposes and over the next 4 years, would develop the very first German U-Boat known as U-1.</p>
+          <p>However, making a boat that could be a weapon underwater was a challenge-engineers had to figure out a way to make a boat stay underwater but keep its true alive at the same time. To counter this problem, engineers would develop what we call the schnorchel which would come out from the top of the U-Boat to the surface and allow air to have a passageway into the U-Boat. However, using a schnorchel all the time would expose submarines to enemy vessels which would know where they were. To counter this design problem, they would design a fail-safe that automatically shut down the engines when any sudden pressure drop was detected. They designed a compressed air system which was controlled by an electrical circuit that would break the circuit when waves washed over exposed contacts which would stop compressed air from being vented so no air could escape the submarine while the schnorchel was being retracted. The valve would be immediately reopen again after the contacts were clear of water to allow a stable airflow inside the submersible while being underwater.</p>
+          <p>Engineers had anther problem though with the U-Boat which revolved around diving and surfacing. This physically couldn't have a boat go underwater and come back up effectively. This is where the design of ballast tanks would come in which would be devices on the outside of the submarine that opened up and deliberately flooded certain parts of the submarine, making it heavier so it could dive. When it was time to resurface the boats, pumps would suck water in from inside the submarine and shoot it outside of the boat, allowing it to dive and surface effectively. Engineers would also have anther problem about physically seeing enemy contacts outside of the submersible which is where the periscope was invented which would be extended and retracted from the top of the submarine where someone inside the U-Boat could look into a tube and it would show the top of the scope, allowing crew to see enemy targets while underwater. This design would be achieved through a system that involved two mirrors or prisms that were arranged in a tube. These pieces of glass would reflect light from the scene observed and effectively display an image of the outside world.</p>
+          <p>The submarines were also equipped with torpedoes which had a propeller at the back, a warhead into the middle protected by metal, a locking mechanism that prevented torpedoes to move around inside the tube when the submarine was moving or when it was filling the tubes with water before firing the torpedo. These torpedoes would also have an impact detector and a system programmed from inside the submarine which told it where to go and when it would approximately hit the target and explode.</p>
+          <p>The engineers would also have anther problem which involved engines because the diesel engines that operated the ships required air to operate. German engineers would eventually develop the closed or recycled diesel engine which allowed the engine to operate independently of a normal air supply and allow it to run from the oxygen inside the submarine. These submarines proved to be extremely effective in combat scenarios and wreaked havoc among the allied shipping fleets and could sneak into areas undetected and leave unseen.</p>
+          <p>The most famous incident would happen in World War 2 when a German submarine, known as U-47, would slip into Scapa Flow (which was known as one of the most heavily guards ports in the world) and sink the British Battleship Royal Oak which resulted in the lives of 835 men on October 14th, 1939.</p>
         </article>
       </div>
     </section>
@@ -1725,16 +1657,28 @@
       <div class="history-topic-grid">
         <article class="history-topic-card" id="aftermath-europe">
           <h3>Europe</h3>
-          <p>When World War I ended in November of 1918, Europe was left in terrible condition. The war had lasted four grueling and long years, involving the world's major powers. Countries had spent enormous amounts of money fighting, and much of Europe had become a battlefield. Europe looked like a post-apocalyptic wasteland. Infrastructure like roads, railways, factories, farms, and homes had been damaged or completely destroyed. Particularly, most of this damage occurred in France and Belgium. Europe was filled with massive loss of life with estimated casualties between 15-20 million. Almost half of the casualties were civilian. Many of the survivors returned home with serious physical and psychological injuries. The entire map was redrawn and some communities were completely wiped off the map altogether. Governments had borrowed enormous amounts of money to finance the war with many countries facing debt, inflation, unemployment, and shortages of many resources. People lost faith and confidence in their governments and traditional political systems. Women had to take jobs which were previously held by men during the war and many wanted to keep their independence and participate more in society. Millions of people were forced from their homes or had found themselves living in newly created countries. The war left many people questioning the traditional ideas about nationalism, government, authority, and society which caused massive outrage across the European continent. Europe was completely exhausted and countries had to rebuild their economies from scratch, repair their infrastructure, support returning soldiers, and had to figure out how to create political stability within the chaos. One of the most important events that shaped the 1920s was the Treaty of Versailles which was signed in June of 1919. This Treaty officially established a peace between Germany and the Allied Powers but its conditions created serious problems. WWI started because of the assassination of Archduke Franz Ferdinand of Austria-Hungary who was shot along with his wife by a Serbian man in their car. When Austria invaded Serbia, its allies came. At the time, the European continent was filled with agreements and alliances which had countries participate in war to help their ally if they were to ever go to war. This resulted in Germany joining the war and other countries coming in as well which caused absolute mayhem. However, the Treaty of Versailles blamed the entire war on Germany, particularly because Germany was the last standing country against the Allied Powers and had used some of the most inhumane weapons which would be used in war during human history. The Treaty inflicted many penalties on Germany which included them having to give up land up from its country and colonies overseas, restricting its military size and weapons it could have, was required to pay compensation for war damage, and Article 231 of the Treaty placed responsibility for the war on Germany and its allies for the purpose of the treaty's reparations provisions. This Treaty was important for the 1920s as after the war many Germans felt humiliated and angry about the signed Treaty and believed that their country had been unfairly punished which was in all terms, true. This created resentment, political division, and distrust of the German government among its people. Germany's economy fell into a crisis as prices were going up tremendously, with people having to carry literal suitcases around just to be able to pay for something like bread as that is how much money was required just to have basic living necessities. Hyperinflation became so extreme that German money rapidly lost its value in the market. Countries didn't want to trade with Germany, people didn't want to visit Germany, and many investors from their own country stopped investing as well as many people started moving out of Germany. The aftermath of WWI saw the collapse of European empires and created new countries from the collapse. After the war, Germany shrunk in about a quarter of its size. The Austro-Hungarian Empire turned into Austria, Czechoslovakia, Poland, Lithuania, Latyia, Hungary, and Yugoslavia. Romania also acquired more land and Bulgaria shrunk with Greece taking some of its southern territory. The Ottoman empire became Turkey and the Russian Empire lost some land in the east from the many countries being formed. The Kaiser of Germany was forced to abdicate and Germany became a republic. The Russian Revolution of 1917 brought the Bolsheviks, led by Vladimir Lenin to power and established a communist government. By 1922, the Soviet Union (USSR) was officially created and the Russian people indepthly appealed to this new way as it promised a society with less economic inequality and collective ownership of major industries. After WWI, Italy experienced political and economic instability with many Italians unhappy because they believed Italy had not received enough territory and money from the peace settlement. This caused unemployment, strikes, and fear of communist revolution which increased political tensions between Italy's government and their people. In 1922, Mussolini would come to power and establish a fascist dictatorship that emphasized extreme nationalism, strong centralized leadership, military strength, obedience to the state, and opposition to communism and liberal democracy. France had suffered enormous damage because much of the fighting on the Western Front took place on French soil and during the 20s, France had to focus on rebuilding its country and have its economy stable again. Britain had won the war but victory did not mean that life immediately became easier because Britain would then see high unemployment, many casualties from the war, government debt, industrial decline, strikes and labour disputes and had to rebuild its entire economy and country again. Britain would also disband their colonial forces and lost much territory all over the world. In conclusion, WWI saw millions of deaths with millions of families separated and hundreds of thousands of communities completely wiped off the map. Many fields and locations were filled with hundreds of thousands of bodies which littered the ground, with the smell of death all around.</p>
+          <p>When World War I ended in November of 1918, Europe was left in terrible condition. The war had lasted four grueling and long years, involving the world's major powers. Countries had spent enormous amounts of money fighting, and much of Europe had become a battlefield. Europe looked like a post-apocalyptic wasteland. Infrastructure like roads, railways, factories, farms, and homes had been damaged or completely destroyed. Particularly, most of this damage occurred in France and Belgium. Europe was filled with massive loss of life with estimated casualties between 15-20 million. Almost half of the casualties were civilian. Many of the survivors returned home with serious physical and psychological injuries.</p>
+          <p>The entire map was redrawn and some communities were completely wiped off the map altogether. Governments had borrowed enormous amounts of money to finance the war with many countries facing debt, inflation, unemployment, and shortages of many resources. People lost faith and confidence in their governments and traditional political systems. Women had to take jobs which were previously held by men during the war and many wanted to keep their independence and participate more in society. Millions of people were forced from their homes or had found themselves living in newly created countries. The war left many people questioning the traditional ideas about nationalism, government, authority, and society which caused massive outrage across the European continent.</p>
+          <p>Europe was completely exhausted and countries had to rebuild their economies from scratch, repair their infrastructure, support returning soldiers, and had to figure out how to create political stability within the chaos. One of the most important events that shaped the 1920s was the Treaty of Versailles which was signed in June of 1919. This Treaty officially established a peace between Germany and the Allied Powers but its conditions created serious problems.</p>
+          <p>WWI started because of the assassination of Archduke Franz Ferdinand of Austria-Hungary who was shot along with his wife by a Serbian man in their car. When Austria invaded Serbia, its allies came. At the time, the European continent was filled with agreements and alliances which had countries participate in war to help their ally if they were to ever go to war. This resulted in Germany joining the war and other countries coming in as well which caused absolute mayhem.</p>
+          <p>However, the Treaty of Versailles blamed the entire war on Germany, particularly because Germany was the last standing country against the Allied Powers and had used some of the most inhumane weapons which would be used in war during human history. The Treaty inflicted many penalties on Germany which included them having to give up land up from its country and colonies overseas, restricting its military size and weapons it could have, was required to pay compensation for war damage, and Article 231 of the Treaty placed responsibility for the war on Germany and its allies for the purpose of the treaty's reparations provisions. This Treaty was important for the 1920s as after the war many Germans felt humiliated and angry about the signed Treaty and believed that their country had been unfairly punished which was in all terms, true. This created resentment, political division, and distrust of the German government among its people.</p>
+          <p>Germany's economy fell into a crisis as prices were going up tremendously, with people having to carry literal suitcases around just to be able to pay for something like bread as that is how much money was required just to have basic living necessities. Hyperinflation became so extreme that German money rapidly lost its value in the market. Countries didn't want to trade with Germany, people didn't want to visit Germany, and many investors from their own country stopped investing as well as many people started moving out of Germany.</p>
+          <p>The aftermath of WWI saw the collapse of European empires and created new countries from the collapse. After the war, Germany shrunk in about a quarter of its size. The Austro-Hungarian Empire turned into Austria, Czechoslovakia, Poland, Lithuania, Latyia, Hungary, and Yugoslavia. Romania also acquired more land and Bulgaria shrunk with Greece taking some of its southern territory. The Ottoman empire became Turkey and the Russian Empire lost some land in the east from the many countries being formed. The Kaiser of Germany was forced to abdicate and Germany became a republic.</p>
+          <p>The Russian Revolution of 1917 brought the Bolsheviks, led by Vladimir Lenin to power and established a communist government. By 1922, the Soviet Union (USSR) was officially created and the Russian people indepthly appealed to this new way as it promised a society with less economic inequality and collective ownership of major industries.</p>
+          <p>After WWI, Italy experienced political and economic instability with many Italians unhappy because they believed Italy had not received enough territory and money from the peace settlement. This caused unemployment, strikes, and fear of communist revolution which increased political tensions between Italy's government and their people. In 1922, Mussolini would come to power and establish a fascist dictatorship that emphasized extreme nationalism, strong centralized leadership, military strength, obedience to the state, and opposition to communism and liberal democracy.</p>
+          <p>France had suffered enormous damage because much of the fighting on the Western Front took place on French soil and during the 20s, France had to focus on rebuilding its country and have its economy stable again. Britain had won the war but victory did not mean that life immediately became easier because Britain would then see high unemployment, many casualties from the war, government debt, industrial decline, strikes and labour disputes and had to rebuild its entire economy and country again. Britain would also disband their colonial forces and lost much territory all over the world.</p>
+          <p>In conclusion, WWI saw millions of deaths with millions of families separated and hundreds of thousands of communities completely wiped off the map. Many fields and locations were filled with hundreds of thousands of bodies which littered the ground, with the smell of death all around.</p>
         </article>
-
-        <article class="history-topic-card" id="aftermath-americas">
+                <article class="history-topic-card" id="aftermath-americas">
           <h3>North and South America</h3>
-          <p>After WWI while Europe was in shambles and recovering, North and South America were mostly fine economic-wise. The North and South American countries, especially the United States, experienced a major economic boom and recovering quickly. South America experienced growth in certain industries but it also remained economically dependent on exporting raw materials. The war had actually created many opportunities for many countries in the Americas because the European countries needed supplies and had reduced their own industrial production during the conflict which gave the American countries an opportunity to make loads of money by assisting the repair of Europe. The North and South American countries were in a better position as the war was mainly fought in Europe and the Americas cities and factories weren't destroyed, the countries didn't have battlefields on their territory, farms factories railways and infrastructure remained largely intact, and and countries could continue producing and exporting goods. The United States became one of the world's leading economic powers after World War I and before WWI, Europe had been a central hub for global finance and industry but since Europe was in complete recover, the Americas took over the world economic lead. In Canada after the war, it also experienced economic growth but its recovery was not immediate. Since Canada participated a lot in WWI, it expanded its factories to produce military supplies and after the war, those factories began shifting toward consumer goods. In the 1920s, Canada experienced unemployment as soldiers returned home, a short economic downturn in 1920-1921, difficulties for farmers and agricultural exporters, and inflations and the adjustment from wartime production to peacetime production but during the mid-1920s, Canada was on a stable economic growth again.</p>
+          <p>After WWI while Europe was in shambles and recovering, North and South America were mostly fine economic-wise. The North and South American countries, especially the United States, experienced a major economic boom and recovering quickly. South America experienced growth in certain industries but it also remained economically dependent on exporting raw materials.</p>
+          <p>The war had actually created many opportunities for many countries in the Americas because the European countries needed supplies and had reduced their own industrial production during the conflict which gave the American countries an opportunity to make loads of money by assisting the repair of Europe.</p>
+          <p>The North and South American countries were in a better position as the war was mainly fought in Europe and the Americas cities and factories weren't destroyed, the countries didn't have battlefields on their territory, farms factories railways and infrastructure remained largely intact, and and countries could continue producing and exporting goods. The United States became one of the world's leading economic powers after World War I and before WWI, Europe had been a central hub for global finance and industry but since Europe was in complete recover, the Americas took over the world economic lead.</p>
+          <p>In Canada after the war, it also experienced economic growth but its recovery was not immediate. Since Canada participated a lot in WWI, it expanded its factories to produce military supplies and after the war, those factories began shifting toward consumer goods.</p>
+          <p>In the 1920s, Canada experienced unemployment as soldiers returned home, a short economic downturn in 1920-1921, difficulties for farmers and agricultural exporters, and inflations and the adjustment from wartime production to peacetime production but during the mid-1920s, Canada was on a stable economic growth again.</p>
         </article>
       </div>
-
-      <h2 class="technology-heading">Technologies</h2>
+            <h2 class="technology-heading">Technologies</h2>
 
       <div class="technology-card-grid">
         <article class="history-topic-card" id="technology-canada">
@@ -1747,11 +1691,39 @@
 
         <article class="history-topic-card" id="technology-united-states">
           <h3>United States</h3>
-          <p>During the 1920s, the United States also experienced a significant technological development just like Canada. America contributed a large portion of technological-funding money to the development of aviation. In 1927, Charles Lindbergh along with Ryan Airlines, completed the first solo nonstop transatlantic flight in history of aviation. Lindbergh designed an internal combustion engine to turn a propeller, which generated thrust and expanded its fuel capacity and improved aerodynamics which allowed it to travel across the Atlantic. This technological breakthrough demonstrated the potential of long-distance aviation and helped encourage commercial air travel. Between 1927 and 1928, Ford Motor Company (FMC), introduced the Ford Model A. This car used an internal combustion engine, a mechanical transmission, and improved automotive controls. The release of this car shaped the modern automobile design to what we have today and made vehicular travel more accessible, helping expand personal transportation. During the 1920s, American Locomotive Company (ALCO), General Electric, along with other engineering companies would develop a diesel engine that powered an electrical generator, which supplied electricity to traction motors which turned the wheels. This design helped create the technology that would eventually replace many steam locomotives. In 1920, Frank Conrad and the Westinghouse Electric Corporation (particularly at station KDKA in Pittsburg) developed commercial broadcasting which they started regularly using in November of 1920. A microphone would convert speech into electrical signals where then a transmitter would convert these signals into radio waves and which receives converted the signals back into sound. This allowed people to receive news, music, sports, and entertainment without needing a newspaper or telephone to learn what was happening. In 1927, Philo Farnsworth would develop an electronic television system. His image dissector converted an optical image into electrical signals and a receive reconstructed the picture on a screen. This design would help establish the technological foundations of the modern television we have today.</p>
+          <p>During the 1920s, the United States also experienced a significant technological development just like Canada. America contributed a large portion of technological-funding money to the development of aviation. In 1927, Charles Lindbergh along with Ryan Airlines, completed the first solo nonstop transatlantic flight in history of aviation. Lindbergh designed an internal combustion engine to turn a propeller, which generated thrust and expanded its fuel capacity and improved aerodynamics which allowed it to travel across the Atlantic. This technological breakthrough demonstrated the potential of long-distance aviation and helped encourage commercial air travel.</p>
+          <p>Between 1927 and 1928, Ford Motor Company (FMC), introduced the Ford Model A. This car used an internal combustion engine, a mechanical transmission, and improved automotive controls. The release of this car shaped the modern automobile design to what we have today and made vehicular travel more accessible, helping expand personal transportation.</p>
+          <p>During the 1920s, American Locomotive Company (ALCO), General Electric, along with other engineering companies would develop a diesel engine that powered an electrical generator, which supplied electricity to traction motors which turned the wheels. This design helped create the technology that would eventually replace many steam locomotives.</p>
+          <p>In 1920, Frank Conrad and the Westinghouse Electric Corporation (particularly at station KDKA in Pittsburg) developed commercial broadcasting which they started regularly using in November of 1920. A microphone would convert speech into electrical signals where then a transmitter would convert these signals into radio waves and which receives converted the signals back into sound. This allowed people to receive news, music, sports, and entertainment without needing a newspaper or telephone to learn what was happening.</p>
+          <p>In 1927, Philo Farnsworth would develop an electronic television system. His image dissector converted an optical image into electrical signals and a receive reconstructed the picture on a screen. This design would help establish the technological foundations of the modern television we have today.</p>
         </article>
       </div>
-    </section>
-      </main>
+            <h2 class="history-heading depression-section-title" id="great-depression-start">
+        The Start of the Great Depression
+      </h2>
+
+      <article class="history-topic-card depression-card">
+        <p>The Great Depression, just 11 years after the end of WWI, would cause chaos among the entire world. It began in the United States in 1929, following a massive collapse in the American stock market. To why it happens, you need to imagine millions of people investing money, banks lending money, and business expanding because everyone believes the economy is safe and will keep growing. However, the confidence disappeared and that is how it started.</p>
+        <p>Since America experienced a huge economic growth during the 1920s since Europe was completely destroyed and needed immense help rebuilding the continent and America was basically untouched, America could throw tremendous amounts of resources at Europe and skyrocket its stock market.</p>
+        <p>People became increasingly more interested in buying company shares. People would buy shares hoping their value would increase, banks and brokers lent people money to buy shares, investors sometimes bought stocks with borrowed money rather than their own savings, and stock prices would keep climbing which would encourage people to continue investing more and more to the cause.</p>
+        <p>Eventually, the stock prices would become extremely high compares with what many companies were actually worth and in 1929, a small crack that slipped through the system would cause the entire world to suffer. In September of 1929, the stock market started weakening, enough where people started seeing signs of instability. Investors began worrying that shares were overpriced and people would start selling their entire stocks.</p>
+        <p>This created a problem where lots of people would sell many shares at once, prices would fall and as prices fell, other investors became frightened and started selling their stocks too which just depleted the market even further of value. In October of 1929, the stock market would completely crash and on 'Black Tuesday', the stock market would experience one of the most famous financial collapses in American history.</p>
+      </article>
+
+      <h2 class="year-heading" id="great-depression-1930s">1930-1939</h2>
+      <h3 class="history-heading">The Great Depression</h3>
+
+      <article class="history-topic-card depression-card">
+        <p>In 1930, one year after the original start of the Great Depression, it would move from just America to the entire world. The most important connection to the Great Depression would be Germany and World War II. The Depression devastated Germany's economy, weakened its democratic government, and helped Adolf Hitler and the Nazi Party gain political support.</p>
+        <p>The people of Europe, especially Germany, were in tremendous despair as between 1-2 decades earlier, the entire European continent was redrawn and now they were facing a massive economic crisis just like after the end of World War I. Between 1930-1932, the economic disaster swiftly started spreading around the world. Because Europe was still recovering from World War I, unrest was high between the nation's people and their governments. Governments struggled to handle the situation and the leaders of countries started falling in a steep downhill direction.</p>
+        <p>This would allow people like Hitler, Mussolini, and Hirohito to take command of their nations and change the countries into something entirely different. Since the entire world was practically collapsing under everyone's feet, three important individuals would use these conditions to their advantage. Since the Great Depression created an opportunity for authoritarian leaders to gain support, weaken democratic institutions and pursue territorial expansion, Hitler Mussolini and Hirohito would use this as a way to get into power. However, each of them used it in their own way.</p>
+        <p>Hitler would use it in an economic desperation way in order to gain political power in Germany with the Nazi Regime. Hitler promised the people of Germany who were already suffering, a better economy, more land, and equalness among the people and bring Germany back to its pride like it had decades earlier. Hitler would say that Germany was mistreated and that they were all blamed for something which wasn't their fault. Through many speeches, Hitler would win over the German people and restore morale and pride in the entire country and would eventually be elected to Fuher.</p>
+        <p>Mussolini was already a dictator before the Great Depression and used the crisis to strengthen his Fascist regime and create more support for him among the Italian people. Hirohito was already the Emperor of Japan during the Great Depression and it helped Japan's military leaders gain influence, with the Emperor remaining an important figure at the centre of the entire system.</p>
+        <p>Three people, three different scenarios, same goal. Hitler would continue to bring pride to his nation even after his original promise and was quite aggressive. His ambitions went far beyond than fixing the economy. His goal was to overturn the Treaty of Versailles, rebuild Germany's military, conquer territory in Eastern Europe, establish German domination over Europe, create a racially defined empire based on Nazi ideology, and to persecute and ultimately murder European Jews and other groups targeted by his regime.</p>
+        <p>Hitler would take back previous land which was taken away by Germany in the Treaty. He would take back The Saar, The Rhineland, Austria, Sudentenland Czechoslovakia, and the rest of Czechoslovakia. The Treaty of Versailles prohibited Germany from doing these acts but France and Britain seemingly allowed this because they thought if they allowed Hitler to do this, he would eventually be appeased and stop with his territory expansion. Both France and Britain had lost enormous military power and life from the First World War and they wanted to avoid anther war at all cost which is why they didn't intervene with Hitler's everso aggressing behaviour.</p>
+      </article>
+          </section>
+  </main>
 
   <p class="author"><em>Brennan Wright</em></p>
 
@@ -1804,22 +1776,14 @@
       });
     });
 
-    document.querySelectorAll(".page-menu a").forEach((link) => {
-      link.addEventListener("click", () => {
-        setMenuOpen(false);
-      });
-    });
-
     document.addEventListener("click", (event) => {
-      if (
-        !pageMenu.hidden &&
-        !pageMenu.contains(event.target) &&
-        !menuButton.contains(event.target)
-      ) {
-        setMenuOpen(false);
+      const target = event.target;
+
+      if (!(target instanceof Element)) {
+        return;
       }
 
-      const closeButton = event.target.closest("[data-close]");
+      const closeButton = target.closest("[data-close]");
 
       if (closeButton) {
         const modal = document.getElementById(
@@ -1834,8 +1798,6 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
-        setMenuOpen(false);
-
         document.querySelectorAll(".modal-backdrop").forEach((modal) => {
           modal.hidden = true;
         });
@@ -1957,8 +1919,7 @@
           return;
         }
 
-        currentIndex =
-          (index + matches.length) % matches.length;
+        currentIndex = (index + matches.length) % matches.length;
 
         matches.forEach((match) => {
           match.classList.remove("current");
