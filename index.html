@@ -269,7 +269,8 @@
     }
 
     .battle-column,
-    .people-column {
+    .people-column,
+    .depression-column {
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
@@ -346,6 +347,37 @@
 
     .depression-card {
       width: 100%;
+    }
+
+    .depression-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .battle-card.battle-wide {
+      position: relative;
+    }
+
+    .battle-card.battle-wide::before {
+      content: "";
+      position: absolute;
+      right: -1px;
+      bottom: calc(100% - 1px);
+      left: -1px;
+      height: 5.5rem;
+      background: #171717;
+      clip-path: polygon(0 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 0 1px #777);
+      pointer-events: none;
+    }
+
+    .battle-card.battle-wide h3 {
+      position: relative;
+      width: 82%;
+      margin-left: auto;
+      margin-right: 0;
     }
 
     .search-toolbar {
@@ -749,7 +781,8 @@
       .battle-grid,
       .people-grid,
       .history-topic-grid,
-      .technology-card-grid {
+      .technology-card-grid,
+      .depression-grid {
         grid-template-columns: 1fr;
       }
 
@@ -768,6 +801,14 @@
       .person-card p,
       .history-topic-card p {
         font-size: 1rem;
+      }
+
+      .battle-card.battle-wide::before {
+        height: 2.5rem;
+      }
+
+      .battle-card.battle-wide h3 {
+        width: 90%;
       }
 
       .author {
@@ -895,7 +936,8 @@
       </div>
     </section>
   </div>
-    <div class="modal-backdrop" id="detailsModal" hidden>
+
+  <div class="modal-backdrop" id="detailsModal" hidden>
     <section
       class="modal-panel"
       role="dialog"
@@ -1228,7 +1270,8 @@
       </div>
     </section>
   </div>
-    <form class="search-toolbar" id="searchForm" role="search">
+
+  <form class="search-toolbar" id="searchForm" role="search">
     <input
       id="siteSearch"
       type="search"
@@ -1458,7 +1501,8 @@
         </article>
       </div>
     </section>
-        <section class="page" id="page-2" aria-labelledby="decadeTitle">
+
+    <section class="page" id="page-2" aria-labelledby="decadeTitle">
       <h1 id="decadeTitle">1910-1919</h1>
       <p class="page-subtitle">WW1, Aftermath Causes, and Tensions before WW2</p>
 
@@ -1496,9 +1540,8 @@
             <p>The trench warfare in Ypres was not like the other trench warfare in 1916-17 and was less fortified and built up. However, the fighting was still brutal and soldiers still faced the same harsh conditions that they would years later. Since many of the trenches were poorly constructed, they were susceptible to collapse after rainfall and burry many soldiers multiple feet beneath mud. Psychological conditions on the battlefield was also anther enemy to both sides as many soldiers watched their friends getting killed, the sound of loud artillery drawing closer to your positions continuously, knowing that German infantry could attack at almost any moment, having very little sleep, and the constant fear of possibly being sent into an attacking force knowing you would most likely be shot and killed from the heavily defended German positions.</p>
             <p>In total, the casualties rained into the hundreds of thousands with Britain suffering 54,000-58,155, France suffering 50,000-86,000, Germany suffering 80,000-134,315, and Belgium suffering approximately 21,500. At the end of the fight, the Allies managed to push back the German offensive and stop the German advance, but the town of Ypres was completely destroyed after the fight. The town of Ypres sustained extreme damage from constant artillery bombardment, leaving most of the town in ruins.</p>
           </article>
-                  </div>
-
-        <div class="battle-column">
+        </div>
+                <div class="battle-column">
           <article class="battle-card" id="yser">
             <h3>Battle of Yser</h3>
             <p>The Battle of the Yser River was fought between Belgian and German forces from the 16th of October to the 31st of October, 1914. The Battle of the Yser River was extremely important because Belgian forces managed to stop the German army from advancing further into the last remaining part of unoccupied Belgium. In 1914, Belgian forces had been pushed back towards the northwestern coast by German attacks, and the Yser River was one of the last defensive points that Belgium could defend.</p>
@@ -1529,10 +1572,8 @@
           </article>
         </div>
       </div>
-            <article
-        class="battle-card battle-wide"
-        id="vimy"
-      >
+
+      <article class="battle-card battle-wide" id="vimy">
         <h3>Vimy Ridge</h3>
         <p>The Battle of Vimy Ridge was one of the most famous battles in Canadian military history. Vimy Ridge was fought in northern France when the Canadian Corps were in major participation on the Western Front. Canadian Corps attacked and captured a heavily fortified German defensive position. Vimy Ridge was a long stretch of elevated ground overlooking the surrounding countryside where whoever controlled the Ridge had a significant advantage through observing enemy movements across surrounding landscapes, direct artillery fire more effectively, and defend against attacks from lower ground.</p>
         <p>The Germans had occupied the Ridge since 1914 and turned it into a formidable defensive position consisting of multi-layered trenches, deep underground shelters to protect against artillery, and machine-gun positions and extensive defensive networks throughout the Ridge. The German army basically turned Vimy Ridge into a fortress of rock, stone, firepower and additional defences.</p>
@@ -1542,9 +1583,9 @@
         <p>Hill 145 was captured the following day, and the remaining German positions were taken by April 12th with minimal losses on the Canadian side. Snow and sleet made visibility difficult, with churned grounds from artillery bombardments, trenches and shell craters filled with mud and water, landscape being an almost completely destroyed wasteland from shellfire, and soldiers had to carry heavy equipment while advancing across the broken ground.</p>
         <p>In the end, Canadian soldiers managed to achieve a major victory against the Germans, capturing the heavily defended Vimy Ridge while suffering approximately 10,600 casualties. Although these were significant losses, considering the strength of the German defensive positions and the difficulty of the assault, the Canadians achieved their objectives with fewer casualties than might have been expected from such a heavily fortified position.</p>
       </article>
-            <p class="people-label" id="famous-individuals">Famous Individuals</p>
 
-      <div class="people-grid">
+      <p class="people-label" id="famous-individuals">Famous Individuals</p>
+            <div class="people-grid">
         <div class="people-column">
           <article class="person-card" id="pegahmagabow">
             <h3>Francis Pegahmagabow</h3>
@@ -1568,27 +1609,22 @@
             <p>By the end of the war, Roche had reportedly captured more than 1,000 enemy soldiers. Marshal Ferdinand Foch called him "The First Soldier of France," recognizing his remarkable record and bravery. Despite his extraordinary service, Roche remained relatively unknown outside France.</p>
           </article>
         </div>
-                <div class="people-column">
+
+        <div class="people-column">
           <article class="person-card" id="carton-de-wiart">
             <h3>Lieutenant-General Sir Adrian Paul Ghislain Carton de Wiart</h3>
-            <p>Sir Adrian Paul Ghislain Carton de Wiart (full name) was born on May 5th, 1880 in Brussels, Belgium. He died on June 5th, 1963. He was a Belgian-born British citizen and by the end of his military career, he had received the rank of Lieutenant-General.</p>
-            <p>Adrian came from a wealthy Belgian family and attended Oxford University. However, when the Second Boer War began in 1899, he abandoned his studies as he wanted to fight. Adrian was shot in the stomach during the Second Boer War, shot in the groin during the Boer War, shot in the face fighting in British Somaliland, and lost his left eye.</p>
-            <p>His left hand was severely damaged by gunfire during the First World War, and surgeons eventually had to amputate it. In 1916, Adrian showed extraordinary bravery during the Somme and received the Victoria Cross. Adrian later served in the Second World War and escaped from an Italian prisoner-of-war camp in 1941.</p>
-            <p>He later wrote in his memoirs, "Frankly, I had enjoyed the war."</p>
+            <p>Sir Adrian Paul Ghislain Carton de Wiart (full name) was born on May 5th, 1880 in Brussels, Belgium. He died on June 5th, 1963. He was a Belgian-born British citizen and by the end of his military career, he had received the rank of Lieutenant-General. He served in the British army and was nicknamed "The Unkillable Soldier" due to the amount of times he suffered injuries and kept going. Adrian came from a wealthy Belgian family and attended Oxford University. However, when the Second Boer War began in 1899, he abandoned his studies as he wanted to fight, despite his parents immensely discouraging this as he was still underage and not yet a British citizen. Because of this, he reportedly enlisted using a false name and claimed to be older than he actually was. This decision was what would mark the beginning of one of the most extraordinary military careers of all time. Adrian is known as the Unkillable Soldier due to the amount of times he was wounded but still kept fighting. Adrian was shot in the stomach during the Second Boer War, shot in the groin during the Boer War, shot in the face fighting in British Somaliland, left eye being destroyed by a bullet leaving him permanently blind in that eye, lost part of his ear, his left hand was severely damaged by gunfire during the First World War, two of his fingers were reportedly torn off by Adrian himself after a doctor refused to amputate them, was seriously wounded by shrapnel in his hip, was shot through the back of the head, and suffered many additional wounds from battlefields. Eventually, surgeons even had to amputate his left hand. Despite all of these injuries, Adrian would still return to the military refusing to let his injuries end his career. In 1916, Adrian showed extraordinary bravery during the Somme, taking command of his battalion after its commanding officer was killed, repeatedly exposing himself to enemy fire, encouraged his men and helped maintain the defense during the difficult fighting. For his actions at La Boiselle in France, he received the Victoria Cross, the highest British military decoration for valor in the face of the enemy. Adrian was already missing his left eye and hand when he performed these extraordinary acts of courage. Not only that, but Adrian did not retire after World War I and went to serve in the Second World War as well, being involved in the British military mission to Poland, serving during the Norwegian campaign, involved in operations in Yugoslavia, and eventually becoming involved in diplomatic and military work connected with China. Adrian would also come to survive a plane crash during the Second World War when the aircraft he was traveling on for military business crashed. Adrian would also escape from an Italian prisoner-of-war (POW) camp in 1941; his aircraft involved in an incident over the Mediterranean and was captured by Italian forces, and despite being around 60 years at the time of this along with his various injuries from the First World War, he would manage to escape this camp after tunnelling out of it. He was subsequently sent to China to be Winston Churchill's personal representative to work with the Chinese leader at the time, Chiang Kai-shek. One of the most remarkable and remember things he claimed about his life was when he wrote in his memoirs quote, "Frankly, I had enjoyed the war" showing you an idea of how unusual his attitude was towards military life. He seemed to actually enjoy the challenges and adventures of his career, even after experiencing so many horrific injuries that a normal person would have most likely died from.</p>
           </article>
 
           <article class="person-card" id="alvin-york">
             <h3>Alvin York</h3>
-            <p>Alvin Cullum York was born on December 13th, 1887 and died on September 2nd, 1964. York was an American soldier from Tennessee who became one of the most decorated soldiers in the entire American army. York was actually deeply religious and opposed killing and initially applied for conscientious objector status.</p>
-            <p>However on October 8th 1918, during the Meuse-Argonne Offensive in France, York found himself in an extraordinary battlefield situation after his unit came under devasting and destructive German machine-gun fire. York took command of the unit, fought back against the German positions, and captured 132 German soldiers. York received the Medal of Honor.</p>
-            <p>York was born in Pall Mall, Fentress County, Tennessee, USA into a poor sharecropping family and was one of eleven children. York grew up in the Cumberland Mountains where he was constantly working on the family farm, hunting for food, fishing, cutting timber, and supporting his family financially.</p>
-            <p>After the war, York spent much of his later life trying to improve education in rural Tennessee and established the Alvin C. York Institute.</p>
+            <p>Alvin Cullum York was born on December 13th, 1887 and died on September 2nd, 1964. York was an American soldier from Tennessee who became the most decorated soldier in the entire American army. York's story is particularly interesting as he wasn't originally interested in serving in the military and was actually deeply religious and opposed killing and initially applied for conscientious objector status. However on October 8th 1918, during the Meuse-Argonne Offensive in France, York found himself in an extraordinary battlefield situation after his unit came under devasting and destructive German machine-gun fire where he would take command of the unit and fought back against the German positions and captured 132 German soldiers. York received the Medal of Honor from this act of bravery, the highest military award in the American military. York was born in Pall Mall, Fentress County, Tennessee, USA into a poor sharecropping family and was one of eleven children. At the end of his military career, he was recognized as a Corporal and then later became a Sergeant. York was assigned to Company G of the 328th Infantry Regiment of the 82nd Airborne Division, known as the 'Screaming Eagles'. York grew up in the Cumberland Mountains of Tennessee where his life was physically demanding and exhausting where he was constantly working on the family farm, hunting for food, fishing, cutting timber, and supporting his family financially. Alvin's hunting experience made him a accurate marksman and was particularly familiar with shooting small game in the woods, which required patience, concentration, and accuracy. October 8th of 1918 made York famous and known as 'his extraordinary day' where he was situated near Chatel-Chehery, France during the Meuse-Argonne Offensive when the American Army was attempting the break through German defensive positions and advance through the Argonne forest. York at this time, was serving as a corporal inside the 82nd Airborne Division when him and a group of soldiers were sent to deal with German positions which were threatening the American advance. The patrol unexpectedly had become under extremely heavy fire from German positions where the situation quickly became disastrous with several soldiers being killed and wounded almost immediately. The officers and non-commissioned officers responsible for leading the patrol also became casualties and York found himself having to take command. Despite being extremely outnumbered and outgunned, York suppressed German fire and forced the German defenders to surrender. His Medal of Honor specifically came from him leading his men against a machine-gun position, capturing the German position along with four officers and 128 other soldiers. The patrol rounded up the men and escorted the prisoners back toward the Allied lines. After the escort, both a famous yet funny interaction took place between York and Brigadier General Julian Robert Lindsay who was his brigade commander, telling him quote "Well York, I hear you have captured the whole damn German army." where York would reply with "No sir. I only got 132." A funnier detail of the incident when he was asked how he managed to capture so many Germans with his small group, York reportedly said "I surrounded 'em'". After his successfully military service and life, York would die in Nashville, Tennessee at the rightful age of 76. A contributing amount of factors lead to York finally dying where he had suffered a series of health problems in his later years, experienced a cerebral haemorrhage (bleeding inside the brain) which commonly described in accounts of his death as a stroke, spent time in the hospital in Nashville, and died following complications from his illness on September 2nd, 1964. After his death, York was buried at Wolf River Cemetery in Pall Mall, Tennessee, and his wife Gracie Williams York, survived him and continued his legacy on. A fun fact about York was that after his successful career, he spent much of his later life trying to improve education in rural Tennessee and established the Alvin C. York Institute which helped children receive proper education and have a positive environment to be in since York didn't get the luxury of advanced education in his life.</p>
           </article>
         </div>
                 <div class="people-column">
           <article class="person-card" id="richthofen">
             <h3>Manfred Albrecht Freiherr von Richthofen</h3>
-            <p>Manfred Albrecht Freiherr von Richthofen was born on May 2nd, 1892 and died on April 21stm 1918. His actual name is usually said as Manfred von Richthofen, and he was a German fighter pilot during WWI. He became known as 'The Red Baron' and is widely recognized as the most successful fighter ace of the First World War.</p>
+            <p>Manfred Albrecht Freiherr von Richthofen was born on May 2nd, 1892 and died on April 21stm 1918. His actual name is usually said as Manfred von Richthofen, and he was a German fighter pilot during WWI. Richthofen became known as 'The Red Baron' and is widely recognized as the most successful fighter ace of the First World War.</p>
             <p>He was officially credited a total of 80 enemy aircraft shot down. He became famous and feared among the allied pilots for his red-painted aircraft, incredible flying ability, and dominance in aerial combat. He achieved all of this before dying at 25 years old.</p>
             <p>He was born in Breslau, German Empire, now known as Wroclaw, Poland. Richthofen reached the rank of Rittmeister (cavalry captain). Richthofen first joined the German cavalry before joining the air force.</p>
             <p>On April 21st 1918, Richthofen was involved in an aerial engagement over France. He pursued Canadian pilot Lieutenant Wilfrid May and was also intercepted by Captain Arthur Roy Brown. Australian ground troops also fired at him. It is not confirmed who delivered the fatal blow.</p>
@@ -1597,11 +1633,11 @@
 
           <article class="person-card" id="john-mccrae">
             <h3>John McCrae</h3>
-            <p>John McCrae was born on November 30th, 1872 in Guelph, Ontario, Canada. McCrae died on January 28th, 1918 in Wimereux, France. McCrae was a doctor, soldier, poet, and a medical officer. John McCrae became famous for writing the poem '<em>In Flanders Fields</em>' during World War I. His poem would become one of the most recognized literary words connected to World War I and would help make the poppy an important symbol of remembrance for soldiers who never came home. He is remembered not only from his poetry but for medical service, dedication to wounded soldiers, and contributions he made to Canada during the war.</p>
+            <p>John McCrae was born on November 30th, 1872 in Guelph, Ontario, Canada. McCrae died on January 28th, 1918 in Wimereux, France. McCrae was a doctor, soldier, poet, and a medical officer. John McCrae became famous for writing the poem '<em>In Flanders Fields</em>' during World War I. His poem would become one of the most recognized literary works connected to World War I and would help make the poppy an important symbol of remembrance for soldiers who never came home. He is remembered not only from his poetry but for medical service, dedication to wounded soldiers, and contributions he made to Canada during the war.</p>
             <p>John was born into a family which valued education, disciple, and public service. His father David, was a military man which influenced John to military life, encouraging his interest in serving his country. His mother was Janet Simpson Eckford McCrae.</p>
             <p>McCrae attended school in Guelph and showed interest in learning from an early age, eventually studying at the University of Toronto where he would pursue a degree in the medical field. He graduated in 1898, his education helping him develop knowledge and skills which were needed to be a physician.</p>
             <p>While he was studying he worked as a teaching assistant in English along with mathematics, showing his interests extended beyond medicine. McCrae would eventually graduate and work in hospitals, gaining experience treating patients. John would later become a respected physician and medical instructor, working at several institutions, including the Royal Alexandra Hospitals for Infectious Diseases in Montreal.</p>
-            <p>Before the start of WWI, he had already established a good life for himself with good pay, respect, and a well-known figure. McCrae would be 41 years old when WWI started and chose to volunteer for military service because he believed it was in his responsibility to help defend his country. McCrae would join the CEF and became a medical officer with the First Brigade of the (CFA) Canadian Field Artillery which he would hold the rank of major and provide medical treatment of wounded soldiers. His job included treating injuries, helping soldiers who were seriously ill, and performing other medical duties close to the frontlines. He would also bring his horse who's name was Bonfire with him overseas. Bonfire would become a very important companion for him during his military service.</p>
+            <p>Before the start of WWI, he had already established a good life for himself with good pay, respect, and a well-known figure. McCrae would be 41 years old when WWI started and chose to volunteer for military service because he believed it was in his responsibility to help defend his country. McCrae would join the CEF and became a medical officer with the First Brigade of the CFA (Canadian Field Artillery) which he would hold the rank of major and provide medical treatment of wounded soldiers. His job included treating injuries, helping soldiers who were seriously ill, and performing other medical duties close to the frontlines. He would also bring his horse who's name was Bonfire with him overseas. Bonfire would become a very important companion for him during his military service.</p>
             <p>McCrae would work under very difficult conditions, treating soldiers who had been injured due to gunfire, explosions, and other dangerous from the battlefield. Medical outposts near the Front were often overcrowded with not enough supplies or resources to treat everyone comfortably. Medical personnel had to work long hours, and sometimes without proper rest due to the amount of patients and conditions. McCrae would witness terrible injuries and deaths of many soldiers during his time working in the medical field near the Front. The experiences that McCrae would have showed him the real cost of war, not just working as a simple doctor treating ordinary illnesses but responsible for helping men from his country survive some of the worst conditions in their lives.</p>
             <p>During the Second Battle of Ypres in 1915, John would experience one of the most important events in his life. The Second Battle of Ypres introduced a new form of weapon, some saying it was the 'ultimate weapon of cruelty', gas. German forces would launch major assaults with chlorine gas against Allied forces, causing serious breathing difficulties and made the battlefield even more dangerous than it already was. McCrae would work tirelessly to help the injured and wounded. For an approximate 17 days and nights, McCrae would witness the suffering of soldiers and treated hundreds of casualties. He would see soldiers who had lost their lives, badly injured, and many who were fighting to survive. This experience deeply affected McCrae emotionally and physically, exhausting him by the constant fighting, lack of sleep, and the large amount of wounded soldiers needing medical attention.</p>
             <p>A particular painful moment which occurred on May 2nd 1915, would take the life of his close friend, Lieutenant Alex Helmer who was killed during the fighting. His close friend's death would affect John deeply, witnessing the loss of many soldiers, but he would lose someone he personally knew and made connections with which would make McCrae learn that this tragedy made it very clear to him the price of war and what his job was.</p>
@@ -1610,14 +1646,15 @@
             <p>John would eventually become involved in medical work at the No. 3 Canadian General Hospital in Boulogne, France where he would serve as the officer in charge of medicine, responsibilities including supervising medical treatment along with helping care for wounded and sick soldiers.</p>
             <p>Though his poem brought him recognition, McCrae would continue focusing on his responsibilities instead of letting the attention get to him. His health would start to suffer because of difficult conditions and would experienced repeated asthma attacks and bouts of bronchitis, but continued working.</p>
             <p>He would continue writing poems, one being called 'The Anxious Dead', exploring themes of sacrifice, remembrance, and continuing responsibilities of those who survived the war.</p>
-            <p>McCrae unfortunately wouldn't see the end of the war, dying while the war was happening in January of 1918, with the war ending 10 months later on November 11th. There was no period in which he returned home after the war and would never get to see his family again after he enlisted. Though he may of died during the war serving his country, his influence and legacy continued long after his death.</p>
-            <p>McCrae would die because of a battle with pneumonia and meningitis. McCrae was suffering from health problems for a while already from asthma and bronchitis, but his final battle with pneumonia and meningitis is what ended is journey. He would die at the age of 45, making it a major loss to his fellow soldiers, friends, and medical community, decreasing morale among Allied soldiers but knew to continue living for what he did best to give them during hard times.</p>
+            <p>McCrae unfortunately wouldn't see the end of the war, dying while it was still ongoing. There was no period in which he returned home after the war and would never get to see his family again after he enlisted. Though he may of died during the war serving his country, his influence and legacy continued long after his death.</p>
+            <p>McCrae would die because of a battle with pneumonia and meningitis. McCrae was suffering from health problems for a while already from asthma and bronchitis, but his final battle with pneumonia and meningitis is what ended is journey. He would die at the age of 45, making it a major loss to his fellow soldiers, friends, and medical community, and affected morale among allied soldiers.</p>
             <p>He would receive a military funeral in recognition of his service to Canada, buried at Wimereux Communal Cemetery in France, near where he had served during the war. Bonfire was part of the funeral procession, with McCrae's riding boots placed backwards in the stirrups, which was a traditional military gesture of remembrance for a fallen soldier.</p>
-            <p>Despite not surviving the war, McCrae's (which I want in italized or whatever it's spelt writing the following '<em>In Flanders Fields</em>' poem would continue his legacy, making people remember him for generations afterwards. in 1946, He would officially be recognized as a National Historic Person in Canada. His birthplace would become known as the McCrae House, a historic site where visitors can learn about his childhood, military service, medical career, and poetry.</p>
+            <p>Despite not surviving the war, McCrae's <em>In Flanders Fields</em> poem would continue his legacy, making people remember him for generations afterwards. in 1946, He would officially be recognized as a National Historic Person in Canada. His birthplace would become known as the McCrae House, a historic site where visitors can learn about his childhood, military service, medical career, and poetry.</p>
           </article>
         </div>
       </div>
-            <h2 class="technology-heading">Technologies</h2>
+
+      <h2 class="technology-heading">Technologies</h2>
 
       <div class="technology-card-grid">
         <article class="history-topic-card" id="wwi-britain-france">
@@ -1669,7 +1706,8 @@
           <p>France had suffered enormous damage because much of the fighting on the Western Front took place on French soil and during the 20s, France had to focus on rebuilding its country and have its economy stable again. Britain had won the war but victory did not mean that life immediately became easier because Britain would then see high unemployment, many casualties from the war, government debt, industrial decline, strikes and labour disputes and had to rebuild its entire economy and country again. Britain would also disband their colonial forces and lost much territory all over the world.</p>
           <p>In conclusion, WWI saw millions of deaths with millions of families separated and hundreds of thousands of communities completely wiped off the map. Many fields and locations were filled with hundreds of thousands of bodies which littered the ground, with the smell of death all around.</p>
         </article>
-                <article class="history-topic-card" id="aftermath-americas">
+
+        <article class="history-topic-card" id="aftermath-americas">
           <h3>North and South America</h3>
           <p>After WWI while Europe was in shambles and recovering, North and South America were mostly fine economic-wise. The North and South American countries, especially the United States, experienced a major economic boom and recovering quickly. South America experienced growth in certain industries but it also remained economically dependent on exporting raw materials.</p>
           <p>The war had actually created many opportunities for many countries in the Americas because the European countries needed supplies and had reduced their own industrial production during the conflict which gave the American countries an opportunity to make loads of money by assisting the repair of Europe.</p>
@@ -1678,7 +1716,8 @@
           <p>In the 1920s, Canada experienced unemployment as soldiers returned home, a short economic downturn in 1920-1921, difficulties for farmers and agricultural exporters, and inflations and the adjustment from wartime production to peacetime production but during the mid-1920s, Canada was on a stable economic growth again.</p>
         </article>
       </div>
-            <h2 class="technology-heading">Technologies</h2>
+
+      <h2 class="technology-heading">Technologies</h2>
 
       <div class="technology-card-grid">
         <article class="history-topic-card" id="technology-canada">
@@ -1698,7 +1737,8 @@
           <p>In 1927, Philo Farnsworth would develop an electronic television system. His image dissector converted an optical image into electrical signals and a receive reconstructed the picture on a screen. This design would help establish the technological foundations of the modern television we have today.</p>
         </article>
       </div>
-            <h2 class="history-heading depression-section-title" id="great-depression-start">
+
+      <h2 class="history-heading depression-section-title" id="great-depression-start">
         The Start of the Great Depression
       </h2>
 
@@ -1713,19 +1753,39 @@
       <h2 class="year-heading" id="great-depression-1930s">1930-1939</h2>
       <h3 class="history-heading">The Great Depression</h3>
 
-      <article class="history-topic-card depression-card">
-        <p>In 1930, one year after the original start of the Great Depression, it would move from just America to the entire world. The most important connection to the Great Depression would be Germany and World War II. The Depression devastated Germany's economy, weakened its democratic government, and helped Adolf Hitler and the Nazi Party gain political support.</p>
-        <p>The people of Europe, especially Germany, were in tremendous despair as between 1-2 decades earlier, the entire European continent was redrawn and now they were facing a massive economic crisis just like after the end of World War I. Between 1930-1932, the economic disaster swiftly started spreading around the world. Because Europe was still recovering from World War I, unrest was high between the nation's people and their governments. Governments struggled to handle the situation and the leaders of countries started falling in a steep downhill direction.</p>
-        <p>This would allow people like Hitler, Mussolini, and Hirohito to take command of their nations and change the countries into something entirely different. Since the entire world was practically collapsing under everyone's feet, three important individuals would use these conditions to their advantage. Since the Great Depression created an opportunity for authoritarian leaders to gain support, weaken democratic institutions and pursue territorial expansion, Hitler Mussolini and Hirohito would use this as a way to get into power. However, each of them used it in their own way.</p>
-        <p>Hitler would use it in an economic desperation way in order to gain political power in Germany with the Nazi Regime. Hitler promised the people of Germany who were already suffering, a better economy, more land, and equalness among the people and bring Germany back to its pride like it had decades earlier. Hitler would say that Germany was mistreated and that they were all blamed for something which wasn't their fault. Through many speeches, Hitler would win over the German people and restore morale and pride in the entire country and would eventually be elected to Fuher.</p>
-        <p>Mussolini was already a dictator before the Great Depression and used the crisis to strengthen his Fascist regime and create more support for him among the Italian people. Hirohito was already the Emperor of Japan during the Great Depression and it helped Japan's military leaders gain influence, with the Emperor remaining an important figure at the centre of the entire system.</p>
-        <p>Three people, three different scenarios, same goal. Hitler would continue to bring pride to his nation even after his original promise and was quite aggressive. His ambitions went far beyond than fixing the economy. His goal was to overturn the Treaty of Versailles, rebuild Germany's military, conquer territory in Eastern Europe, establish German domination over Europe, create a racially defined empire based on Nazi ideology, and to persecute and ultimately murder European Jews and other groups targeted by his regime.</p>
-        <p>Hitler would take back previous land which was taken away by Germany in the Treaty. He would take back The Saar, The Rhineland, Austria, Sudentenland Czechoslovakia, and the rest of Czechoslovakia. The Treaty of Versailles prohibited Germany from doing these acts but France and Britain seemingly allowed this because they thought if they allowed Hitler to do this, he would eventually be appeased and stop with his territory expansion. Both France and Britain had lost enormous military power and life from the First World War and they wanted to avoid anther war at all cost which is why they didn't intervene with Hitler's everso aggressing behaviour.</p>
-      </article>
-          </section>
-  </main>
+      <div class="depression-grid">
+        <div class="depression-column">
+          <article class="history-topic-card depression-card">
+            <p>In 1930, one year after the original start of the Great Depression, it would move from just America to the entire world. The most important connection to the Great Depression would be Germany and World War II. The Depression devastated Germany's economy, weakened its democratic government, and helped Adolf Hitler and the Nazi Party gain political support.</p>
+            <p>The people of Europe, especially Germany, were in tremendous despair as between 1-2 decades earlier, the entire European continent was redrawn and now they were facing a massive economic crisis just like after the end of World War I. Between 1930-1932, the economic disaster swiftly started spreading around the world. Because Europe was still recovering from World War I, unrest was high between the nation's people and their governments. Governments struggled to handle the situation and the leaders of countries started falling in a steep downhill direction.</p>
+            <p>This would allow people like Hitler, Mussolini, and Hirohito to take command of their nations and change the countries into something entirely different. Since the entire world was practically collapsing under everyone's feet, three important individuals would use these conditions to their advantage. Since the Great Depression created an opportunity for authoritarian leaders to gain support, weaken democratic institutions and pursue territorial expansion, Hitler Mussolini and Hirohito would use this as a way to get into power. However, each of them used it in their own way.</p>
+            <p>Hitler would use it in an economic desperation way in order to gain political power in Germany with the Nazi Regime. Hitler promised the people of Germany who were already suffering, a better economy, more land, and equalness among the people and bring Germany back to its pride like it had decades earlier. Hitler would say that Germany was mistreated and that they were all blamed for something which wasn't their fault. Through many speeches, Hitler would win over the German people and restore morale and pride in the entire country and would eventually be elected to Fuher.</p>
+            <p>Mussolini was already a dictator before the Great Depression and used the crisis to strengthen his Fascist regime and create more support for him among the Italian people. Hirohito was already the Emperor of Japan during the Great Depression and it helped Japan's military leaders gain influence, with the Emperor remaining an important figure at the centre of the entire system.</p>
+            <p>Three people, three different scenarios, same goal. Hitler would continue to bring pride to his nation even after his original promise and was quite aggressive. His ambitions went far beyond than fixing the economy. His goal was to overturn the Treaty of Versailles, rebuild Germany's military, conquer territory in Eastern Europe, establish German domination over Europe, create a racially defined empire based on Nazi ideology, and to persecute and ultimately murder European Jews and other groups targeted by his regime.</p>
+            <p>Hitler would take back previous land which was taken away by Germany in the Treaty. He would take back The Saar, The Rhineland, Austria, Sudentenland Czechoslovakia, and the rest of Czechoslovakia. The Treaty of Versailles prohibited Germany from doing these acts but France and Britain seemingly allowed this because they thought if they allowed Hitler to do this, he would eventually be appeased and stop with his territory expansion. Both France and Britain had lost enormous military power and life from the First World War and they wanted to avoid anther war at all cost which is why they didn't intervene with Hitler's everso aggressing behaviour.</p>
+          </article>
+        </div>
 
-  <p class="author"><em>Brennan Wright</em></p>
+        <div class="depression-column">
+          <article class="history-topic-card depression-card">
+            <h3>The Munich Agreement (1938)</h3>
+            <p>By 1938, Hitler already demonstrated that he was willing to challenge international agreements established after World War I. In March 1936, Germany remilitarised the Rhineland, violating the restrictions imposed after WWI. Britain and France condemned the action but did not intervene militarily in hopes of calming Hitler's aggressive behavior. In March 1938, Germany would annex Austria in an event known as the Anschluss. These successes strengthened Hitler's position and encouraged further expansion, with his next target being Czechoslovakia. Czechoslovakia had been established in 1918 after the collapse of the Austrian-Hungarian Empire and was a multinational country containing Czechs, Slovaks, Germans, Hungarians and other ethnic communities. Britain and France would closely monitor these actions that Hitler was making across Europe but didn't intervene. Hitler had promised France and Britain that after taking the Sudetenland territory of Czechoslovakia, he would stop his aggressive expansion behavior. Britain and France wanted to avoid anther war that would cause mass casualties through Europe and knew that intervening with Germany's actions might cause unwanted consequences to all sides. As the tensions escalated, four European powers met in Munich, Germany. These consisted of Adolf Hitler representing Germany, Neville Chamberlain representing Britain, Edouard Daladier representing France, and Benito Mussolini representing Italy. The negotiations from this meeting resulted in the Munich Agreement. The Munich Agreement allowed Germany to annex the Sudetenland but a big problem arose when they didn't allow Czechoslovakia to participate in the negotiations to determine the future of its own territory. Under a considerable amount of pressure from Britain and France, the Czechoslovakia government accepted the agreement presented.</p>
+          </article>
+
+          <article class="history-topic-card depression-card">
+            <h3>The Nazi Soviet Pact (23rd August, 1939)</h3>
+            <p>In August 1939, Hitler was preparing for war against Poland now. Hitler's goal was 'global dominance' but called it 'lebensraum' that he was simply aiming for more space for German people to live and unite lost territories. If Germany would attack Poland, Britain and France might intervene. Hitler assumed that Britain and France most likely wouldn't intervene due to multiple previous successes of tests to push buttons and see how other countries responded. The possibility that Germany would be in a two-front war again deeply concerned Hitler and he wanted to gather some Allies he could rely on for when he invaded Poland. Despite Hitler's government being fiercely anti-communistic, he wanted an agreement with Stalin as Poland was his current priority-if he could kick out the other countries like France completely out of Europe, he could focus more forces on Russia and prepare for an invasion. This agreement would reduce the danger of Soviet military opposition while Germany attacked Poland and potentially confronted Britain and France. In good faith, Hitler even promised Stalin that he could have half of Poland and everything on the line of Poland he captured, all other lands around on that centerline could be his as well. Stalin wanted this agreement as he was still building up the Soviet military and didn't want to jump straight into war with Germany, especially after his very aggressive behavior and being seemingly fearless to many bigger countries. Without even fighting or saying anything, Germany made Britain, France, and Russia fall into submission towards him without even realizing. This pact demonstrated that both governments were prepared to prioritize immediate strategic interests over ideological hostilities. Creating the pact removed a major obstacle that Germany would have to face if invading Poland without it. The pact however, was not permanent and would be broken years.</p>
+          </article>
+
+          <article class="history-topic-card depression-card">
+            <h3>The Invasion of Poland (1 September 1939)</h3>
+            <p>Poland had regained its independence following the aftermath of WWI. The post-war territorial settlement gave Poland access to the Baltic Sea through territory commonly called the Polish corridor. The arrangement separated East Prussia from the main body of Germany. Poland was dangerous to Germany strategically and economically and Germany wanted to strike a swift blow to Poland so that they would surrender fast and Germany could focus efforts on other countries that chose to invade him. On the 31st of August 1939, Hitler organized the Gleiwitz Incident which would try and deceive Allied Powers from invading Germany if he attacked Poland. Nazi leaders organized a series of fabricated border incidents, the most famous one occurring at a German radio station in Gleiwitz, which is now Gliwice in Poland. On the evening of the 31st of August, German SS (ShutzStaffle) personnel staged an attack on the station, pretending that Polish attackers were responsible. The incident was designed to create the impression that Poland had initiated hostilities against Germany. This staged attack formed part of a more broader Nazi propaganda effort to justify a war that Germany had already planned. On the 1st of September 1939, German forces launched their invasion of Poland, Hitler publicly characterizing that Germany's military actions were a response to 'Polish aggression'. Two days later after Germany first invaded Poland, Britain and France would also send their declarations of war to Germany via diplomatic notes, ultimatums, and telegrams.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+    <p class="author"><em>Brennan Wright</em></p>
 
   <script>
     const menuButton = document.getElementById("menuButton");
